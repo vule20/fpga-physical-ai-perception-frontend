@@ -20,6 +20,14 @@ run_hls.tcl   creates the project, runs csim, csynth, optionally cosim
 README.md     interface, parameters, tolerance, latest results with sources
 ```
 
+## Tool steps vs project rules
+
+This skill holds the project's rules. For the tool mechanics, use AMD's ROSS
+skills if they are installed (`hls-architect` to plan, `hls-run-flow` to run
+csim/csynth/cosim, `hls-optimize` for II, latency and resources); otherwise
+drive Vitis HLS from `run_hls.tcl` directly. Either way, every step below
+still applies, and this skill wins where the two differ.
+
 ## Steps
 
 1. **Interface first.** AXI-Stream for data, AXI-Lite (`s_axilite`) for

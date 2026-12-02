@@ -45,6 +45,18 @@ models/
 Planned later: `hw/` (HLS and RTL blocks, Vivado projects), `host/` (receiver
 and host library), `tools/` (replay and test utilities).
 
+## Working with AI agents
+
+Agent instructions are in [AGENTS.md](AGENTS.md) and the workflow is in
+[CONTRIBUTING.md](CONTRIBUTING.md). Project skills ship in `.agents/skills/`.
+
+Optional, recommended for HLS and Vivado work: install AMD's
+[ross-ai-assistant](https://github.com/Xilinx/ross-ai-assistant) skills on
+your own machine, following its README. It needs either the Vivado AI
+Extension (VS Code / Cursor) or the Vivado MCP Server, not both, and one
+install method only (plugin, `npx skills add`, or copying), not several.
+The repo works without it.
+
 ## Running the models
 
 ```
