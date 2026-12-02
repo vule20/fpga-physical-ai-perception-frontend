@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  models:
+    name: Models run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run estimate models
+        run: |
+          python3 models/frontend_estimates.py > /dev/null
+          python3 models/breakeven_model.py > /dev/null
+          python3 models/partition_model.py > /dev/null
+
+  hygiene:
+    name: Repository hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No build outputs, bitstreams or large files
+        run: |
+          bad=$(git ls-files | grep -E '\.(bit|xsa|dcp|xclbin|jou|log)$|\.runs/|\.gen/|\.Xil/|^data/' || true)
+          if [ -n "$bad" ]; then echo "Build outputs or data committed:"; echo "$bad"; exit 1; fi
+          big=$(git ls-files -z | xargs -0 -I{} sh -c 'test -f "{}" && [ $(stat -c%s "{}") -gt 5242880 ] && echo "{}"' || true)
+          if [ -n "$big" ]; then echo "Files over 5 MB:"; echo "$big"; exit 1; fi
+      - name: No machine-specific absolute paths
+        run: |
+          hits=$(git grep -nE '(/home/[a-z]+/|/Users/[A-Za-z]+/|C:\\\\Users)' -- ':!*.md' ':!.github/workflows/ci.yml' || true)
+          if [ -n "$hits" ]; then echo "$hits"; exit 1; fi

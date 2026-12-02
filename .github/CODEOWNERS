@@ -1,0 +1,10 @@
+# Agents follow these files, so every change to them needs the owner's review.
+/AGENTS.md          @vule20
+/CLAUDE.md          @vule20
+/CONTRIBUTING.md    @vule20
+/.agents/           @vule20
+/.claude/           @vule20
+/.github/           @vule20
+
+# Default owner
+*                   @vule20
