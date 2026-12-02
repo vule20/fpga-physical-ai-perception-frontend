@@ -134,6 +134,18 @@ PL DDR4 stands in for live sensors at every step.
 Six blocks, each an AXI-Stream IP with AXI-Lite control registers, so any block
 can be dropped into another SoC design.
 
+Implementation approach: Vitis HLS by default, reusing AMD libraries and IP
+where they fit; small RTL only where cycle-exact behavior matters.
+
+| Block | Implementation |
+| --- | --- |
+| Resize, demosaic | HLS, Vitis Vision library |
+| Patch change, packer, CFAR, fusion | HLS (project code) |
+| Range / Doppler / angle FFT | Vivado FFT IP or Vitis DSP SSR FFT (check maintenance status of the installed version first) |
+| Ethernet MAC / UDP | AMD 10G/25G Ethernet IP or verilog-ethernet (MIT); check AMD IP licensing |
+| Timestamp counter, PTP hooks | Small RTL |
+| Integration | Vivado block design, rebuilt from Tcl |
+
 ### 5.1 Radar chain
 
 Dataset parameters follow RADIal: 512 samples per chirp, 256 chirps per frame,

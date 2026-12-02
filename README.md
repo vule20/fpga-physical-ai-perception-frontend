@@ -27,6 +27,8 @@ slices in total. See [docs/design.md](docs/design.md), Section 7.
 ## Repository layout
 
 ```
+AGENTS.md          instructions for AI coding agents (Claude Code reads it via CLAUDE.md)
+.agents/skills/    shared agent skills in SKILL.md format (.claude/skills links here)
 docs/
   design.md        architecture, block design, interfaces, estimates, risks
   build-plan.md    phases, gates, phase 1 detail, first coding-agent task
