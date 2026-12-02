@@ -98,3 +98,33 @@ format). Read the matching skill before starting that kind of task:
 
 - `hls-kernel`: build, test and report an HLS kernel.
 - `open-pr`: branch, commit and open a pull request the way this repo requires.
+
+### Optional: AMD ROSS skills for tool steps
+
+AMD's [ross-ai-assistant](https://github.com/Xilinx/ross-ai-assistant) (MIT)
+provides skills for the AMD tools themselves. They are not vendored here; a
+contributor installs them on their own machine (see README). If they are
+available in your session, use them for the tool mechanics and keep this
+repo's skills for the project rules:
+
+| Step | ROSS skill to use if installed |
+| --- | --- |
+| Plan an HLS kernel's architecture | `hls-architect` |
+| Run C simulation / synthesis / co-simulation | `hls-run-flow` |
+| Improve II, latency or resources | `hls-optimize` |
+| Simulate or lint RTL | `vivado-simulate-rtl`, `vivado-rtl-lint` |
+| Timing checks after implementation | `vivado-timing-methodology-checks` |
+| Configure Vivado IP | `vivado-ip-configurator` |
+| On-board debug | `hw-ila-debug`, `hw-vio-debug` |
+
+Rules when combining them:
+
+- This repo's rules win where they differ: folder layout, the reference check
+  on real data, the results table with sources, interfaces matching
+  docs/design.md, and the git workflow.
+- Do not let a ROSS skill write outside the task's folder or change repository
+  structure without saying so in the PR.
+- If ROSS skills are not installed, do the same steps by hand with the Vitis
+  HLS and Vivado command-line tools. Nothing in this repo requires them.
+- ROSS does not list skills for RFSoC data converters or the Vitis Vision/DSP
+  libraries; use AMD's documentation for those.
