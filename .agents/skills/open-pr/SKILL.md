@@ -9,8 +9,10 @@ The full rules are in CONTRIBUTING.md. This is the checklist.
 
 ## Start of a task
 
-1. `git switch main && git pull`
-2. `git switch -c <area>/<short-topic>` (areas: hls, rtl, bd, host, tools,
+1. Read the issue. For a milestone issue, post a short plan as a comment
+   first: the PRs you will open, in order, and anything you need decided.
+2. `git switch main && git pull`
+3. `git switch -c <area>/<short-topic>` (areas: hls, rtl, bd, host, tools,
    models, docs, agents, ci). Never work on `main`.
 
 ## While working
@@ -42,7 +44,8 @@ The full rules are in CONTRIBUTING.md. This is the checklist.
 1. Push: `git push -u origin <branch>`.
 2. Title: `<area>: <outcome>`, e.g.
    `hls/resize: add 1280x720 -> 512x512 kernel, 1 LSB vs OpenCV`.
-3. Body: fill `.github/pull_request_template.md` completely:
+3. Body: fill `.github/pull_request_template.md` completely, starting with
+   `Part of #N` (or `Closes #N` if this PR finishes the issue):
    - Summary with the headline number.
    - Changes, numbered.
    - Results tables grouped by level (csim, csynth, cosim, impl, hardware,

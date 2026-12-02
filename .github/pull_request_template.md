@@ -3,7 +3,7 @@ Title: <area>: <outcome>   e.g. "hls/resize: add Vitis Vision 1280x720 -> 512x51
 Keep the PR to one verifiable change. Delete sections that do not apply; keep the headings that do.
 -->
 
-Branch: `<branch>` · Base: `main` @ `<short sha>`
+Branch: `<branch>` · Base: `main` @ `<short sha>` · Issue: `Part of #N` or `Closes #N`
 
 ## Summary
 

@@ -1,6 +1,6 @@
 ---
 name: Task
-about: One focused problem for a person or an AI agent to work on
+about: One small, specific problem. For a larger goal use the Milestone template.
 title: "<area>: <one specific problem>"
 labels: task
 ---

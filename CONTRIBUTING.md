@@ -6,17 +6,29 @@ agent. Agents also read [AGENTS.md](AGENTS.md), which points back here.
 
 ## Workflow
 
-1. **One issue, one problem.** Each piece of work starts as an issue written
-   with the [task template](.github/ISSUE_TEMPLATE/task.md): one specific
-   problem, a done-when list, and the guardrails. The issue text is the prompt
-   an agent works from.
+1. **Start from an issue that states a goal.** Two templates:
+   - [Milestone](.github/ISSUE_TEMPLATE/milestone.md): a goal, deliverables and
+     acceptance criteria. It says what must be true and how it is measured, not
+     how to build it. The agent decides the steps and may split the work into
+     several PRs. Most work starts here.
+   - [Task](.github/ISSUE_TEMPLATE/task.md): one small, specific problem
+     (a bug, a follow-up, a single block).
+
+   Issues do not repeat process rules; those live here and in AGENTS.md.
+   For a milestone issue the agent first posts a short plan as a comment on the
+   issue: the PRs it will open, in order, and anything it needs decided. The
+   owner can correct the plan before code is written.
 2. **Branch from `main`.** Never commit to `main` directly.
    Branch name: `<area>/<short-topic>`, for example `hls/resize`,
    `host/udp-receiver`, `docs/wire-format`, `models/link-sweep`.
 3. **Small commits** with messages that follow the rules below.
 4. **Always open a pull request**, written with the
    [PR template](.github/pull_request_template.md). An agent opens the PR when
-   its task is done, or as a draft if it is blocked.
+   its piece is done, or as a draft if it is blocked. A PR that finishes part
+   of a milestone says `Part of #N`; the PR that completes the last deliverable
+   says `Closes #N`. Tick the deliverables on the issue as they land.
+   If an acceptance criterion cannot be met, say so on the issue with the
+   measured number. Do not lower the bar quietly.
 5. **Review, then merge.** The owner reviews every PR. Changes to
    `AGENTS.md`, `CONTRIBUTING.md`, `.agents/`, `.claude/` and `.github/` always
    need the owner's review (see CODEOWNERS), because agents follow those files.
@@ -28,7 +40,8 @@ One PR does one thing that can be verified on its own: one kernel, one host
 component, one doc section, one model change. If a PR grows past one
 reviewable change (rough guide: one block, or about 500 lines of non-generated
 code), split it before asking for review. Large stacked PRs get split anyway,
-which costs more than splitting early.
+which costs more than splitting early. A milestone issue is allowed to be big;
+its PRs are not.
 
 ## Areas
 

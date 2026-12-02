@@ -84,7 +84,15 @@ estimate as a measurement.
 
 ## Working style
 
-- One focused problem per task. If the task grows, stop and say what else is needed.
+- Work comes from an issue. A milestone issue states a goal, deliverables and
+  acceptance criteria; you choose the steps. Post a short plan as a comment on
+  the issue first (the PRs you will open, in order, and anything you need
+  decided), then work through it one small PR at a time. Use `Part of #N` in
+  PRs and `Closes #N` in the last one.
+- Each PR does one verifiable thing, even when the issue is large. If the work
+  grows beyond the issue, stop and say what else is needed.
+- If an acceptance criterion cannot be met, report the measured number on the
+  issue. Do not lower the criterion or drop the result.
 - When a tool, library version or build step fails, try a workaround yourself
   (another version, an adjusted flow, a documented flag) before giving up, and
   record what you changed and why in the README or commit message. Stay inside
