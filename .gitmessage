@@ -1,0 +1,13 @@
+<area>: <what changed, imperative, max 72 characters>
+
+Why:
+
+What:
+
+Verified:
+
+Notes:
+
+# Areas: hls, rtl, bd, host, tools, models, docs, agents, ci
+# Every number names its source: model, csim, csynth, cosim, impl, hardware.
+# Enable this template: git config commit.template .gitmessage

@@ -66,6 +66,22 @@ estimate as a measurement.
   license before adding one.
 - Secrets, license files, machine-specific absolute paths.
 
+## Git workflow (full rules in CONTRIBUTING.md)
+
+- Never commit to `main`. Start every task on a branch `<area>/<short-topic>`
+  (areas: hls, rtl, bd, host, tools, models, docs, agents, ci).
+- Commit messages: `<area>: <imperative summary, <= 72 chars>`, then a body
+  with Why, What, Verified (numbers with their source) and Notes. One logical
+  change per commit.
+- Always finish a task by opening a pull request with
+  `.github/pull_request_template.md` filled in: summary with the headline
+  number, numbered changes, results tables by measurement level with before
+  and after, correctness on real data, caveats including negative results,
+  interface impact, reproduce commands, commit list. Open it as a draft if
+  blocked. Never merge your own PR.
+- Keep each PR to one verifiable change. Split before review, not after.
+- Use the `open-pr` skill for the checklist.
+
 ## Working style
 
 - One focused problem per task. If the task grows, stop and say what else is needed.
@@ -73,8 +89,6 @@ estimate as a measurement.
   (another version, an adjusted flow, a documented flag) before giving up, and
   record what you changed and why in the README or commit message. Stay inside
   the repository; do not change system-wide settings without saying so.
-- Write detailed commit messages: what changed, why, how it was verified
-  (with numbers and their source), and any workaround or open issue.
 - Keep Python scripts runnable from any directory (paths relative to the script).
 
 ## Skills
@@ -83,3 +97,4 @@ Reusable workflows live in `.agents/skills/<name>/SKILL.md` (Agent Skills
 format). Read the matching skill before starting that kind of task:
 
 - `hls-kernel`: build, test and report an HLS kernel.
+- `open-pr`: branch, commit and open a pull request the way this repo requires.
