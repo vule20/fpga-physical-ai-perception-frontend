@@ -1,0 +1,87 @@
+{
+ "platform": {
+  "ZU49DR_onchip_MB": 7.56,
+  "K26_onchip_MB": 2.88,
+  "PL_DDR4_peak_GBps": 21.3
+ },
+ "radar": {
+  "cube_MB": 8.39,
+  "cube_fits_ZU49DR_onchip": false,
+  "half_cube_MB": 4.19,
+  "Mcmult_per_frame": 18.0,
+  "Mcmult_per_s": 90.1,
+  "doppler_ms": 0.87,
+  "corner_turn_ms": 1.57,
+  "cfar_ms": 0.44,
+  "post_last_chirp_ms": 2.11,
+  "dsp_est": 272,
+  "dsp_pct_ZU49DR": 6.4,
+  "dsp_pct_K26": 21.8,
+  "ddr_MBps": 83.9
+ },
+ "camera": {
+  "n_patch": 1024,
+  "pipe_util_per_cam": 0.092,
+  "resize_Mmac_per_frame": 3.15,
+  "diff_Mops_per_frame": 0.79,
+  "ref_frame_KB": 768,
+  "cams_ref_onchip_ZU49DR": 3,
+  "cams_ref_onchip_K26": 3,
+  "dsp_est_all_cams": 48
+ },
+ "link_ms": {
+  "raw cube": {
+   "bytes": 8388608,
+   "1GbE": 74.565,
+   "10GbE": 7.457,
+   "25GbE": 2.983
+  },
+  "range-Doppler map (uint16 mag)": {
+   "bytes": 262144,
+   "1GbE": 2.33,
+   "10GbE": 0.233,
+   "25GbE": 0.093
+  },
+  "detections (1024 x 16 B)": {
+   "bytes": 16384,
+   "1GbE": 0.146,
+   "10GbE": 0.015,
+   "25GbE": 0.006
+  },
+  "raw RGB frame": {
+   "bytes": 2764800,
+   "1GbE": 24.576,
+   "10GbE": 2.458,
+   "25GbE": 0.983
+  },
+  "resized 512x512": {
+   "bytes": 786432,
+   "1GbE": 6.991,
+   "10GbE": 0.699,
+   "25GbE": 0.28
+  },
+  "changed patches, 30%": {
+   "bytes": 237132,
+   "1GbE": 2.108,
+   "10GbE": 0.211,
+   "25GbE": 0.084
+  },
+  "changed patches, 10%": {
+   "bytes": 78872,
+   "1GbE": 0.701,
+   "10GbE": 0.07,
+   "25GbE": 0.028
+  }
+ },
+ "suite": {
+  "raw_Mbps": 1663,
+  "reduced_Mbps": 114.5,
+  "reduction_x": 14.5,
+  "suites_per_1GbE_raw": 0.5,
+  "suites_per_10GbE_raw": 5.4,
+  "suites_per_25GbE_raw": 13.5,
+  "suites_per_1GbE_reduced": 7.9,
+  "suites_per_10GbE_reduced": 78.6,
+  "suites_per_25GbE_reduced": 196.5
+ }
+}

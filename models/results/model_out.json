@@ -1,0 +1,168 @@
+{
+ "params": {
+  "cpu_opt_ms": 4.0,
+  "gpu_opt_ms": 1.0,
+  "gpu_lit_ms": 9.2,
+  "gpu_overhead_ms": 0.1,
+  "arm_ms": 100.0,
+  "host_rx_ms": 0.05,
+  "gpudirect_rx_ms": 0.01,
+  "fpga_clk_mhz": 250,
+  "fpga_ssr": 2,
+  "fpga_fixed_ms": 0.2,
+  "soc_handoff_ms": 0.05
+ },
+ "cpu_measured_numpy_2vcpu_ms": 42.64,
+ "workloads": {
+  "radar_radial": {
+   "raw_MiB": 8.0,
+   "raw_Gbps": 0.336,
+   "burst_Gbps": 6.55,
+   "window_ms": 10.24,
+   "fpga_tail_ms": 4.39,
+   "host_cores_for_rx_1500MTU": 0.03
+  },
+  "radar_cascade": {
+   "raw_MiB": 12.0,
+   "raw_Gbps": 2.013,
+   "burst_Gbps": 4.37,
+   "window_ms": 23.04,
+   "fpga_tail_ms": 6.49,
+   "host_cores_for_rx_1500MTU": 0.17
+  }
+ },
+ "boundaries": {
+  "raw ADC (cint16)": {
+   "KiB": 8192.0,
+   "reduction": 1.0,
+   "Gbps_at_5fps": 0.3355
+  },
+  "range-FFT cube (cint16)": {
+   "KiB": 8192.0,
+   "reduction": 1.0,
+   "Gbps_at_5fps": 0.3355
+  },
+  "RD cube, all Rx (cfloat32, FFT-RadNet input)": {
+   "KiB": 16384.0,
+   "reduction": 0.5,
+   "Gbps_at_5fps": 0.6711
+  },
+  "RD cube, all Rx (cfp16)": {
+   "KiB": 8192.0,
+   "reduction": 1.0,
+   "Gbps_at_5fps": 0.3355
+  },
+  "RD power map, Rx-summed (fp16)": {
+   "KiB": 256.0,
+   "reduction": 32.0,
+   "Gbps_at_5fps": 0.0105
+  },
+  "RA map 512x896 (fp32)": {
+   "KiB": 1792.0,
+   "reduction": 4.6,
+   "Gbps_at_5fps": 0.0734
+  },
+  "CFAR+AoA point list (<=2k pts x 16 B)": {
+   "KiB": 31.2,
+   "reduction": 262.1,
+   "Gbps_at_5fps": 0.0013
+  }
+ },
+ "latency_after_window_ms": {
+  "radar_radial|1GbE|k=1.0": {
+   "1 Host CPU (raw)": 61.68,
+   "2 Host GPU (raw, GPUDirect)": 58.74,
+   "3 ARM hub (sw FFT)": 102.16,
+   "4 Remote FPGA (streaming)": 6.56,
+   "5 FPGA+AIE SoC": 4.44
+  },
+  "radar_radial|1GbE|k=3.0": {
+   "1 Host CPU (raw)": 69.68,
+   "2 Host GPU (raw, GPUDirect)": 60.74,
+   "3 ARM hub (sw FFT)": 102.16,
+   "4 Remote FPGA (streaming)": 6.56,
+   "5 FPGA+AIE SoC": 4.44
+  },
+  "radar_radial|10GbE|k=1.0": {
+   "1 Host CPU (raw)": 4.08,
+   "2 Host GPU (raw, GPUDirect)": 1.14,
+   "3 ARM hub (sw FFT)": 100.26,
+   "4 Remote FPGA (streaming)": 4.66,
+   "5 FPGA+AIE SoC": 4.44
+  },
+  "radar_radial|10GbE|k=3.0": {
+   "1 Host CPU (raw)": 12.08,
+   "2 Host GPU (raw, GPUDirect)": 3.14,
+   "3 ARM hub (sw FFT)": 100.26,
+   "4 Remote FPGA (streaming)": 4.66,
+   "5 FPGA+AIE SoC": 4.44
+  },
+  "radar_radial|25GbE|k=1.0": {
+   "1 Host CPU (raw)": 4.06,
+   "2 Host GPU (raw, GPUDirect)": 1.12,
+   "3 ARM hub (sw FFT)": 100.13,
+   "4 Remote FPGA (streaming)": 4.53,
+   "5 FPGA+AIE SoC": 4.44
+  },
+  "radar_radial|25GbE|k=3.0": {
+   "1 Host CPU (raw)": 12.06,
+   "2 Host GPU (raw, GPUDirect)": 3.12,
+   "3 ARM hub (sw FFT)": 100.13,
+   "4 Remote FPGA (streaming)": 4.53,
+   "5 FPGA+AIE SoC": 4.44
+  },
+  "radar_cascade|1GbE|k=1.0": {
+   "1 Host CPU (raw)": "link saturated",
+   "2 Host GPU (raw, GPUDirect)": "link saturated",
+   "3 ARM hub (sw FFT)": 152.16,
+   "4 Remote FPGA (streaming)": 8.65,
+   "5 FPGA+AIE SoC": 6.54
+  },
+  "radar_cascade|1GbE|k=3.0": {
+   "1 Host CPU (raw)": "link saturated",
+   "2 Host GPU (raw, GPUDirect)": "link saturated",
+   "3 ARM hub (sw FFT)": 152.16,
+   "4 Remote FPGA (streaming)": 8.65,
+   "5 FPGA+AIE SoC": 6.54
+  },
+  "radar_cascade|10GbE|k=1.0": {
+   "1 Host CPU (raw)": 6.06,
+   "2 Host GPU (raw, GPUDirect)": 1.62,
+   "3 ARM hub (sw FFT)": 150.26,
+   "4 Remote FPGA (streaming)": 6.75,
+   "5 FPGA+AIE SoC": 6.54
+  },
+  "radar_cascade|10GbE|k=3.0": {
+   "1 Host CPU (raw)": 18.06,
+   "2 Host GPU (raw, GPUDirect)": 4.62,
+   "3 ARM hub (sw FFT)": 150.26,
+   "4 Remote FPGA (streaming)": 6.75,
+   "5 FPGA+AIE SoC": 6.54
+  },
+  "radar_cascade|25GbE|k=1.0": {
+   "1 Host CPU (raw)": 6.06,
+   "2 Host GPU (raw, GPUDirect)": 1.62,
+   "3 ARM hub (sw FFT)": 150.13,
+   "4 Remote FPGA (streaming)": 6.63,
+   "5 FPGA+AIE SoC": 6.54
+  },
+  "radar_cascade|25GbE|k=3.0": {
+   "1 Host CPU (raw)": 18.06,
+   "2 Host GPU (raw, GPUDirect)": 4.62,
+   "3 ARM hub (sw FFT)": 150.13,
+   "4 Remote FPGA (streaming)": 6.63,
+   "5 FPGA+AIE SoC": 6.54
+  }
+ },
+ "breakeven_gpu_ms_radial_10GbE": 4.52,
+ "fpga_tail_vs_ssr_radial_ms": {
+  "ssr=1@250MHz": 8.59,
+  "ssr=1@400MHz": 5.44,
+  "ssr=2@250MHz": 4.39,
+  "ssr=2@400MHz": 2.82,
+  "ssr=4@250MHz": 2.3,
+  "ssr=4@400MHz": 1.51,
+  "ssr=8@250MHz": 1.25,
+  "ssr=8@400MHz": 0.86
+ }
+}
