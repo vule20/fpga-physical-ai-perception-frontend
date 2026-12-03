@@ -141,7 +141,7 @@ def serve(sock, service, stop_requested, on_frame=None):
                     except OSError:
                         log.exception("could not reply to %s", peer)
             try:
-                frame = driver.step()
+                frame = driver.step(read_output=on_frame is not None)
                 if frame is not None and on_frame is not None:
                     on_frame(*frame)
             except Exception:

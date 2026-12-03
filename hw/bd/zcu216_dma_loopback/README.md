@@ -143,6 +143,9 @@ back to DMA. The PYNQ driver commits the route between runs, submits DMA
 frames while active, and publishes the counters through MMIO. Drive one
 instance per loaded overlay and poll `step()` to submit frames as they become
 due. `stop()` lets any current transfer finish and prevents the next one.
+Frame deadlines are spaced one period apart; after a stall of a period or more
+the schedule restarts instead of bursting. The server copies output frames out
+of the DMA buffer only when it writes a frame log.
 
 With the resize IP packaged as above, build from a new directory:
 

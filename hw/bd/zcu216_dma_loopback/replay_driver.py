@@ -134,16 +134,26 @@ class ReplayDriver:
         with self._lock:
             return ReplayStatus(*(self.regs.read(offset) for offset in (STATUS, FRAMES_IN, FRAMES_OUT, ERRORS)))
 
-    def step(self):
-        """Return (source index, output bytes) for a completed frame, or None."""
+    def step(self, *, read_output=True):
+        """Return (source index, output bytes) for a completed frame, or None.
+
+        Pass read_output=False to skip copying the output; its place holds None.
+        """
         with self._lock:
             if self.regs.read(STATUS) != ACTIVE:
                 return None
             if not self.regs.read(RUN):
                 self._stop()
                 return None
-            if time.monotonic() < self._next_submission:
+            now = time.monotonic()
+            if now < self._next_submission:
                 return None
+
+            # Advance from the deadline, not from now, so that lateness does not
+            # accumulate. After a stall of a period or more, restart the schedule.
+            if now - self._next_submission >= self._period:
+                self._next_submission = now
+            self._next_submission += self._period
 
             frames_out = self.regs.read(FRAMES_OUT)
             index = frames_out % len(self._frames)
@@ -153,7 +163,6 @@ class ReplayDriver:
                 self._dma.recvchannel.transfer(self._receive, nbytes=output_bytes)
                 if not self._bypass:
                     self._resize.write(0x00, 1)
-                self._next_submission = time.monotonic() + self._period
                 self._dma.sendchannel.transfer(self._send)
                 self.regs.write(FRAMES_IN, frames_out + 1)
                 wait_for_transfer(self._dma)
@@ -167,4 +176,6 @@ class ReplayDriver:
             self.regs.write(FRAMES_OUT, frames_out + 1)
             if frames_out + 1 == self._limit:
                 self._stop()
+            if not read_output:
+                return index, None
             return index, memoryview(self._receive)[:output_bytes].tobytes()
