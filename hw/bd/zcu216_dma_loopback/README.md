@@ -133,3 +133,50 @@ DROID run passed. Across the 20 full-frame readbacks, the maximum absolute
 error against OpenCV 4.11.0 `INTER_LINEAR` was 1 LSB and the mean was 0.268512 LSB.
 The median transfer time from Arm software timestamps was 24.989 ms per
 frame in the 20-frame run.
+
+## Local replay controls
+
+The controlled variant adds a PL BRAM-backed [AXI-Lite register page](../../../docs/design.md#camera-replay-registers-on-zcu216)
+and a [register-controlled AXI-Stream switch](https://docs.amd.com/r/en-US/pg085-axi4stream-infrastructure/AXI4-Stream-Switch).
+The switch selects the resize path or sends the original RGB8 frame straight
+back to DMA. The PYNQ driver commits the route between runs, submits DMA
+frames while active, and publishes the counters through MMIO. Drive one
+instance per loaded overlay and poll `step()` to submit frames as they become
+due. `stop()` lets any current transfer finish and prevents the next one.
+
+With the resize IP packaged as above, build from a new directory:
+
+```sh
+mkdir "$work/controlled-build"
+(cd "$work/controlled-build" && REPLAY_CONTROLS=1 RESIZE_IP_REPO="$work/ip" \
+  vivado -mode batch -source "$repo/hw/bd/zcu216_dma_loopback/build.tcl")
+```
+
+Copy `replay_controlled.bit`, `replay_controlled.hwh`, the OpenCV `reference`
+directory, and `check_replay.py`, `replay_driver.py`, and
+`check_replay_controls.py` to the board. From the board work directory:
+
+```sh
+sudo -n env XILINX_XRT=/usr /usr/local/share/pynq-venv/bin/python3 \
+  check_replay_controls.py replay_controlled.bit reference
+```
+
+The checker exercises short runs for source exhaustion, loop and frame-count
+limits, rate, bypass and return to resize, readback counters, and stop. The
+host test suite covers these driver transitions with simulated MMIO and DMA,
+including a DMA fault that requires the overlay to be reloaded.
+
+### Controlled replay results
+
+Vivado 2025.2 implemented the controlled variant for `xczu49dr-ffvf1760-2-e`
+at 100 MHz DMA and 300 MHz resize. Routed setup slack was +6.399 ns in the
+DMA domain and +0.611 ns in the resize domain. Overall hold slack was
++0.002 ns. The post-implementation report shows 7,450 LUTs, 11,469 registers,
+16 DSPs, 9.5 BRAM tiles, and no URAM.
+
+On the ZCU216 Rev A with PYNQ 3.0.0, three resized readbacks matched the
+OpenCV reference within 1 LSB. Three bypass readbacks matched the original
+RGB8 bytes, including wrapping to the first frame. The median bypass frame
+interval was 202.437 ms at a requested 5 fps, measured by the Arm software
+clock at completion. After stopping a restarted resize run, `frames_in`
+and `frames_out` both read 1, with zero DMA errors.

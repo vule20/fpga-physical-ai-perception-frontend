@@ -3,7 +3,10 @@ if {$argc != 0 && $argv ne {--validate-only}} {
     error "Expected no Tcl arguments or --validate-only"
 }
 set use_resize [info exists ::env(RESIZE_IP_REPO)]
+set use_replay_controls [expr {[info exists ::env(REPLAY_CONTROLS)] && $::env(REPLAY_CONTROLS) eq "1"}]
+if {$use_replay_controls && !$use_resize} { error "Replay controls require RESIZE_IP_REPO" }
 set design [expr {$use_resize ? "replay_resize" : "replay_loopback"}]
+if {$use_replay_controls} { set design replay_controlled }
 create_project $design . -part xczu49dr-ffvf1760-2-e
 set_property board_part xilinx.com:zcu216:part0:2.0 [current_project]
 if {$use_resize} {
@@ -40,8 +43,10 @@ foreach {from to} {
     connect_bd_intf_net [get_bd_intf_pins $from] [get_bd_intf_pins $to]
 }
 if {$use_resize} {
-    source [file join [file dirname [file normalize [info script]]] resize_path.tcl]
-    add_resize_path $ps $control
+    set scripts [file dirname [file normalize [info script]]]
+    source [file join $scripts resize_path.tcl]
+    if {$use_replay_controls} { source [file join $scripts replay_controls.tcl] }
+    add_resize_path $ps $control $use_replay_controls
 } else {
     connect_bd_intf_net [get_bd_intf_pins dma/M_AXIS_MM2S] [get_bd_intf_pins dma/S_AXIS_S2MM]
 }
