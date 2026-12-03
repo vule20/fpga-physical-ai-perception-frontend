@@ -281,6 +281,64 @@ RGB8. A transfer fault stops the run and requires reloading the overlay before
 restart. The access column describes the driver interface. Raw MMIO writes
 that bypass the driver do not enforce the command or access semantics.
 
+#### Control protocol, version 1
+
+The board server listens on UDP port 50009. All fields are little-endian. A
+datagram is a 12-byte header followed by `count` 8-byte records.
+
+| Header offset | Bytes | Field | Meaning |
+| --- | --- | --- | --- |
+| 0 | 2 | `magic` | ASCII `FE` |
+| 2 | 1 | `version` | Protocol version, `1` |
+| 3 | 1 | `opcode` | `1` read, `2` write. A reply sets bit 7 (`0x81`, `0x82`). |
+| 4 | 4 | `request_id` | Chosen by the host, echoed in the reply |
+| 8 | 1 | `block` | `1` camera replay |
+| 9 | 1 | `status` | `0` in a request; result code in a reply |
+| 10 | 2 | `count` | Number of records, 1 to 16 |
+
+| Record offset | Bytes | Field | Meaning |
+| --- | --- | --- | --- |
+| 0 | 2 | `register` | Register offset from the table above |
+| 2 | 2 | reserved | `0` |
+| 4 | 4 | `value` | Value to write; `0` in a read request |
+
+A successful reply has `status` 0 and one record per requested register, in
+request order, with the value read after the operation. An error reply has
+`count` 0 and applies nothing, except that codes 8 and 9 can follow a failed
+start that left the replay in fault. The server ignores datagrams shorter than
+a header, with a different magic, or with the reply bit set.
+
+| Status | Meaning |
+| --- | --- |
+| 0 | OK |
+| 1 | Bad request: length, `count`, opcode, reserved or `status` field, repeated register, or `run`=0 combined with other writes |
+| 2 | Unsupported protocol version |
+| 3 | Unknown block |
+| 4 | Unknown register |
+| 5 | Write to a read-only register |
+| 6 | Value out of range, or start with `frame_count` 0 |
+| 7 | Busy: settings and start are rejected while active |
+| 8 | Fault: settings and start are rejected until the overlay is reloaded |
+| 9 | Server error |
+
+Writable registers are `run`, `mode` (0 to 3), `frame_count` and `rate_fps`
+(both at least 1). The records of one write are applied together:
+
+- `run`=1 starts a run, using the settings in the same datagram and the stored
+  value of each setting that is absent. Send all of them to start a run in one
+  step.
+- `run`=0, alone, stops after any in-flight frame. It succeeds in any state.
+- Settings without `run` are stored for the next start.
+
+A host that gets no reply resends the identical datagram. The server keeps its
+last 64 replies, keyed by source address, port and `request_id`, and answers a
+repeat from that cache without applying it again. Counters are independent
+reads of one moment between frames: the server does not answer while a frame is
+in flight, so a reply can take as long as one transfer.
+
+The protocol has no authentication or encryption. Run the server only on a
+trusted lab network. It binds to loopback unless an address is given.
+
 ### 6.3 Host library API (C, with Python bindings)
 
 ```

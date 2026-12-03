@@ -180,3 +180,54 @@ RGB8 bytes, including wrapping to the first frame. The median bypass frame
 interval was 202.437 ms at a requested 5 fps, measured by the Arm software
 clock at completion. After stopping a restarted resize run, `frames_in`
 and `frames_out` both read 1, with zero DMA errors.
+
+## Desktop control over UDP
+
+`replay_server.py` runs on the board and is the only process that touches DMA
+and MMIO. It loads the controlled overlay, serves the
+[control protocol](../../../docs/design.md#control-protocol-version-1) and
+polls `ReplayDriver.step()` on one thread. Run one instance per board. The
+protocol has no authentication, so bind it only to a trusted lab network.
+
+Copy `replay_controlled.bit`, `replay_controlled.hwh`, the OpenCV `reference`
+directory, and `check_replay.py`, `replay_driver.py`, `replay_protocol.py` and
+`replay_server.py` to a board work directory. From that directory:
+
+```sh
+sudo -n env XILINX_XRT=/usr /usr/local/share/pynq-venv/bin/python3 \
+  replay_server.py replay_controlled.bit reference/input.rgb --bind "$BOARD_IP"
+```
+
+On the desktop, from the repository root (Python 3.8 or later, no packages):
+
+```sh
+python3 tools/replay_ctl.py --host "$BOARD_IP" version
+python3 tools/replay_ctl.py --host "$BOARD_IP" start --frames 100 --rate 30 --loop
+python3 tools/replay_ctl.py --host "$BOARD_IP" start --frames 20 --bypass
+python3 tools/replay_ctl.py --host "$BOARD_IP" status
+python3 tools/replay_ctl.py --host "$BOARD_IP" stop
+```
+
+A second `start` is rejected until the active run ends or is stopped. Without
+`--loop` a run also ends at the last source frame. Stop the server with Ctrl-C
+or SIGTERM. Frames stay on the board; nothing streams them to the host.
+
+### Verify from the desktop
+
+Start the server with a frame log, which records each completed frame and its
+difference from the reference. This adds work per frame, so leave it off
+otherwise.
+
+```sh
+sudo -n env XILINX_XRT=/usr /usr/local/share/pynq-venv/bin/python3 \
+  replay_server.py replay_controlled.bit reference/input.rgb --bind "$BOARD_IP" \
+  --expected reference/expected.rgb --frame-log frames.jsonl
+```
+
+Then run on the desktop, with the source frame count of the reference (20 here)
+and the absolute board path of `frames.jsonl`:
+
+```sh
+python3 tools/check_replay_udp.py --host "$BOARD_IP" --ssh zcu216 \
+  --frame-log "$BOARD_WORK/frames.jsonl" --source-frames 20
+```
