@@ -37,13 +37,13 @@ def replay(dma, source, send, receive, manifest, count):
     starts = []
     fps = manifest["fps"]
     checksums = manifest["frame_sha256"]
-    start = time.monotonic()
     for index in range(count):
         frame_index = index % len(checksums)
         send[:] = source[frame_index]
-        delay = start + index / fps - time.monotonic()
-        if delay > 0:
-            time.sleep(delay)
+        if starts:
+            delay = starts[0] + index / fps - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
 
         dma.recvchannel.transfer(receive)
         starts.append(time.monotonic())
@@ -51,7 +51,8 @@ def replay(dma, source, send, receive, manifest, count):
         wait_for_transfer(dma)
         if dma.recvchannel.transferred != receive.nbytes:
             raise RuntimeError(f"Frame {index}: short DMA write ({dma.recvchannel.transferred} bytes)")
-        if hashlib.sha256(receive).hexdigest() != checksums[frame_index]:
+        # Hash a CPU-cached copy rather than reading the DMA mapping in OpenSSL.
+        if hashlib.sha256(receive.tobytes()).hexdigest() != checksums[frame_index]:
             raise RuntimeError(f"Frame {index}: SHA-256 differs from manifest entry {frame_index}")
 
     elapsed = time.monotonic() - starts[0]
