@@ -9,6 +9,24 @@ permissions:
   contents: read
 
 jobs:
+  tests:
+    name: Host regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg for tests
+        run: |
+          python3 -m pip install --only-binary=:all: --no-deps imageio-ffmpeg==0.6.0
+          mkdir -p "$RUNNER_TEMP/ffmpeg-bin"
+          ffmpeg_bin=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          ln -s "$ffmpeg_bin" "$RUNNER_TEMP/ffmpeg-bin/ffmpeg"
+          echo "$RUNNER_TEMP/ffmpeg-bin" >> "$GITHUB_PATH"
+      - name: Run host regression tests
+        run: python3 -m unittest discover -s tests -v
+
   models:
     name: Models run
     runs-on: ubuntu-latest
