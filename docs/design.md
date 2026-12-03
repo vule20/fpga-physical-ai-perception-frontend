@@ -254,6 +254,33 @@ version register in each block lets the host library check compatibility.
 | fusion | calib_matrix[12], pairing_window_us, enable |
 | shaper | per-stream priority, rate_limit_mbps, burst_bytes, dst_ip, dst_port |
 
+#### Camera replay registers on ZCU216
+
+The controlled replay overlay exposes `replay_regs`, a 32-bit little-endian
+AXI-Lite page backed by PL BRAM. The Arm-side PYNQ driver initializes the page,
+configures routing, schedules frame transfers, and publishes status. The page
+needs the driver running to act on a command. Offsets are relative to the
+`replay_regs` base address in the overlay handoff.
+
+| Offset | Register | Access through driver | Meaning |
+| --- | --- | --- | --- |
+| `0x00` | `version` | Read | `1` for this register layout, initialized by the driver |
+| `0x04` | `run` | Read/write | `1` requests start, `0` requests stop after any in-flight frame |
+| `0x08` | `mode` | Read/write while idle | Bit 0 wraps the source. Bit 1 bypasses resize. Both settings take effect on start. |
+| `0x0c` | `frame_count` | Read/write while idle | Maximum frames in the next run. With loop disabled, replay can end sooner at source exhaustion. |
+| `0x10` | `rate_fps` | Read/write while idle | Requested whole frames per second, default `30`. The rate is latched on start. |
+| `0x14` | `status` | Read | `0` idle, `1` active, `2` fault |
+| `0x18` | `frames_in` | Read | Frames submitted to DMA in the current or most recent run |
+| `0x1c` | `frames_out` | Read | Frames returned with the expected DMA byte count |
+| `0x20` | `errors` | Read | Replay faults in the current or most recent run |
+
+The driver applies configuration and starts a run together. It resets the
+counters on start and commits the AXI-Stream route only when idle. The bypass
+path returns 1280×720 RGB8 directly from DMA. The resize path returns 512×512
+RGB8. A transfer fault stops the run and requires reloading the overlay before
+restart. The access column describes the driver interface. Raw MMIO writes
+that bypass the driver do not enforce the command or access semantics.
+
 ### 6.3 Host library API (C, with Python bindings)
 
 ```
