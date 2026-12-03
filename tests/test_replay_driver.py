@@ -58,6 +58,28 @@ class ReplayDriverTests(unittest.TestCase):
         self.assertEqual(self.driver.snapshot(), replay.ReplayStatus(replay.IDLE, 3, 3, 0))
         self.resize.write.assert_not_called()
 
+    def test_late_polls_do_not_lower_the_rate(self):
+        self.driver.start(10, rate_fps=10, loop=True)
+        self.assertIsNotNone(self.driver.step())
+        # Poll 20 ms after each 100 ms deadline.
+        for number in range(1, 5):
+            self.clock.return_value = 10.0 + number * 0.1 + (0.02 if number % 2 else 0.001)
+            self.assertIsNotNone(self.driver.step(), number)
+
+    def test_stall_does_not_cause_a_burst(self):
+        self.driver.start(10, rate_fps=10, loop=True)
+        self.driver.step()
+        self.clock.return_value = 11.0
+        self.assertIsNotNone(self.driver.step())
+        self.assertIsNone(self.driver.step())
+        self.clock.return_value = 11.099
+        self.assertIsNone(self.driver.step())
+
+    def test_output_copy_can_be_skipped(self):
+        self.driver.start(1)
+        self.assertEqual(self.driver.step(read_output=False), (0, None))
+        self.assertEqual(self.driver.snapshot(), replay.ReplayStatus(replay.IDLE, 1, 1, 0))
+
     def test_stop_prevents_more_dma_and_restart_clears_counters(self):
         self.driver.start(2)
         self.assertEqual(len(self.driver.step()[1]), replay.RESIZED_BYTES)
