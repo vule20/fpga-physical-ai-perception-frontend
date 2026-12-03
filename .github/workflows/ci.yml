@@ -9,6 +9,23 @@ permissions:
   contents: read
 
 jobs:
+  tests:
+    name: Host regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg if needed
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Run host regression tests
+        run: python3 -m unittest discover -s tests -v
+
   models:
     name: Models run
     runs-on: ubuntu-latest
