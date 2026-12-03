@@ -70,3 +70,66 @@ Vivado 2025.2 overlay at 100 MHz. Frame intervals use Arm software timestamps.
 | Median / p99 frame interval | 33.334 / 33.354 ms |
 | Median / p99 absolute interval jitter | 0.009 / 0.029 ms |
 | Effective DMA DDR read and write bandwidth | 165.889 MB/s |
+
+## Replay through the HLS resize
+
+The resize variant keeps the PS DDR, HP0, and AXI DMA path at 100 MHz. The
+HLS resize IP runs on PL1 at 300 MHz. An AXI-Stream clock converter on each
+side carries the 64-bit stream and per-frame `TLAST`. The control SmartConnect
+also bridges the Arm's AXI-Lite connection into the resize clock domain.
+
+```mermaid
+flowchart LR
+    DDR[PS DDR4] -->|HP0 read| TX[DMA MM2S at 100 MHz]
+    TX --> IN[AXI Stream clock converter]
+    IN --> RESIZE[RGB8 resize at 300 MHz]
+    RESIZE --> OUT[AXI Stream clock converter]
+    OUT --> RX[DMA S2MM at 100 MHz]
+    RX -->|HP0 write| DDR
+```
+
+Run the C simulation and C synthesis in the
+[resize kernel README](../../hls/resize/README.md) and keep the generated
+`resize_hls` project and `reference` directory. In the following commands,
+`repo` is the repository root and `work` is that HLS build directory.
+
+```sh
+RESIZE_HLS_PROJECT="$work/resize_hls" RESIZE_IP_ZIP="$work/resize_top.zip" \
+  vitis-run --mode hls --tcl "$repo/hw/bd/zcu216_dma_loopback/package_resize.tcl"
+mkdir "$work/ip" "$work/board-build"
+unzip -q "$work/resize_top.zip" -d "$work/ip"
+(cd "$work/board-build" && RESIZE_IP_REPO="$work/ip" \
+  vivado -mode batch -source "$repo/hw/bd/zcu216_dma_loopback/build.tcl")
+```
+
+With `RESIZE_IP_REPO` set, the build writes `replay_resize.bit` and
+`replay_resize.hwh`. Copy both files, the `reference` directory, and both
+`check_resize.py` and `check_replay.py` to the ZCU216. From that directory:
+
+```sh
+sudo -n env XILINX_XRT=/usr /usr/local/share/pynq-venv/bin/python3 \
+  check_resize.py replay_resize.bit reference --frames 20
+```
+
+The checker verifies the DMA receive length and compares every output
+channel sample against OpenCV with a 1 LSB tolerance. Its transfer time
+covers the Arm's resize start through DMA completion and cache synchronization.
+
+### Resize verification results
+
+Vivado 2025.2 post-implementation results for `xczu49dr-ffvf1760-2-e` at
+100 MHz DMA and 300 MHz resize (2026-12-03):
+
+| Metric | Result |
+| --- | ---: |
+| DMA setup / hold slack | +5.654 / +0.006 ns |
+| Resize setup / hold slack | +0.639 / +0.008 ns |
+| LUTs / registers / DSPs | 6,483 / 10,689 / 16 |
+| BRAM tiles / URAM | 7.5 / 0 |
+
+On a ZCU216 Rev A with PYNQ 3.0.0, the clock registers reported 99.999 MHz
+for DMA and 299.997 MHz for resize. The first frame and then the 20-frame
+DROID run passed. Across the 20 full-frame readbacks, the maximum absolute
+error against OpenCV 4.11.0 `INTER_LINEAR` was 1 LSB and the mean was 0.268512 LSB.
+The median transfer time from Arm software timestamps was 24.989 ms per
+frame in the 20-frame run.
