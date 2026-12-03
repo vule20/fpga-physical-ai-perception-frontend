@@ -116,6 +116,20 @@ class ReplayDriver:
             if self.regs.read(STATUS) == ACTIVE:
                 self._stop()
 
+    def configure(self, frame_count, rate_fps, mode):
+        """Store settings for the next start. Allowed only while idle."""
+        with self._lock:
+            if self.regs.read(STATUS) != IDLE:
+                raise RuntimeError("replay settings can change only while idle")
+            self.regs.write(MODE, mode)
+            self.regs.write(FRAME_COUNT, frame_count)
+            self.regs.write(RATE_FPS, rate_fps)
+
+    def read_registers(self):
+        """Return the whole register page as an offset to value mapping."""
+        with self._lock:
+            return {offset: self.regs.read(offset) for offset in range(VERSION, ERRORS + 4, 4)}
+
     def snapshot(self):
         with self._lock:
             return ReplayStatus(*(self.regs.read(offset) for offset in (STATUS, FRAMES_IN, FRAMES_OUT, ERRORS)))
