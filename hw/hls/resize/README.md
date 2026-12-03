@@ -85,6 +85,10 @@ masks, a single final `TLAST` per frame, a maximum absolute error of 1 LSB and
 The stalled run checks the stream protocol; its latency depends on the stall
 pattern and is not a throughput figure.
 
+Co-simulation without stalls was also run on all 20 DROID frames, as ten
+two-frame runs because of simulator memory use. All ten passed, with a maximum
+absolute error of 1 LSB, a mean of 0.268512 LSB and the same latency in each.
+
 Vitis HLS 2025.2 C synthesis on `xczu49dr-ffvf1760-2-e` at the 300 MHz
 target (2026-12-03):
 
