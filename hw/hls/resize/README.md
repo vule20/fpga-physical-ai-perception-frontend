@@ -23,7 +23,7 @@ replay register map separately.
 
 Use Vitis HLS 2025.2, Vivado/XSim 2025.2 for RTL co-simulation, and Python
 with NumPy and OpenCV. The kernel uses `xf::cv::resize` from the AMD Vitis
-Vision 2025.2 branch, revision `e22b32c885e1803fc0ada751e912b02cfcd24f87`.
+Vision 2025.2 branch, revision `b26c3c57586086f13cc17105b1a9d4eb54a66a41`.
 The Tcl script targets `xczu49dr-ffvf1760-2-e` at 300 MHz.
 
 From the repository root:
@@ -35,7 +35,7 @@ vision="$work/Vitis_Libraries"
 git init -q "$vision"
 git -C "$vision" sparse-checkout set vision/L1/include
 git -C "$vision" fetch --depth=1 https://github.com/Xilinx/Vitis_Libraries.git \
-  e22b32c885e1803fc0ada751e912b02cfcd24f87
+  b26c3c57586086f13cc17105b1a9d4eb54a66a41
 git -C "$vision" checkout --detach FETCH_HEAD
 
 python3 tools/prepare_droid_replay.py --output-dir "$work/fixture"
@@ -73,23 +73,36 @@ Vitis HLS 2025.2 C simulation against OpenCV 4.11.0 gave a maximum absolute
 error of 1 LSB and a mean of 0.268512 LSB across 20 DROID frames. No channel
 sample exceeded the 1 LSB tolerance.
 
-XSim 2025.2 RTL co-simulation with randomized stalls produced 98,304 AXI
-beats per frame on two DROID frames. Each frame had full byte-valid masks
-and a single final `TLAST`. Against OpenCV, the maximum absolute error was
-1 LSB and the mean was 0.239181 LSB. The two transactions took 19,302,694
-and 19,341,674 simulated cycles with stalls enabled.
+XSim 2025.2 RTL co-simulation on two DROID frames passed, with full byte-valid
+masks, a single final `TLAST` per frame, a maximum absolute error of 1 LSB and
+(with stalls) a mean of 0.239181 LSB.
+
+| Co-simulation (2026-12-03) | Latency per frame, average |
+| --- | ---: |
+| No stalls | 1,168,362 cycles (3.89 ms at 300 MHz) |
+| Randomized top-level stalls | 16,806,486 cycles |
+
+The stalled run checks the stream protocol; its latency depends on the stall
+pattern and is not a throughput figure.
 
 Vitis HLS 2025.2 C synthesis on `xczu49dr-ffvf1760-2-e` at the 300 MHz
 target (2026-12-03):
 
 | C synthesis estimate | Value |
 | --- | ---: |
-| Clock period | 2.412 ns |
-| Frame latency | 7,375,384 cycles (24.585 ms at target clock) |
-| Frame initiation interval | 7,375,381 cycles |
-| Vitis Vision resize loop initiation interval | 8 cycles |
-| LUT / FF / DSP | 4,058 / 3,182 / 16 |
+| Clock period | 2.498 ns |
+| Frame latency | 945,050 cycles (3.150 ms at target clock) |
+| Frame initiation interval | 945,048 cycles |
+| Vitis Vision resize loop initiation interval | 1 cycle |
+| LUT / FF / DSP | 4,291 / 4,039 / 16 |
 | BRAM18K / URAM | 9 / 0 |
+
+The no-stall co-simulation is about 24% slower than the synthesis estimate;
+the cause has not been investigated.
+
+The library revision matters: with the 2025.2 branch revision `e22b32c` the
+resize loop had an initiation interval of 8 (24.585 ms per frame), caused by a
+carried dependence in its flattened row and column loop.
 
 Vivado implementation and board timing are measured when the kernel is
 integrated with the replay design.
