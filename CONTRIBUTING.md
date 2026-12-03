@@ -107,6 +107,15 @@ Use the [PR template](.github/pull_request_template.md). In short:
 - **Commits:** list with one-line descriptions.
 - If an agent wrote the description, say so in the footer.
 
+## Testing
+
+Add host-side regression tests under `tests/` when a change adds or modifies
+host-side behavior. Run `python3 -m unittest discover -s tests -v` from the
+repository root and record the result in the PR. Generate small fixtures at
+test time and keep the suite runnable without a network or FPGA board. Keep
+HLS and RTL testbenches with the block they exercise. Report real-data and
+hardware results with the reproduction commands in the PR.
+
 ## Repository hygiene
 
 - Never commit build outputs, bitstreams (unless a release asks for one),

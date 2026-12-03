@@ -25,7 +25,8 @@ hw/        HLS and RTL blocks, Vivado projects (planned)
   rtl/<block>/   small RTL blocks with their own testbenches
   bd/            Vivado block design, rebuilt from Tcl
 host/      host receiver and host library, C with Python bindings (planned)
-tools/     replay, packet and test utilities (planned)
+tools/     replay, packet and test utilities
+tests/     automated host-side regression tests
 .agents/skills/  shared agent skills (SKILL.md format); .claude/skills links here
 ```
 
@@ -50,6 +51,20 @@ layout.
   and the tolerance in the kernel's README.
 - **Interfaces follow docs/design.md.** If a change alters the packet header,
   payload layout or a register map, update docs/design.md in the same commit.
+
+## Tests
+
+- Put host-side automated regression tests under `tests/`. Name Python
+  tests `test_*.py` and run `python3 -m unittest discover -s tests -v`
+  from the repository root before opening the PR.
+- Add or update tests for changes to host-side behavior. For a bug fix,
+  include a case that reproduces the failure before the fix when practical.
+  Prefer exercising the public entry point and checking observable output.
+- Keep the host suite runnable without network access, recorded datasets,
+  vendor FPGA tools, or a board. Generate small fixtures under temporary
+  directories. Document any tool dependencies and make them available in CI.
+- Keep HLS and RTL testbenches alongside their blocks. Document real-data
+  and hardware validation in the relevant component README and PR.
 
 ## Reporting numbers
 
