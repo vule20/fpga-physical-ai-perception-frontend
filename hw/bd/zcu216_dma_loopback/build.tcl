@@ -2,9 +2,14 @@
 if {$argc != 0 && $argv ne {--validate-only}} {
     error "Expected no Tcl arguments or --validate-only"
 }
-set design replay_loopback
+set use_resize [info exists ::env(RESIZE_IP_REPO)]
+set design [expr {$use_resize ? "replay_resize" : "replay_loopback"}]
 create_project $design . -part xczu49dr-ffvf1760-2-e
 set_property board_part xilinx.com:zcu216:part0:2.0 [current_project]
+if {$use_resize} {
+    set_property ip_repo_paths [file normalize $::env(RESIZE_IP_REPO)] [current_project]
+    update_ip_catalog
+}
 create_bd_design $design
 
 set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:zynq_ultra_ps_e:3.5 ps]
@@ -31,9 +36,14 @@ foreach {from to} {
     dma/M_AXI_MM2S memory/S00_AXI
     dma/M_AXI_S2MM memory/S01_AXI
     memory/M00_AXI ps/S_AXI_HP0_FPD
-    dma/M_AXIS_MM2S dma/S_AXIS_S2MM
 } {
     connect_bd_intf_net [get_bd_intf_pins $from] [get_bd_intf_pins $to]
+}
+if {$use_resize} {
+    source [file join [file dirname [file normalize [info script]]] resize_path.tcl]
+    add_resize_path $ps $control
+} else {
+    connect_bd_intf_net [get_bd_intf_pins dma/M_AXIS_MM2S] [get_bd_intf_pins dma/S_AXIS_S2MM]
 }
 connect_bd_net [get_bd_pins ps/pl_clk0] [get_bd_pins {
     ps/maxihpm0_fpd_aclk ps/saxihp0_fpd_aclk dma/s_axi_lite_aclk
