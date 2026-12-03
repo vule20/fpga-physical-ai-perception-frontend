@@ -1,0 +1,72 @@
+# ZCU216 DDR replay loopback
+
+The block design connects AXI DMA's memory-to-stream output directly to its
+stream-to-memory input. Both memory channels use the Zynq UltraScale+ PS
+DDR through HP0. The PYNQ image exposes PS DDR through `pynq.allocate`, so
+this check can reuse the board's existing memory setup. The Arm cores
+schedule transfers at the fixture frame rate and verify the returned bytes.
+
+## Build
+
+From the repository root, use Vivado 2025.2 with the ZCU216 2.0 board files
+and a synthesis license for `xczu49dr-ffvf1760-2-e`. The design targets a
+100 MHz PL clock.
+
+```sh
+repo=$PWD
+build=$(mktemp -d)
+(cd "$build" && vivado -mode batch -source "$repo/hw/bd/zcu216_dma_loopback/build.tcl")
+```
+
+The build writes `replay_loopback.bit`, `replay_loopback.hwh`, `timing.rpt`,
+and `utilization.rpt` to the build directory. To validate the block design
+and generate its IP outputs without synthesis, add `-tclargs --validate-only`
+to the Vivado command in a fresh build directory.
+
+## Verify on the board
+
+Generate the fixture with `python3 tools/prepare_droid_replay.py`. Copy
+`data/droid-replay/` as `fixture/`, along with `check_replay.py` and the
+paired `.bit` and `.hwh` files, to a working directory on the ZCU216. Run
+with the board's PYNQ environment and privileges to program the PL. The
+script loads the loopback overlay in place of the current PL design.
+
+```sh
+sudo -n env XILINX_XRT=/usr /usr/local/share/pynq-venv/bin/python3 \
+  check_replay.py replay_loopback.bit fixture --frames 1
+```
+
+After one frame passes, repeat with `--frames 44` for the full fixture and
+`--frames 18001` to schedule 10 minutes between the first and last frame at
+30 fps. The source cycles when the requested count exceeds the fixture
+length. Ctrl-C stops the run.
+The script checks the returned length and SHA-256 every time. It reports
+submission intervals and absolute jitter relative to the target period from
+an Arm software clock. The reported DMA DDR bandwidth counts one frame
+read and one frame write per completed transfer over elapsed time. It is
+an effective data rate and excludes other DDR traffic.
+
+## Verification status
+
+Vivado 2025.2 implemented the design on `xczu49dr-ffvf1760-2-e` at 100 MHz
+with +6.423 ns setup slack and +0.013 ns hold slack. The post-implementation
+report shows 4,554 LUTs, 7,356 registers, three BRAM tiles, and no URAM or DSPs.
+
+On a ZCU216 Rev A with PYNQ 3.0.0, all 44 fixture frames matched the manifest
+after AXI DMA readback. The initial run averaged 20.31 fps. On-board profiling
+showed SHA-256 over the DMA mapping took about 42 ms per frame. The checker
+now hashes a CPU-cached copy of each readback buffer so every frame can be
+verified at the target rate.
+
+The 10-minute hardware run used the ZCU216 Rev A, PYNQ 3.0.0, and the
+Vivado 2025.2 overlay at 100 MHz. Frame intervals use Arm software timestamps.
+
+| Metric | Result |
+| --- | ---: |
+| Frames verified | 18,001 |
+| SHA-256 mismatches | 0 |
+| Elapsed time | 600.030 s |
+| Sustained rate | 30.000 fps |
+| Median / p99 frame interval | 33.334 / 33.354 ms |
+| Median / p99 absolute interval jitter | 0.009 / 0.029 ms |
+| Effective DMA DDR read and write bandwidth | 165.889 MB/s |
