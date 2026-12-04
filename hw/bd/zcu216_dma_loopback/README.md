@@ -203,6 +203,14 @@ On the ZCU216 Rev A with PYNQ 3.0.0, DMA plus resize took 4.603 ms median and
 completion), down from 25.1 ms. Resized readback stayed within 1 LSB of OpenCV
 on all 20 reference frames.
 
+A 10-minute run of this overlay through the UDP server at 60 fps requested, in
+resize mode and without a frame log, measured 60.0007 fps over 599.1 s on the
+same board, with 36,000 frames in, 36,000 out and no errors (code at
+`9528428`). The rate is the `frames_out` difference over desktop clock time,
+from `tools/measure_replay_rate.py --rate 60`. The server did not copy output
+frames. The run did not check pixel content or per-frame jitter, did not cover
+bypass, and replayed one stream, so it does not demonstrate two cameras.
+
 ## Desktop control over UDP
 
 `replay_server.py` runs on the board and is the only process that touches DMA
