@@ -1,6 +1,7 @@
 # Sensor-to-Tensor Front-End: Architecture and Design Spec
 
-Status: design, before synthesis. Last updated 2026-12-02.
+This spec describes the target architecture and the interfaces in use. The
+[build plan](build-plan.md#current-progress) tracks implementation and validation.
 
 All estimates come from datasheet resources plus the assumptions stated in
 [`models/frontend_estimates.py`](../models/frontend_estimates.py). Vivado
@@ -12,7 +13,8 @@ The FPGA owns everything before sensor data becomes a tensor. The whole model
 runs on the host's NPU or GPU. A radar chain, a camera chain with
 patch-change detection, a PTP time base and early fusion run in the ZCU216's
 programmable logic (PL). Fused, time-stamped tokens go out over Ethernet to any
-host: the Ryzen AI Max+ 395 first, then GPUs or other NPUs.
+host. Early bring-up uses a desktop, and the Ryzen AI Max+ 395 is the target
+for the model and offload study.
 
 Headline estimates (Section 7):
 
@@ -239,7 +241,11 @@ All fragments of a message share `seq`, `msg_type`, `t_capture` and
 `frag_count`; the message is their payloads in `frag_idx` order. The default
 payload is 1440 bytes, which fits a 1500-byte MTU. A receiver detects lost
 packets from missing `frag_idx` values and lost messages from gaps in `seq`.
-Until phase 1 adds the PL counter, the timestamps come from a software clock.
+
+The host packet generator uses software timestamps. The controlled replay
+overlay exposes PL capture times through AXI-Lite. Sender integration and
+clock alignment are tracked in the
+[timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32).
 
 Payload types:
 
@@ -250,9 +256,6 @@ Payload types:
   and 768 B of RGB (16x16x3, uint8).
 - **rd_map:** a 512x256 uint16 magnitude map (debug).
 - **event:** a short typed record, such as a large scene change or a stream fault.
-
-The exact bit layout of `frag_idx`, `frag_count` and `payload_len` is fixed in
-phase 1 and recorded here.
 
 ### 6.2 Control plane (UDP to the Arm cores)
 
