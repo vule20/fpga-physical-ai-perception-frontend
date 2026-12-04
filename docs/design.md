@@ -169,7 +169,7 @@ Dataset parameters follow RADIal: 512 samples per chirp, 256 chirps per frame,
 1. **Demosaic** if the input is Bayer (Vitis Vision).
 2. **Resize** to the model input, 512x512 (Vitis Vision, bilinear).
 3. **Patchify** into 16x16 tiles (1,024 patches), in the layout the host kernel
-   expects. Confirm the patch size from the encoder config.
+   expects. 16 matches SmolVLA's encoder config.
 4. **Patch-change filter:** per patch p with P x P pixels and C channels,
 
    D_p = (1 / (P^2 C)) * sum over pixels in p of |I_t - I_ref|,
@@ -406,6 +406,17 @@ Transfer time per frame at 90% UDP payload efficiency:
 | Changed patches, 10% | 78,872 | 0.70 | 0.07 | 0.03 |
 | Radar detections | 16,384 | 0.15 | 0.015 | 0.006 |
 
+The two "changed patches" rows are estimates with assumed fractions and a 4-byte
+header per patch; section 6.1 specifies 2 bytes. A host model run on DROID video
+([results](../models/results/patch_change.md), 16x16 patches, no refresh, about
+15 Hz frames, not hardware) measured these mean sizes per frame:
+
+| Threshold | External camera | Wrist camera |
+| ---: | --- | --- |
+| 2 | 169,856 B (21.3% of patches) | 417,536 B (52.8%) |
+| 4 | 90,029 B (11.2% of patches) | 292,004 B (36.9%) |
+| 8 | 51,311 B (6.2% of patches) | 171,130 B (21.5%) |
+
 With one radar plus two cameras per suite, raw data allows ~0.5 suites per 1GbE
 link and ~5 per 10GbE; reduced data allows ~8 and ~79.
 
@@ -484,7 +495,9 @@ See [build-plan.md](build-plan.md).
 Open questions:
 
 - Are RADIal's ADC samples real or complex? Decides whether half the cube fits on chip.
-- What is the SmolVLA vision encoder's patch size? Sets the patch tile size.
+- SmolVLA's encoder uses 16x16 patches at 512x512 and pads to keep the aspect
+  ratio ([source](../models/results/patch_change.md#encoder-patch-size)). Should
+  the resize pad instead of stretch?
 - Which NIC can the Ryzen machine take: a PCIe slot, or USB4 only?
 - Does the AMD 10G/25G Ethernet subsystem IP provide 1588 hardware timestamps
   in the configuration used here?

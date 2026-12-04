@@ -1,0 +1,3363 @@
+{
+ "source": "model run on a host over recorded DROID video; not hardware",
+ "data": {
+  "manifest": "tools/droid_clips.json",
+  "episodes": 15
+ },
+ "environment": {
+  "python": "3.11.10",
+  "numpy": "2.4.6",
+  "opencv": "4.11.0"
+ },
+ "resize": "OpenCV INTER_LINEAR, aspect ratio not preserved",
+ "settings": [
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 1,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.39972272323006897,
+     "median": 0.376953125,
+     "p95": 0.80078125,
+     "max": 0.990234375,
+     "clip_mean_min": 0.18550430006811988,
+     "clip_mean_max": 0.6298705543933054
+    },
+    "bytes_per_frame": {
+     "mean": 316553.06523272215,
+     "median": 298118.0,
+     "p95": 644194.4999999999,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 2.484360716652149,
+    "patch_error": {
+     "mean": 0.3894412963590262,
+     "p99": 0.9869791666666666,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 32.0,
+     "max": 147
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.6793763048449099,
+     "median": 0.7822265625,
+     "p95": 0.9375,
+     "max": 0.998046875,
+     "clip_mean_min": 0.425551123489426,
+     "clip_mean_max": 0.833776641310307
+    },
+    "bytes_per_frame": {
+     "mean": 536471.07244844,
+     "median": 617668.0,
+     "p95": 740098.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 1.4659355189660923,
+    "patch_error": {
+     "mean": 0.1971297373658737,
+     "p99": 0.9765625,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 20.0,
+     "max": 96
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 2,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.21317857024482942,
+     "median": 0.1806640625,
+     "p95": 0.5107421875,
+     "max": 0.9609375,
+     "clip_mean_min": 0.08054378831743869,
+     "clip_mean_max": 0.3924575869508368
+    },
+    "bytes_per_frame": {
+     "mean": 169855.71156558534,
+     "median": 143348.0,
+     "p95": 404378.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 4.630000326461438,
+    "patch_error": {
+     "mean": 1.0267743238836051,
+     "p99": 1.96484375,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 74.0,
+     "max": 199
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.528135977266702,
+     "median": 0.60009765625,
+     "p95": 0.849609375,
+     "max": 0.9580078125,
+     "clip_mean_min": 0.280311791918429,
+     "clip_mean_max": 0.7011568839089912
+    },
+    "bytes_per_frame": {
+     "mean": 417536.4082496034,
+     "median": 473678.0,
+     "p95": 671568.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 1.883505209274758,
+    "patch_error": {
+     "mean": 0.5792387066424575,
+     "p99": 1.9609375,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 46.0,
+     "max": 189
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 3,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.1452405827404101,
+     "median": 0.1181640625,
+     "p95": 0.3818359375,
+     "max": 0.9111328125,
+     "clip_mean_min": 0.05816001788147139,
+     "clip_mean_max": 0.26213348260983266
+    },
+    "bytes_per_frame": {
+     "mean": 116429.6308180536,
+     "median": 93298.0,
+     "p95": 306588.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 6.7545692146784315,
+    "patch_error": {
+     "mean": 1.5199405264892363,
+     "p99": 2.91796875,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 112.0,
+     "max": 227
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.43640952246818665,
+     "median": 0.4765625,
+     "p95": 0.78125,
+     "max": 0.91015625,
+     "clip_mean_min": 0.21731318447885195,
+     "clip_mean_max": 0.5956495853892544
+    },
+    "bytes_per_frame": {
+     "mean": 345403.16657852987,
+     "median": 376658.0,
+     "p95": 617668.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 2.2768523166425547,
+    "patch_error": {
+     "mean": 0.9861243110783491,
+     "p99": 2.9427083333333335,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 77.0,
+     "max": 210
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 4,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.11166906736123387,
+     "median": 0.08984375,
+     "p95": 0.30859375,
+     "max": 0.857421875,
+     "clip_mean_min": 0.04658759394778481,
+     "clip_mean_max": 0.1869603207236842
+    },
+    "bytes_per_frame": {
+     "mean": 90029.16537376586,
+     "median": 71738.0,
+     "p95": 247298.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 8.735302573727548,
+    "patch_error": {
+     "mean": 1.8901362053584172,
+     "p99": 3.8541666666666665,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 153.0,
+     "max": 238
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.368505462398374,
+     "median": 0.388671875,
+     "p95": 0.7001953125,
+     "max": 0.853515625,
+     "clip_mean_min": 0.1788466531344411,
+     "clip_mean_max": 0.5023600260416666
+    },
+    "bytes_per_frame": {
+     "mean": 292003.74123038957,
+     "median": 307358.0,
+     "p95": 554528.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 2.693225767198335,
+    "patch_error": {
+     "mean": 1.422115652246836,
+     "p99": 3.9270833333333335,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 102.5,
+     "max": 233
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 6,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.07879652697984797,
+     "median": 0.0654296875,
+     "p95": 0.228515625,
+     "max": 0.751953125,
+     "clip_mean_min": 0.03416732594936709,
+     "clip_mean_max": 0.14879695811170213
+    },
+    "bytes_per_frame": {
+     "mean": 64178.37023977433,
+     "median": 51718.0,
+     "p95": 182964.49999999985,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 12.253848096513542,
+    "patch_error": {
+     "mean": 2.449346083250558,
+     "p99": 5.704427083333333,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 178.0,
+     "max": 243
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.2726573546306115,
+     "median": 0.271484375,
+     "p95": 0.5498046875,
+     "max": 0.7890625,
+     "clip_mean_min": 0.13536454399546827,
+     "clip_mean_max": 0.4096971821581197
+    },
+    "bytes_per_frame": {
+     "mean": 216629.2515423938,
+     "median": 214958.0,
+     "p95": 437025.9999999997,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 3.630313055142035,
+    "patch_error": {
+     "mean": 2.3454868943219025,
+     "p99": 5.890625,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 133.0,
+     "max": 237
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 8,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.06243457359245183,
+     "median": 0.05078125,
+     "p95": 0.18378906249999982,
+     "max": 0.6201171875,
+     "clip_mean_min": 0.027998912183544302,
+     "clip_mean_max": 0.12745595079787234
+    },
+    "bytes_per_frame": {
+     "mean": 51311.41502115656,
+     "median": 40168.0,
+     "p95": 148738.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 15.326648069941958,
+    "patch_error": {
+     "mean": 2.8824865284879784,
+     "p99": 7.561197916666667,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 192.0,
+     "max": 251
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.2147990469799399,
+     "median": 0.2021484375,
+     "p95": 0.4638671875,
+     "max": 0.7294921875,
+     "clip_mean_min": 0.11072330532477341,
+     "clip_mean_max": 0.36032930466524216
+    },
+    "bytes_per_frame": {
+     "mean": 171129.7574475586,
+     "median": 160288.0,
+     "p95": 368188.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 4.595530384252406,
+    "patch_error": {
+     "mean": 3.2652176470108727,
+     "p99": 7.837239583333333,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 150.0,
+     "max": 247
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 12,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.04477634871619233,
+     "median": 0.0341796875,
+     "p95": 0.13671875,
+     "max": 0.390625,
+     "clip_mean_min": 0.019627043596730245,
+     "clip_mean_max": 0.0999771442819149
+    },
+    "bytes_per_frame": {
+     "mean": 37425.078631875884,
+     "median": 27078.0,
+     "p95": 111008.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 21.013502943723303,
+    "patch_error": {
+     "mean": 3.6760177459456056,
+     "p99": 11.287760416666666,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 213.0,
+     "max": 252
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.15520871305010606,
+     "median": 0.1337890625,
+     "p95": 0.3828125,
+     "max": 0.6259765625,
+     "clip_mean_min": 0.08119913082797428,
+     "clip_mean_max": 0.2947410300925926
+    },
+    "bytes_per_frame": {
+     "mean": 124268.2062400846,
+     "median": 106388.0,
+     "p95": 304585.9999999997,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 6.328505285419694,
+    "patch_error": {
+     "mean": 4.893452507145795,
+     "p99": 11.704427083333334,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 170.0,
+     "max": 251
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 16,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.034573109090507335,
+     "median": 0.025390625,
+     "p95": 0.107421875,
+     "max": 0.36328125,
+     "clip_mean_min": 0.01411358991825613,
+     "clip_mean_max": 0.08181308178191489
+    },
+    "bytes_per_frame": {
+     "mean": 29401.30394922426,
+     "median": 20148.0,
+     "p95": 87138.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 26.748201418486733,
+    "patch_error": {
+     "mean": 4.364137548498691,
+     "p99": 15.005208333333334,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 222.0,
+     "max": 252
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.12270046974416755,
+     "median": 0.1005859375,
+     "p95": 0.3271484375,
+     "max": 0.556640625,
+     "clip_mean_min": 0.06471275490936555,
+     "clip_mean_max": 0.24968004362535612
+    },
+    "bytes_per_frame": {
+     "mean": 98703.88048651507,
+     "median": 80208.0,
+     "p95": 260388.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 7.967589482030976,
+    "patch_error": {
+     "mean": 6.405054116903632,
+     "p99": 15.569010416666666,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 184.0,
+     "max": 251
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 24,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.022970711065936008,
+     "median": 0.0146484375,
+     "p95": 0.07421875,
+     "max": 0.2998046875,
+     "clip_mean_min": 0.008099880790190736,
+     "clip_mean_max": 0.05842544880319149
+    },
+    "bytes_per_frame": {
+     "mean": 20277.238363892808,
+     "median": 11678.0,
+     "p95": 60188.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 38.78397964687245,
+    "patch_error": {
+     "mean": 5.445088342985024,
+     "p99": 22.346354166666668,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 233.0,
+     "max": 254
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.08413522611788618,
+     "median": 0.0654296875,
+     "p95": 0.24609375,
+     "max": 0.4677734375,
+     "clip_mean_min": 0.04426984988670695,
+     "clip_mean_max": 0.1869129496082621
+    },
+    "bytes_per_frame": {
+     "mean": 68376.35889300193,
+     "median": 51718.0,
+     "p95": 198018.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 11.501519132228733,
+    "patch_error": {
+     "mean": 9.356480007501995,
+     "p99": 23.274739583333332,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 199.0,
+     "max": 255
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 1,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.40912893456116317,
+     "median": 0.37890625,
+     "p95": 0.875,
+     "max": 1.0,
+     "clip_mean_min": 0.1973374701975477,
+     "clip_mean_max": 0.6353254118723849
+    },
+    "bytes_per_frame": {
+     "mean": 323950.0610014104,
+     "median": 300428.0,
+     "p95": 693128.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 2.427633436983906,
+    "patch_error": {
+     "mean": 0.3628178212632976,
+     "p99": 0.984375,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 30.0,
+     "max": 147
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.6853464881031283,
+     "median": 0.787109375,
+     "p95": 0.9571777343749996,
+     "max": 1.0,
+     "clip_mean_min": 0.43740853946374625,
+     "clip_mean_max": 0.8365671258223685
+    },
+    "bytes_per_frame": {
+     "mean": 541165.9957694341,
+     "median": 620748.0,
+     "p95": 757038.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 1.4532176931808967,
+    "patch_error": {
+     "mean": 0.18626996778944602,
+     "p99": 0.9752604166666666,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 18.0,
+     "max": 107
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 2,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.23095245658034294,
+     "median": 0.1796875,
+     "p95": 0.576171875,
+     "max": 1.0,
+     "clip_mean_min": 0.1036327060626703,
+     "clip_mean_max": 0.4036655825052301
+    },
+    "bytes_per_frame": {
+     "mean": 183833.0035260931,
+     "median": 142578.0,
+     "p95": 459818.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 4.277969596946582,
+    "patch_error": {
+     "mean": 0.8510854241281974,
+     "p99": 1.9544270833333333,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 64.0,
+     "max": 199
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.5390614644088016,
+     "median": 0.609375,
+     "p95": 0.8818359375,
+     "max": 1.0,
+     "clip_mean_min": 0.29726444486404835,
+     "clip_mean_max": 0.7072903817160088
+    },
+    "bytes_per_frame": {
+     "mean": 426128.15864621894,
+     "median": 480608.0,
+     "p95": 697748.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 1.8455292945165667,
+    "patch_error": {
+     "mean": 0.5255619818574059,
+     "p99": 1.9557291666666667,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 44.0,
+     "max": 189
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 3,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.16738785326807495,
+     "median": 0.1162109375,
+     "p95": 0.4499999999999993,
+     "max": 1.0,
+     "clip_mean_min": 0.0830850721914557,
+     "clip_mean_max": 0.27701891017259417
+    },
+    "bytes_per_frame": {
+     "mean": 133846.12940761636,
+     "median": 92528.0,
+     "p95": 362297.4999999996,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 5.875642452124947,
+    "patch_error": {
+     "mean": 1.1411635457475453,
+     "p99": 2.8854166666666665,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 97.0,
+     "max": 227
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.45080648390553196,
+     "median": 0.4833984375,
+     "p95": 0.8185058593749996,
+     "max": 1.0,
+     "clip_mean_min": 0.2371247167673716,
+     "clip_mean_max": 0.6055694044682017
+    },
+    "bytes_per_frame": {
+     "mean": 356724.86761854397,
+     "median": 382048.0,
+     "p95": 648468.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 2.2045897872221065,
+    "patch_error": {
+     "mean": 0.8730228647012037,
+     "p99": 2.9348958333333335,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 73.0,
+     "max": 210
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 4,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.1360719089733958,
+     "median": 0.0888671875,
+     "p95": 0.375,
+     "max": 1.0,
+     "clip_mean_min": 0.0708780409414557,
+     "clip_mean_max": 0.20981745134320176
+    },
+    "bytes_per_frame": {
+     "mean": 109219.43335684061,
+     "median": 70968.0,
+     "p95": 305394.4999999999,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 7.200476836668594,
+    "patch_error": {
+     "mean": 1.328961013012619,
+     "p99": 3.7864583333333335,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 123.0,
+     "max": 237
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.3850819981110817,
+     "median": 0.39697265625,
+     "p95": 0.7501464843749996,
+     "max": 1.0,
+     "clip_mean_min": 0.20060836008308158,
+     "clip_mean_max": 0.5149139939692983
+    },
+    "bytes_per_frame": {
+     "mean": 305039.44896879955,
+     "median": 314288.0,
+     "p95": 596723.9999999994,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 2.578132115890489,
+    "patch_error": {
+     "mean": 1.2355762693841816,
+     "p99": 3.9166666666666665,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 95.0,
+     "max": 210
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 6,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.10555592766704967,
+     "median": 0.064453125,
+     "p95": 0.2902343749999998,
+     "max": 1.0,
+     "clip_mean_min": 0.06115568136867089,
+     "clip_mean_max": 0.17267381099232457
+    },
+    "bytes_per_frame": {
+     "mean": 85221.82404795487,
+     "median": 50948.0,
+     "p95": 239174.49999999985,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 9.228058760599511,
+    "patch_error": {
+     "mean": 1.5821377697623715,
+     "p99": 5.537760416666667,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 154.0,
+     "max": 243
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.2921485617709438,
+     "median": 0.2744140625,
+     "p95": 0.6025390625,
+     "max": 1.0,
+     "clip_mean_min": 0.15935670789274925,
+     "clip_mean_max": 0.42528601317663817
+    },
+    "bytes_per_frame": {
+     "mean": 231957.0428344791,
+     "median": 217268.0,
+     "p95": 483071.9999999992,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 3.3904208744426247,
+    "patch_error": {
+     "mean": 1.9918493082319115,
+     "p99": 5.873697916666667,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 126.0,
+     "max": 246
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 8,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.0904674587347534,
+     "median": 0.05078125,
+     "p95": 0.25136718749999964,
+     "max": 1.0,
+     "clip_mean_min": 0.056356309335443035,
+     "clip_mean_max": 0.15198844747340426
+    },
+    "bytes_per_frame": {
+     "mean": 73356.33039492242,
+     "median": 40168.0,
+     "p95": 204524.49999999985,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 10.720710752107568,
+    "patch_error": {
+     "mean": 1.7669579531376451,
+     "p99": 7.279947916666667,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 170.0,
+     "max": 246
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.23602383378623187,
+     "median": 0.205078125,
+     "p95": 0.5294433593749996,
+     "max": 1.0,
+     "clip_mean_min": 0.13570088274169184,
+     "clip_mean_max": 0.3772090900997151
+    },
+    "bytes_per_frame": {
+     "mean": 187820.82742816853,
+     "median": 161828.0,
+     "p95": 426245.9999999997,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 4.187139470998063,
+    "patch_error": {
+     "mean": 2.698466984503989,
+     "p99": 7.8046875,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 144.0,
+     "max": 247
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 12,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.07406769958679513,
+     "median": 0.0341796875,
+     "p95": 0.2001953125,
+     "max": 1.0,
+     "clip_mean_min": 0.050475301621835444,
+     "clip_mean_max": 0.1257022938829787
+    },
+    "bytes_per_frame": {
+     "mean": 60459.64492242595,
+     "median": 27078.0,
+     "p95": 163714.49999999985,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 13.007552409694906,
+    "patch_error": {
+     "mean": 2.073319551835294,
+     "p99": 10.782552083333334,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 190.0,
+     "max": 252
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.17851883533271473,
+     "median": 0.1337890625,
+     "p95": 0.4443359375,
+     "max": 1.0,
+     "clip_mean_min": 0.10782066418810289,
+     "clip_mean_max": 0.313579504985755
+    },
+    "bytes_per_frame": {
+     "mean": 142599.1739820201,
+     "median": 106388.0,
+     "p95": 357715.9999999997,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 5.514982857468437,
+    "patch_error": {
+     "mean": 3.8601574603921605,
+     "p99": 11.626302083333334,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 164.0,
+     "max": 247
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 16,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.06448281719550998,
+     "median": 0.0244140625,
+     "p95": 0.1640625,
+     "max": 1.0,
+     "clip_mean_min": 0.045616378576294275,
+     "clip_mean_max": 0.10851271609042554
+    },
+    "bytes_per_frame": {
+     "mean": 52922.143159379404,
+     "median": 19378.0,
+     "p95": 136764.49999999985,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 14.860169166460155,
+    "patch_error": {
+     "mean": 2.345395285606553,
+     "p99": 14.264322916666666,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 201.0,
+     "max": 252
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.14718667843098268,
+     "median": 0.099609375,
+     "p95": 0.3916015625,
+     "max": 1.0,
+     "clip_mean_min": 0.09218938404340836,
+     "clip_mean_max": 0.26980947293447294
+    },
+    "bytes_per_frame": {
+     "mean": 117959.71690463599,
+     "median": 79438.0,
+     "p95": 314595.9999999997,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 6.6669539452674975,
+    "patch_error": {
+     "mean": 4.86283565115364,
+     "p99": 15.428385416666666,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 174.0,
+     "max": 252
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 24,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.05353157592363444,
+     "median": 0.0146484375,
+     "p95": 0.11640624999999982,
+     "max": 1.0,
+     "clip_mean_min": 0.04008429836512262,
+     "clip_mean_max": 0.08660995751096491
+    },
+    "bytes_per_frame": {
+     "mean": 44310.14386459802,
+     "median": 11678.0,
+     "p95": 99804.49999999985,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 17.74835131213209,
+    "patch_error": {
+     "mean": 2.809809342136465,
+     "p99": 21.088541666666668,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 215.0,
+     "max": 254
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.11040127087751855,
+     "median": 0.06396484375,
+     "p95": 0.3037109375,
+     "max": 1.0,
+     "clip_mean_min": 0.0739620704305136,
+     "clip_mean_max": 0.20893985933048434
+    },
+    "bytes_per_frame": {
+     "mean": 89031.84981491274,
+     "median": 50948.0,
+     "p95": 242678.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 8.833153547128406,
+    "patch_error": {
+     "mean": 6.609892344775379,
+     "p99": 23.005208333333332,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 187.0,
+     "max": 255
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 1,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.40154050705983735,
+     "median": 0.376953125,
+     "p95": 0.8271484375,
+     "max": 1.0,
+     "clip_mean_min": 0.1875345921321526,
+     "clip_mean_max": 0.6313067958943515
+    },
+    "bytes_per_frame": {
+     "mean": 317982.5610014104,
+     "median": 298118.0,
+     "p95": 660710.9999999998,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 2.4731922326913764,
+    "patch_error": {
+     "mean": 0.3822474201794231,
+     "p99": 0.9856770833333334,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 31.0,
+     "max": 147
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.6804783464784376,
+     "median": 0.783203125,
+     "p95": 0.939453125,
+     "max": 1.0,
+     "clip_mean_min": 0.42764881514350456,
+     "clip_mean_max": 0.8348238760964912
+    },
+    "bytes_per_frame": {
+     "mean": 537337.7126740701,
+     "median": 618438.0,
+     "p95": 742408.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 1.4635711982438528,
+    "patch_error": {
+     "mean": 0.19501753742231054,
+     "p99": 0.9765625,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 19.0,
+     "max": 96
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 2,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.2163402711795121,
+     "median": 0.1796875,
+     "p95": 0.5166015625,
+     "max": 1.0,
+     "clip_mean_min": 0.08385665020435967,
+     "clip_mean_max": 0.3948438317207113
+    },
+    "bytes_per_frame": {
+     "mean": 172342.05677009874,
+     "median": 142578.0,
+     "p95": 411308.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 4.563204215724815,
+    "patch_error": {
+     "mean": 0.975169386539748,
+     "p99": 1.9635416666666667,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 70.0,
+     "max": 199
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.5300987677845529,
+     "median": 0.6015625,
+     "p95": 0.853515625,
+     "max": 1.0,
+     "clip_mean_min": 0.2832149263595166,
+     "clip_mean_max": 0.7030628940515351
+    },
+    "bytes_per_frame": {
+     "mean": 419079.93724660674,
+     "median": 474448.0,
+     "p95": 674185.9999999998,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 1.8765680007659868,
+    "patch_error": {
+     "mean": 0.5688475384874593,
+     "p99": 1.9596354166666667,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 45.0,
+     "max": 189
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 3,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.14911058064124094,
+     "median": 0.1171875,
+     "p95": 0.392578125,
+     "max": 1.0,
+     "clip_mean_min": 0.06241218920299728,
+     "clip_mean_max": 0.264830266082636
+    },
+    "bytes_per_frame": {
+     "mean": 119472.97708039492,
+     "median": 92528.0,
+     "p95": 314288.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 6.582509444548282,
+    "patch_error": {
+     "mean": 1.3910323960015027,
+     "p99": 2.9127604166666665,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 106.0,
+     "max": 227
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.4389764078517144,
+     "median": 0.4775390625,
+     "p95": 0.7862792968749996,
+     "max": 1.0,
+     "clip_mean_min": 0.22068247262084592,
+     "clip_mean_max": 0.5985535738760965
+    },
+    "bytes_per_frame": {
+     "mean": 347421.7528644456,
+     "median": 376658.0,
+     "p95": 621518.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 2.263623372791064,
+    "patch_error": {
+     "mean": 0.9630683070992193,
+     "p99": 2.94140625,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 76.0,
+     "max": 210
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 4,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.11589036536591833,
+     "median": 0.08984375,
+     "p95": 0.3134765625,
+     "max": 1.0,
+     "clip_mean_min": 0.05100066752373418,
+     "clip_mean_max": 0.19138269257127194
+    },
+    "bytes_per_frame": {
+     "mean": 93348.77221438647,
+     "median": 70968.0,
+     "p95": 249608.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 8.42466356379992,
+    "patch_error": {
+     "mean": 1.6854393891443606,
+     "p99": 3.8424479166666665,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 138.0,
+     "max": 237
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.37147950772136795,
+     "median": 0.3896484375,
+     "p95": 0.7091308593749996,
+     "max": 1.0,
+     "clip_mean_min": 0.1823074018126888,
+     "clip_mean_max": 0.5057287383497807
+    },
+    "bytes_per_frame": {
+     "mean": 294342.51612903224,
+     "median": 308128.0,
+     "p95": 563305.9999999998,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 2.6718260424710385,
+    "patch_error": {
+     "mean": 1.3831220172636218,
+     "p99": 3.92578125,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 99.0,
+     "max": 233
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 6,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.08337154189499735,
+     "median": 0.064453125,
+     "p95": 0.23261718749999982,
+     "max": 1.0,
+     "clip_mean_min": 0.03920156744462025,
+     "clip_mean_max": 0.15316240026595745
+    },
+    "bytes_per_frame": {
+     "mean": 67776.13822284908,
+     "median": 51718.0,
+     "p95": 186044.49999999985,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 11.603375769421952,
+    "patch_error": {
+     "mean": 2.1034728914444845,
+     "p99": 5.666666666666667,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 171.0,
+     "max": 243
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.27619959432440794,
+     "median": 0.271484375,
+     "p95": 0.5577636718749996,
+     "max": 1.0,
+     "clip_mean_min": 0.1392560422960725,
+     "clip_mean_max": 0.4116113559472934
+    },
+    "bytes_per_frame": {
+     "mean": 219414.8517539221,
+     "median": 214958.0,
+     "p95": 442878.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 3.584224102031153,
+    "patch_error": {
+     "mean": 2.2665308696917177,
+     "p99": 5.888020833333333,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 131.0,
+     "max": 239
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 8,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.06730823675313771,
+     "median": 0.0498046875,
+     "p95": 0.19160156249999982,
+     "max": 1.0,
+     "clip_mean_min": 0.03329583662974683,
+     "clip_mean_max": 0.13207280585106382
+    },
+    "bytes_per_frame": {
+     "mean": 55144.038434414666,
+     "median": 40168.0,
+     "p95": 154898.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 14.26141469372686,
+    "patch_error": {
+     "mean": 2.4185725385119574,
+     "p99": 7.493489583333333,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 188.0,
+     "max": 251
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.21868441255744078,
+     "median": 0.203125,
+     "p95": 0.46987304687499964,
+     "max": 1.0,
+     "clip_mean_min": 0.11456169750755286,
+     "clip_mean_max": 0.36267194177350426
+    },
+    "bytes_per_frame": {
+     "mean": 174185.19019918915,
+     "median": 160288.0,
+     "p95": 374348.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 4.514918857915975,
+    "patch_error": {
+     "mean": 3.135733903669364,
+     "p99": 7.83203125,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 148.0,
+     "max": 247
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 12,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.050038081967031994,
+     "median": 0.0341796875,
+     "p95": 0.1455078125,
+     "max": 1.0,
+     "clip_mean_min": 0.02459766689373297,
+     "clip_mean_max": 0.10495137965425531
+    },
+    "bytes_per_frame": {
+     "mean": 41562.878349788436,
+     "median": 27078.0,
+     "p95": 117938.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 18.921499935145928,
+    "patch_error": {
+     "mean": 2.9574597026988365,
+     "p99": 11.162760416666666,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 203.0,
+     "max": 251
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.15945291097781902,
+     "median": 0.1337890625,
+     "p95": 0.3896484375,
+     "max": 1.0,
+     "clip_mean_min": 0.08578677652733119,
+     "clip_mean_max": 0.2974926549145299
+    },
+    "bytes_per_frame": {
+     "mean": 127605.82302132911,
+     "median": 106388.0,
+     "p95": 311978.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 6.162978940769412,
+    "patch_error": {
+     "mean": 4.640829385879029,
+     "p99": 11.688802083333334,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 169.0,
+     "max": 250
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 16,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.04003129419303518,
+     "median": 0.0244140625,
+     "p95": 0.1142578125,
+     "max": 1.0,
+     "clip_mean_min": 0.0192571738760218,
+     "clip_mean_max": 0.08704288563829787
+    },
+    "bytes_per_frame": {
+     "mean": 33693.59238363893,
+     "median": 20148.0,
+     "p95": 92528.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 23.340699057719917,
+    "patch_error": {
+     "mean": 3.418355945256511,
+     "p99": 14.805989583333334,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 213.0,
+     "max": 252
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.12717111694724284,
+     "median": 0.1005859375,
+     "p95": 0.3359375,
+     "max": 1.0,
+     "clip_mean_min": 0.06911761234894259,
+     "clip_mean_max": 0.25275440705128205
+    },
+    "bytes_per_frame": {
+     "mean": 102219.57588577473,
+     "median": 80208.0,
+     "p95": 268088.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 7.693555693077797,
+    "patch_error": {
+     "mean": 6.003588858827258,
+     "p99": 15.541666666666666,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 182.0,
+     "max": 251
+    }
+   }
+  },
+  {
+   "patch": 16,
+   "side": 512,
+   "threshold": 24,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.028593756905161746,
+     "median": 0.0146484375,
+     "p95": 0.078125,
+     "max": 1.0,
+     "clip_mean_min": 0.013333936478201636,
+     "clip_mean_max": 0.06379654255319149
+    },
+    "bytes_per_frame": {
+     "mean": 24699.172425952045,
+     "median": 11678.0,
+     "p95": 64038.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 31.840419040666966,
+    "patch_error": {
+     "mean": 4.194053941888187,
+     "p99": 22.03125,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 225.0,
+     "max": 254
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.08890153460807707,
+     "median": 0.064453125,
+     "p95": 0.25390625,
+     "max": 1.0,
+     "clip_mean_min": 0.049252973942598186,
+     "clip_mean_max": 0.19031005163817663
+    },
+    "bytes_per_frame": {
+     "mean": 72124.56090252071,
+     "median": 51718.0,
+     "p95": 202638.0,
+     "max": 788608
+    },
+    "raw_bytes": 786432,
+    "reduction": 10.903802950882364,
+    "patch_error": {
+     "mean": 8.573718701710167,
+     "p99": 23.22265625,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 196.0,
+     "max": 255
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 1,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.3968735064390889,
+     "median": 0.3742283950617284,
+     "p95": 0.7972222222222222,
+     "max": 0.9922839506172839,
+     "clip_mean_min": 0.18595258519191307,
+     "clip_mean_max": 0.6195697091791932
+    },
+    "bytes_per_frame": {
+     "mean": 304846.96650211565,
+     "median": 288082.0,
+     "p95": 621048.4999999997,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 2.499772291467796,
+    "patch_error": {
+     "mean": 0.38634320239486686,
+     "p99": 0.9863945578231292,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 28.0,
+     "max": 100
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.6754312968854327,
+     "median": 0.7766203703703703,
+     "p95": 0.933641975308642,
+     "max": 0.9969135802469136,
+     "clip_mean_min": 0.4210422028271978,
+     "clip_mean_max": 0.8309102230885856
+    },
+    "bytes_per_frame": {
+     "mean": 517279.99576943414,
+     "median": 594292.0,
+     "p95": 715242.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 1.473182814399159,
+    "patch_error": {
+     "mean": 0.19667564590248338,
+     "p99": 0.9761904761904762,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 18.0,
+     "max": 102
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 2,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.2111712354626738,
+     "median": 0.18055555555555555,
+     "p95": 0.5,
+     "max": 0.9560185185185185,
+     "clip_mean_min": 0.07972760453459818,
+     "clip_mean_max": 0.3853553256883103
+    },
+    "bytes_per_frame": {
+     "mean": 163227.0987306065,
+     "median": 138222.0,
+     "p95": 385107.4999999999,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 4.668636555610783,
+    "patch_error": {
+     "mean": 1.021060589530858,
+     "p99": 1.965986394557823,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 71.0,
+     "max": 198
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.5223155839650183,
+     "median": 0.591820987654321,
+     "p95": 0.8441358024691358,
+     "max": 0.9591049382716049,
+     "clip_mean_min": 0.27542100257357055,
+     "clip_mean_max": 0.6948420917262291
+    },
+    "bytes_per_frame": {
+     "mean": 400511.16446324694,
+     "median": 453872.0,
+     "p95": 646802.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 1.9026885330931385,
+    "patch_error": {
+     "mean": 0.5824601282620585,
+     "p99": 1.9608843537414966,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 44.0,
+     "max": 157
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 3,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.14348960208809364,
+     "median": 0.11651234567901235,
+     "p95": 0.37438271604938256,
+     "max": 0.9143518518518519,
+     "clip_mean_min": 0.05682544488175732,
+     "clip_mean_max": 0.25719142259414224
+    },
+    "bytes_per_frame": {
+     "mean": 111611.87658674188,
+     "median": 89252.0,
+     "p95": 289262.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 6.827660490124955,
+    "patch_error": {
+     "mean": 1.5166279577228945,
+     "p99": 2.9183673469387754,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 111.0,
+     "max": 226
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.4298884132158552,
+     "median": 0.4675925925925926,
+     "p95": 0.7716049382716049,
+     "max": 0.9027777777777778,
+     "clip_mean_min": 0.21377186602513892,
+     "clip_mean_max": 0.5866769547325104
+    },
+    "bytes_per_frame": {
+     "mean": 330024.52071214525,
+     "median": 358292.0,
+     "p95": 592167.9999999998,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 2.30906478814244,
+    "patch_error": {
+     "mean": 0.9920028424436164,
+     "p99": 2.942176870748299,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 72.0,
+     "max": 189
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 4,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.1103438709170546,
+     "median": 0.08873456790123457,
+     "p95": 0.3001543209876543,
+     "max": 0.8518518518518519,
+     "clip_mean_min": 0.04614246366619784,
+     "clip_mean_max": 0.18333231806367772
+    },
+    "bytes_per_frame": {
+     "mean": 86334.35014104372,
+     "median": 68602.0,
+     "p95": 233212.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 8.826706852545348,
+    "patch_error": {
+     "mean": 1.8836820925876117,
+     "p99": 3.8520408163265305,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 139.0,
+     "max": 235
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.3617916181174694,
+     "median": 0.38117283950617287,
+     "p95": 0.6890432098765432,
+     "max": 0.8518518518518519,
+     "clip_mean_min": 0.17482563127074707,
+     "clip_mean_max": 0.49291680203595406
+    },
+    "bytes_per_frame": {
+     "mean": 278092.66455138376,
+     "median": 293392.0,
+     "p95": 529982.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 2.7402664548140026,
+    "patch_error": {
+     "mean": 1.4286214996856306,
+     "p99": 3.925170068027211,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 95.0,
+     "max": 193
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 6,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.0777677388660831,
+     "median": 0.06404320987654322,
+     "p95": 0.223148148148148,
+     "max": 0.7384259259259259,
+     "clip_mean_min": 0.03366981168932646,
+     "clip_mean_max": 0.1451323220383504
+    },
+    "bytes_per_frame": {
+     "mean": 61491.210155148096,
+     "median": 49132.0,
+     "p95": 172707.49999999988,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 12.392795621964202,
+    "patch_error": {
+     "mean": 2.436788029168264,
+     "p99": 5.70578231292517,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 169.0,
+     "max": 240
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.2671543679003618,
+     "median": 0.2654320987654321,
+     "p95": 0.5386959876543207,
+     "max": 0.7662037037037037,
+     "clip_mean_min": 0.1324572936481295,
+     "clip_mean_max": 0.40252936935035705
+    },
+    "bytes_per_frame": {
+     "mean": 205920.5739467654,
+     "median": 203712.0,
+     "p95": 414342.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 3.7006889860214005,
+    "patch_error": {
+     "mean": 2.3408034400548074,
+     "p99": 5.887755102040816,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 126.0,
+     "max": 217
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 8,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.061474421507713595,
+     "median": 0.05015432098765432,
+     "p95": 0.18055555555555555,
+     "max": 0.6118827160493827,
+     "clip_mean_min": 0.02740906782309736,
+     "clip_mean_max": 0.12393452850013133
+    },
+    "bytes_per_frame": {
+     "mean": 49065.635401974614,
+     "median": 38512.0,
+     "p95": 141172.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 15.531195994036427,
+    "patch_error": {
+     "mean": 2.871072359772534,
+     "p99": 7.554421768707483,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 187.0,
+     "max": 249
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.2104502692571209,
+     "median": 0.19830246913580246,
+     "p95": 0.4529320987654321,
+     "max": 0.720679012345679,
+     "clip_mean_min": 0.10805266495095296,
+     "clip_mean_max": 0.3532148007456649
+    },
+    "bytes_per_frame": {
+     "mean": 162676.9955931606,
+     "median": 152382.0,
+     "p95": 348497.99999999977,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 4.68442386227619,
+    "patch_error": {
+     "mean": 3.25343813448305,
+     "p99": 7.831632653061225,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 144.0,
+     "max": 252
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 12,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.04404913501681518,
+     "median": 0.033950617283950615,
+     "p95": 0.13425925925925927,
+     "max": 0.38580246913580246,
+     "clip_mean_min": 0.019561341541359707,
+     "clip_mean_max": 0.09740116889939585
+    },
+    "bytes_per_frame": {
+     "mean": 35776.80077574048,
+     "median": 26122.0,
+     "p95": 105182.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 21.30005991247628,
+    "patch_error": {
+     "mean": 3.6552295018788366,
+     "p99": 11.289115646258503,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 210.0,
+     "max": 253
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.1519967630231858,
+     "median": 0.13117283950617284,
+     "p95": 0.3726851851851852,
+     "max": 0.6242283950617284,
+     "clip_mean_min": 0.07918254535349926,
+     "clip_mean_max": 0.28814718089409447
+    },
+    "bytes_per_frame": {
+     "mean": 118099.28714965627,
+     "median": 100462.0,
+     "p95": 288317.99999999977,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 6.452604570206485,
+    "patch_error": {
+     "mean": 4.849498222124538,
+     "p99": 11.693877551020408,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 165.0,
+     "max": 252
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 16,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.034160806997557934,
+     "median": 0.024691358024691357,
+     "p95": 0.10663580246913566,
+     "max": 0.3541666666666667,
+     "clip_mean_min": 0.014176926699633332,
+     "clip_mean_max": 0.08001379038613081
+    },
+    "bytes_per_frame": {
+     "mean": 28235.78526093089,
+     "median": 19042.0,
+     "p95": 83617.4999999999,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 26.988730540263234,
+    "patch_error": {
+     "mean": 4.331732730642697,
+     "p99": 14.948979591836734,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 218.0,
+     "max": 253
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.12029618283300385,
+     "median": 0.09953703703703703,
+     "p95": 0.3194444444444444,
+     "max": 0.5671296296296297,
+     "clip_mean_min": 0.06267863522686674,
+     "clip_mean_max": 0.24438992648869193
+    },
+    "bytes_per_frame": {
+     "mean": 93923.84734708267,
+     "median": 76272.0,
+     "p95": 247017.9999999998,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 8.113466617098386,
+    "patch_error": {
+     "mean": 6.3451013574241255,
+     "p99": 15.556122448979592,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 178.0,
+     "max": 253
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 24,
+   "refresh_period": 0,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.022791330308565592,
+     "median": 0.014660493827160493,
+     "p95": 0.07268518518518505,
+     "max": 0.2916666666666667,
+     "clip_mean_min": 0.008317354593467219,
+     "clip_mean_max": 0.05738606514315734
+    },
+    "bytes_per_frame": {
+     "mean": 19565.219322990128,
+     "median": 11372.0,
+     "p95": 58572.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 38.94911615453014,
+    "patch_error": {
+     "mean": 5.414892627329424,
+     "p99": 22.292517006802722,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 230.0,
+     "max": 253
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.08285111434045098,
+     "median": 0.06404320987654322,
+     "p95": 0.24382716049382716,
+     "max": 0.46141975308641975,
+     "clip_mean_min": 0.04361316250792585,
+     "clip_mean_max": 0.18347490415391648
+    },
+    "bytes_per_frame": {
+     "mean": 65367.55614313414,
+     "median": 49722.0,
+     "p95": 189787.9999999998,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 11.657893379574379,
+    "patch_error": {
+     "mean": 9.250187932623334,
+     "p99": 23.24829931972789,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 199.0,
+     "max": 254
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 1,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.4065549183029002,
+     "median": 0.3765432098765432,
+     "p95": 0.8695987654320988,
+     "max": 1.0,
+     "clip_mean_min": 0.19806699296935448,
+     "clip_mean_max": 0.6255375406787541
+    },
+    "bytes_per_frame": {
+     "mean": 312230.1840620592,
+     "median": 289262.0,
+     "p95": 668042.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 2.440660893466131,
+    "patch_error": {
+     "mean": 0.359432688575619,
+     "p99": 0.9846938775510204,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 27.0,
+     "max": 108
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.6815514959698712,
+     "median": 0.78125,
+     "p95": 0.9552469135802469,
+     "max": 1.0,
+     "clip_mean_min": 0.4331524374323972,
+     "clip_mean_max": 0.8337563623565085
+    },
+    "bytes_per_frame": {
+     "mean": 521947.3710558787,
+     "median": 597832.0,
+     "p95": 731997.9999999998,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 1.4600092696288656,
+    "patch_error": {
+     "mean": 0.1857995521205746,
+     "p99": 0.9744897959183674,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 17.0,
+     "max": 102
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 2,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.2289631604676387,
+     "median": 0.17978395061728394,
+     "p95": 0.5657407407407407,
+     "max": 1.0,
+     "clip_mean_min": 0.10254146062502104,
+     "clip_mean_max": 0.39674699106358796
+    },
+    "bytes_per_frame": {
+     "mean": 176795.53843441466,
+     "median": 138222.0,
+     "p95": 439062.99999999977,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 4.310335016076748,
+    "patch_error": {
+     "mean": 0.8472908602374905,
+     "p99": 1.9540816326530612,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 60.0,
+     "max": 195
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.5335244480665419,
+     "median": 0.6003086419753086,
+     "p95": 0.8742283950617284,
+     "max": 1.0,
+     "clip_mean_min": 0.29263641788818023,
+     "clip_mean_max": 0.7013736598440545
+    },
+    "bytes_per_frame": {
+     "mean": 409059.2483694694,
+     "median": 460362.0,
+     "p95": 671817.9999999998,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 1.8629281773668762,
+    "patch_error": {
+     "mean": 0.5284777303926776,
+     "p99": 1.9557823129251701,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 41.0,
+     "max": 157
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 3,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.16581826950986103,
+     "median": 0.11574074074074074,
+     "p95": 0.4390432098765432,
+     "max": 1.0,
+     "clip_mean_min": 0.08319659321769025,
+     "clip_mean_max": 0.2724298130068702
+    },
+    "bytes_per_frame": {
+     "mean": 128640.11706629055,
+     "median": 89252.0,
+     "p95": 341712.99999999977,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 5.923875206109328,
+    "patch_error": {
+     "mean": 1.138778667266997,
+     "p99": 2.8843537414965987,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 93.0,
+     "max": 220
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.4444147148798381,
+     "median": 0.47492283950617287,
+     "p95": 0.8117283950617284,
+     "max": 1.0,
+     "clip_mean_min": 0.23339301033158033,
+     "clip_mean_max": 0.5968905674680528
+    },
+    "bytes_per_frame": {
+     "mean": 341102.5429226159,
+     "median": 364192.0,
+     "p95": 622612.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 2.2340730546030603,
+    "patch_error": {
+     "mean": 0.879270446791475,
+     "p99": 2.933673469387755,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 66.0,
+     "max": 189
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 4,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.13488955560356775,
+     "median": 0.08796296296296297,
+     "p95": 0.36666666666666653,
+     "max": 1.0,
+     "clip_mean_min": 0.07068487263634943,
+     "clip_mean_max": 0.20648385044401124
+    },
+    "bytes_per_frame": {
+     "mean": 105053.32757404796,
+     "median": 68012.0,
+     "p95": 290058.49999999965,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 7.2539158691842704,
+    "patch_error": {
+     "mean": 1.3253411848827856,
+     "p99": 3.7823129251700682,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 117.0,
+     "max": 235
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.378605732514652,
+     "median": 0.3896604938271605,
+     "p95": 0.7400848765432096,
+     "max": 1.0,
+     "clip_mean_min": 0.1970063593301257,
+     "clip_mean_max": 0.5055501407840589
+    },
+    "bytes_per_frame": {
+     "mean": 290915.41441917856,
+     "median": 298702.0,
+     "p95": 570692.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 2.619483060124029,
+    "patch_error": {
+     "mean": 1.2416538549647154,
+     "p99": 3.9149659863945576,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 89.0,
+     "max": 193
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 6,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.10458609130608423,
+     "median": 0.06327160493827161,
+     "p95": 0.28703703703703703,
+     "max": 1.0,
+     "clip_mean_min": 0.06070284419440538,
+     "clip_mean_max": 0.16947896361273554
+    },
+    "bytes_per_frame": {
+     "mean": 81943.3645980254,
+     "median": 48542.0,
+     "p95": 226987.49999999988,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 9.29969136290949,
+    "patch_error": {
+     "mean": 1.578384907342122,
+     "p99": 5.534013605442177,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 146.0,
+     "max": 242
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.28692684672418384,
+     "median": 0.26851851851851855,
+     "p95": 0.5925925925925926,
+     "max": 1.0,
+     "clip_mean_min": 0.15631643728320466,
+     "clip_mean_max": 0.41802082234181004
+    },
+    "bytes_per_frame": {
+     "mean": 220999.42640578176,
+     "median": 206072.0,
+     "p95": 457293.9999999996,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 3.44818994507609,
+    "patch_error": {
+     "mean": 1.9904214301786027,
+     "p99": 5.869047619047619,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 119.0,
+     "max": 217
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 8,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.08956618807246347,
+     "median": 0.05015432098765432,
+     "p95": 0.24567901234567874,
+     "max": 1.0,
+     "clip_mean_min": 0.05575334036568214,
+     "clip_mean_max": 0.1486337854667533
+    },
+    "bytes_per_frame": {
+     "mean": 70488.91819464034,
+     "median": 38512.0,
+     "p95": 193947.49999999988,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 10.810890839546786,
+    "patch_error": {
+     "mean": 1.7624888224876192,
+     "p99": 7.270408163265306,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 164.0,
+     "max": 249
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.23192169723629605,
+     "median": 0.19984567901234568,
+     "p95": 0.5155478395061726,
+     "max": 1.0,
+     "clip_mean_min": 0.13329183917048973,
+     "clip_mean_max": 0.3703967500263797
+    },
+    "bytes_per_frame": {
+     "mean": 179051.4976203067,
+     "median": 153562.0,
+     "p95": 406553.9999999996,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 4.256026953854276,
+    "patch_error": {
+     "mean": 2.6855439839492043,
+     "p99": 7.799319727891157,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 138.0,
+     "max": 252
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 12,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.07340885977604497,
+     "median": 0.033950617283950615,
+     "p95": 0.19382716049382703,
+     "max": 1.0,
+     "clip_mean_min": 0.050098159868729494,
+     "clip_mean_max": 0.12339276333070659
+    },
+    "bytes_per_frame": {
+     "mean": 58167.05112834979,
+     "median": 26122.0,
+     "p95": 152972.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 13.101025154575675,
+    "patch_error": {
+     "mean": 2.0642924403435594,
+     "p99": 10.753401360544217,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 188.0,
+     "max": 253
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.17555116976290536,
+     "median": 0.13078703703703703,
+     "p95": 0.43684413580246884,
+     "max": 1.0,
+     "clip_mean_min": 0.10585129609781271,
+     "clip_mean_max": 0.3071559213534522
+    },
+    "bytes_per_frame": {
+     "mean": 136062.30671602327,
+     "median": 100462.0,
+     "p95": 340592.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 5.600728213365341,
+    "patch_error": {
+     "mean": 3.827583336025563,
+     "p99": 11.615646258503402,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 159.0,
+     "max": 254
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 16,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.06413923424927491,
+     "median": 0.024691358024691357,
+     "p95": 0.16141975308641962,
+     "max": 1.0,
+     "clip_mean_min": 0.04572232314057927,
+     "clip_mean_max": 0.10679833201996322
+    },
+    "bytes_per_frame": {
+     "mean": 51097.8691819464,
+     "median": 19337.0,
+     "p95": 130817.4999999999,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 14.913498590059453,
+    "patch_error": {
+     "mean": 2.326207233319436,
+     "p99": 14.200680272108844,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 199.0,
+     "max": 253
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.14494703773527268,
+     "median": 0.09876543209876543,
+     "p95": 0.38040123456790126,
+     "max": 1.0,
+     "clip_mean_min": 0.09049610972172602,
+     "clip_mean_max": 0.2646802785691675
+    },
+    "bytes_per_frame": {
+     "mean": 112723.03825136612,
+     "median": 76272.0,
+     "p95": 295162.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 6.760357171181593,
+    "patch_error": {
+     "mean": 4.813001369587958,
+     "p99": 15.41156462585034,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 170.0,
+     "max": 254
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 24,
+   "refresh_period": 30,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.053369227898572076,
+     "median": 0.014660493827160493,
+     "p95": 0.11419753086419752,
+     "max": 1.0,
+     "clip_mean_min": 0.04033160090153732,
+     "clip_mean_max": 0.08568706681828027
+    },
+    "bytes_per_frame": {
+     "mean": 42884.47002820874,
+     "median": 11372.0,
+     "p95": 93382.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 17.769789378269955,
+    "patch_error": {
+     "mean": 2.784791889719571,
+     "p99": 20.98469387755102,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 213.0,
+     "max": 254
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.10927592418033683,
+     "median": 0.06327160493827161,
+     "p95": 0.2978395061728395,
+     "max": 1.0,
+     "clip_mean_min": 0.07297497121988011,
+     "clip_mean_max": 0.2056799795997327
+    },
+    "bytes_per_frame": {
+     "mean": 85519.59739115107,
+     "median": 48542.0,
+     "p95": 230262.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 8.910799667525692,
+    "patch_error": {
+     "mean": 6.5181330688131265,
+     "p99": 22.95578231292517,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 185.0,
+     "max": 254
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 1,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.3987107909571229,
+     "median": 0.375,
+     "p95": 0.8233024691358025,
+     "max": 1.0,
+     "clip_mean_min": 0.18780275507114744,
+     "clip_mean_max": 0.6212259155948138
+    },
+    "bytes_per_frame": {
+     "mean": 306248.1124823695,
+     "median": 287492.0,
+     "p95": 635592.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 2.4883353364140994,
+    "patch_error": {
+     "mean": 0.379030077637962,
+     "p99": 0.9863945578231292,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 27.0,
+     "max": 108
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.6765412460887894,
+     "median": 0.7777777777777778,
+     "p95": 0.936844135802469,
+     "max": 1.0,
+     "clip_mean_min": 0.42319150721718696,
+     "clip_mean_max": 0.8320270197097683
+    },
+    "bytes_per_frame": {
+     "mean": 518126.46324695926,
+     "median": 595472.0,
+     "p95": 717602.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 1.4707760634815872,
+    "patch_error": {
+     "mean": 0.1946124594840751,
+     "p99": 0.9761904761904762,
+     "max": 1.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 18.0,
+     "max": 102
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 2,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.21434754166693948,
+     "median": 0.17978395061728394,
+     "p95": 0.5054012345679012,
+     "max": 1.0,
+     "clip_mean_min": 0.08316723853735661,
+     "clip_mean_max": 0.38782349294901597
+    },
+    "bytes_per_frame": {
+     "mean": 165649.40655853314,
+     "median": 138222.0,
+     "p95": 390417.4999999999,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 4.600366616651453,
+    "patch_error": {
+     "mean": 0.9696647848328077,
+     "p99": 1.9625850340136055,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 63.0,
+     "max": 198
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.5243211022086066,
+     "median": 0.5941358024691358,
+     "p95": 0.8479938271604939,
+     "max": 1.0,
+     "clip_mean_min": 0.2784188392823841,
+     "clip_mean_max": 0.6968793995018411
+    },
+    "bytes_per_frame": {
+     "mean": 402040.6092014807,
+     "median": 455052.0,
+     "p95": 649987.9999999998,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 1.8954503166074534,
+    "patch_error": {
+     "mean": 0.5719193583361366,
+     "p99": 1.9608843537414966,
+     "max": 2.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 43.0,
+     "max": 157
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 3,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.14741759908514962,
+     "median": 0.11651234567901235,
+     "p95": 0.3819444444444444,
+     "max": 1.0,
+     "clip_mean_min": 0.061097655330171224,
+     "clip_mean_max": 0.2600873624670696
+    },
+    "bytes_per_frame": {
+     "mean": 114607.43723554302,
+     "median": 89252.0,
+     "p95": 294572.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 6.6492019923089885,
+    "patch_error": {
+     "mean": 1.3879759790681714,
+     "p99": 2.9115646258503403,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 103.0,
+     "max": 220
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.432465066397846,
+     "median": 0.4683641975308642,
+     "p95": 0.7777777777777778,
+     "max": 1.0,
+     "clip_mean_min": 0.21700514714109878,
+     "clip_mean_max": 0.5896009313406975
+    },
+    "bytes_per_frame": {
+     "mean": 331989.5233562489,
+     "median": 359472.0,
+     "p95": 596652.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 2.295397735133548,
+    "patch_error": {
+     "mean": 0.969430144037746,
+     "p99": 2.9404761904761907,
+     "max": 3.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 70.0,
+     "max": 189
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 4,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.11458462911677218,
+     "median": 0.08873456790123457,
+     "p95": 0.30787037037037035,
+     "max": 1.0,
+     "clip_mean_min": 0.050669538209095165,
+     "clip_mean_max": 0.187929797487546
+    },
+    "bytes_per_frame": {
+     "mean": 89568.42806770098,
+     "median": 68012.0,
+     "p95": 237932.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 8.507997923375413,
+    "patch_error": {
+     "mean": 1.6789996666723528,
+     "p99": 3.8384353741496597,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 132.0,
+     "max": 235
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.36480944167332174,
+     "median": 0.38348765432098764,
+     "p95": 0.6959876543209876,
+     "max": 1.0,
+     "clip_mean_min": 0.17840392003282235,
+     "clip_mean_max": 0.49634333712367334
+    },
+    "bytes_per_frame": {
+     "mean": 280394.11175744754,
+     "median": 293982.0,
+     "p95": 535763.9999999995,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 2.717774618103261,
+    "patch_error": {
+     "mean": 1.3897101078096468,
+     "p99": 3.923469387755102,
+     "max": 4.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 94.0,
+     "max": 193
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 6,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.08237854553628521,
+     "median": 0.06404320987654322,
+     "p95": 0.22762345679012347,
+     "max": 1.0,
+     "clip_mean_min": 0.038736521331458044,
+     "clip_mean_max": 0.14952061991069082
+    },
+    "bytes_per_frame": {
+     "mean": 65007.49365303244,
+     "median": 49132.0,
+     "p95": 177427.49999999988,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 11.72246393727029,
+    "patch_error": {
+     "mean": 2.0945186716798427,
+     "p99": 5.668367346938775,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 165.0,
+     "max": 240
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.270744144639514,
+     "median": 0.2654320987654321,
+     "p95": 0.5447530864197531,
+     "max": 1.0,
+     "clip_mean_min": 0.13618477490582226,
+     "clip_mean_max": 0.40446827406703945
+    },
+    "bytes_per_frame": {
+     "mean": 208658.20306716024,
+     "median": 203712.0,
+     "p95": 418472.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 3.652135352448721,
+    "patch_error": {
+     "mean": 2.2629308973648374,
+     "p99": 5.884353741496598,
+     "max": 6.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 125.0,
+     "max": 217
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 8,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.06638612273224259,
+     "median": 0.05015432098765432,
+     "p95": 0.1875,
+     "max": 1.0,
+     "clip_mean_min": 0.032663795124238164,
+     "clip_mean_max": 0.12861669293406883
+    },
+    "bytes_per_frame": {
+     "mean": 52811.38645980254,
+     "median": 38512.0,
+     "p95": 147072.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 14.429615487940918,
+    "patch_error": {
+     "mean": 2.4111742510239966,
+     "p99": 7.48469387755102,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 178.0,
+     "max": 249
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.21437307166952504,
+     "median": 0.19868827160493827,
+     "p95": 0.4583333333333333,
+     "max": 1.0,
+     "clip_mean_min": 0.11220674350080193,
+     "clip_mean_max": 0.3556241426611797
+    },
+    "bytes_per_frame": {
+     "mean": 165668.59615723602,
+     "median": 152382.0,
+     "p95": 354752.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 4.599833750487874,
+    "patch_error": {
+     "mean": 3.121116169747839,
+     "p99": 7.826530612244898,
+     "max": 8.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 142.5,
+     "max": 252
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 12,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.04934261496190669,
+     "median": 0.033950617283950615,
+     "p95": 0.1404320987654321,
+     "max": 1.0,
+     "clip_mean_min": 0.02456731254415178,
+     "clip_mean_max": 0.10234436564223798
+    },
+    "bytes_per_frame": {
+     "mean": 39813.70310296192,
+     "median": 26122.0,
+     "p95": 111672.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 19.14034467050888,
+    "patch_error": {
+     "mean": 2.9438741262179215,
+     "p99": 11.154761904761905,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 199.0,
+     "max": 253
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.15629732182990105,
+     "median": 0.13117283950617284,
+     "p95": 0.38040123456790126,
+     "max": 1.0,
+     "clip_mean_min": 0.08385931483466318,
+     "clip_mean_max": 0.29086428546305093
+    },
+    "bytes_per_frame": {
+     "mean": 121378.97161995417,
+     "median": 100462.0,
+     "p95": 293627.99999999977,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 6.27825388392665,
+    "patch_error": {
+     "mean": 4.600346602230085,
+     "p99": 11.678571428571429,
+     "max": 12.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 164.0,
+     "max": 254
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 16,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.03962955870253613,
+     "median": 0.024691358024691357,
+     "p95": 0.11188271604938271,
+     "max": 1.0,
+     "clip_mean_min": 0.01927750866215898,
+     "clip_mean_max": 0.08523115313895456
+    },
+    "bytes_per_frame": {
+     "mean": 32406.352961918194,
+     "median": 19042.0,
+     "p95": 88072.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 23.51538912433338,
+    "patch_error": {
+     "mean": 3.3944756693921674,
+     "p99": 14.758503401360544,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 209.0,
+     "max": 252
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.12478221048313543,
+     "median": 0.09876543209876543,
+     "p95": 0.32650462962962934,
+     "max": 1.0,
+     "clip_mean_min": 0.06759110396570203,
+     "clip_mean_max": 0.24733565474306216
+    },
+    "bytes_per_frame": {
+     "mean": 97344.97373523709,
+     "median": 76272.0,
+     "p95": 253272.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 7.828324059880584,
+    "patch_error": {
+     "mean": 5.946658460672278,
+     "p99": 15.52721088435374,
+     "max": 16.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 176.0,
+     "max": 254
+    }
+   }
+  },
+  {
+   "patch": 14,
+   "side": 504,
+   "threshold": 24,
+   "refresh_period": 150,
+   "external": {
+    "frames": 5672,
+    "changed_fraction": {
+     "mean": 0.028419940770421,
+     "median": 0.014660493827160493,
+     "p95": 0.07947530864197531,
+     "max": 1.0,
+     "clip_mean_min": 0.013556699296935445,
+     "clip_mean_max": 0.06281685053848174
+    },
+    "bytes_per_frame": {
+     "mean": 23857.698166431594,
+     "median": 11372.0,
+     "p95": 62112.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 31.941388254807478,
+    "patch_error": {
+     "mean": 4.164929365318387,
+     "p99": 21.952380952380953,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 223.0,
+     "max": 253
+    }
+   },
+   "wrist": {
+    "frames": 5673,
+    "changed_fraction": {
+     "mean": 0.08765325726928766,
+     "median": 0.06404320987654322,
+     "p95": 0.25,
+     "max": 1.0,
+     "clip_mean_min": 0.048538845996046395,
+     "clip_mean_max": 0.18689326791178643
+    },
+    "bytes_per_frame": {
+     "mean": 69029.75780010577,
+     "median": 49132.0,
+     "p95": 193682.0,
+     "max": 764802
+    },
+    "raw_bytes": 762048,
+    "reduction": 11.039412918218762,
+    "patch_error": {
+     "mean": 8.471219269439858,
+     "p99": 23.1921768707483,
+     "max": 24.0
+    },
+    "worst_pixel_error": {
+     "median_frame": 193.0,
+     "max": 254
+    }
+   }
+  }
+ ]
+}
