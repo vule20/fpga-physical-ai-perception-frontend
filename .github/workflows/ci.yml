@@ -25,7 +25,8 @@ jobs:
           ln -s "$ffmpeg_bin" "$RUNNER_TEMP/ffmpeg-bin/ffmpeg"
           echo "$RUNNER_TEMP/ffmpeg-bin" >> "$GITHUB_PATH"
       - name: Install NumPy for tests
-        run: python3 -m pip install --only-binary=:all: numpy==2.4.6
+        run: |
+          python3 -m pip install --only-binary=:all: numpy==2.4.6
       - name: Run host regression tests
         run: python3 -m unittest discover -s tests -v
 
