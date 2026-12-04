@@ -7,6 +7,29 @@ it builds the whole route from sensor to host, and every later block reuses it.
 Workshop deadlines for ISCA 2027 have not been checked yet. Set the end date
 from them and work backward.
 
+## Current progress
+
+- **On the board:** DDR replay, resize, desktop UDP control and the PL
+  capture counter have been verified on the ZCU216. The board README records
+  the replay soak, OpenCV readback, timing reports and capture intervals.
+  [Board results](../hw/bd/zcu216_dma_loopback/README.md)
+- **On the desktop:** The UDP receiver and packet generator have passed paced
+  loopback. The draft Arm sender has a lossy Wi-Fi smoke test. Wired 1GbE
+  validation, including the packet-loss soak and capture-to-host latency,
+  remains the Phase 1 gate.
+  [Host results](../host/README.md) ·
+  [Sender draft](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26) ·
+  [Ethernet milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/10)
+- **Timestamp integration:** The overlay exposes capture times via AXI-Lite.
+  Feeding them to the sender and estimating the host clock offset are still
+  open. [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
+- **Phase 2 reference work:** The software patch filter and DROID reduction
+  study have landed. Encoder sensitivity is a follow-up before hardware
+  implementation. [DROID study](../models/results/patch_change.md) ·
+  [Encoder study](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/31)
+
+## Phases
+
 | Phase | Weeks | Deliverables | Gate to pass before the next phase |
 | --- | --- | --- | --- |
 | 1. Camera path | 1 to 4 | Steps 0 and 1 below: DDR replay, resize, UDP packets over 1GbE, PL timestamps and 10G after; host receiver displays and checks frames against OpenCV | Within 1 LSB of OpenCV; 30 fps for 10 min with no loss; latency measured |
@@ -15,17 +38,14 @@ from them and work backward.
 | 4. PTP, fusion, control | 11 to 12 | PTP sync, early fusion of radar onto patches; per-frame control of regions and thresholds | Fused path runs end to end on replay |
 | 5. Study and paper | 13 to 15 | Host moves to the EVO-X2 (Ryzen AI Max+ 395); offload map, sensors per host, contention; one closed-loop experiment; workshop draft; KR260 port if time allows | Draft ready for submission |
 
-## Before starting
+## Board and link prerequisites
 
-- [ ] Vivado license covers the ZU49DR (from 2026.1, RFSoC parts need a paid
-      tier; the kit voucher covers one year; the University Program is the fallback).
-- [ ] Board check on the ZCU216 (PYNQ image): Linux and PYNQ versions,
+- [x] Build the replay and resize overlays for the ZU49DR with Vivado 2025.2.
+- [ ] Record the wired board and desktop link baseline: Linux and PYNQ versions,
       `ethtool eth0` link speed, `iperf3` in both directions to the dev host,
-      and that `import pynq` and `pynq.allocate` work.
-- [ ] Pick the dev host for phases 1 to 3 (an existing desktop). Prefer a
-      direct cable or a private subnet; the shared school switch is fine for
-      throughput but not for latency numbers.
-- [ ] Check which PL DDR4 configuration this ZCU216 carries.
+      and the connection used. Use a direct cable or private subnet for latency.
+- [ ] Confirm the PL DDR4 configuration before the radar work. Camera replay
+      uses PS DDR4 through PYNQ.
 
 ## Phase 1: camera path (weeks 1 to 4)
 
@@ -54,18 +74,19 @@ Python (numpy, OpenCV).
 | 1. Resize | DDR -> HLS reader -> resize -> DDR -> Arm sender -> UDP | 512x512 frames displayed | Within 1 LSB of OpenCV `INTER_LINEAR` on the same input, or the difference is explained |
 | 2. Patches | Step 1 plus patchify and patch-change filter in the PL | Mask and changed patches pasted onto the last frame | Reconstructed frame matches the software filter's output; data reduction measured on DROID |
 
-Step 0 comes first on purpose. It proves the link, the packet format and the
-receiver before any HLS exists, so a failure in step 1 points at the kernel.
+Use step 0 to validate the wired link and receiver independently of the resize
+overlay, then repeat the link checks with resize in the path.
 
 1. **Frame source.** Replay recorded frames (RADIal or DROID) from DDR,
    1280x720 at 30 fps. The ZCU216 has no camera connector; a live camera comes
    later (USB webcam on the Arm side for a demo, an FMC+ MIPI card, or the KR260).
-2. **Processing.** Resize to 512x512 and normalize (Vitis Vision). Demosaic
-   only if the data is raw Bayer.
-3. **Time.** A 64-bit PL counter stamps every frame and packet. The host
-   estimates the clock offset with a ping exchange. Full PTP sync comes in
-   phase 4 with no change to the packet header. Packets sent from the Arm side
-   (steps 0 and 1) carry a software timestamp, labelled as such in any result.
+2. **Processing.** The HLS kernel resizes RGB8 to 512x512.
+   [Resize kernel and OpenCV checks](../hw/hls/resize/README.md)
+3. **Time.** The 64-bit PL counter records each replayed frame's capture time.
+   The draft Arm sender uses software timestamps. The next integration step
+   is to carry the PL capture time in the packet header, relate it to the
+   software emit time, and estimate the offset to the host by ping exchange.
+   Full PTP sync comes in Phase 4 with the same packet header.
 4. **Packets.** UDP with the 32-byte header from
    [design.md, Section 6.1](design.md#61-wire-format-data-plane-udp), message
    type `frame`.
@@ -77,40 +98,25 @@ easier to debug on a path already trusted.
 
 ### Done when
 
-- [ ] Resized frames match OpenCV `cv2.resize` (`INTER_LINEAR`) within 1 LSB
-      per pixel, or the difference is explained.
-- [ ] 30 fps sustained for 10 minutes with zero packet loss.
+- [x] Board DDR readback matches OpenCV `cv2.resize` (`INTER_LINEAR`) within
+      1 LSB per channel sample.
+- [ ] Resized frames received over wired 1GbE match the same OpenCV tolerance,
+      or the difference is explained.
+- [ ] 30 fps sustained over wired 1GbE for 10 minutes with zero packet loss.
 - [ ] Latency from capture to host measured, median and p99.
-- [ ] Vivado resource and timing reports at the target clock.
+- [x] Vivado resource and timing reports for the controlled replay overlay at
+      the target clocks.
 
-### Suggested order of work
+### Remaining bring-up
 
-1. Host receiver and a packet generator on the host (loopback), plus the
-   software resize and patch filter as the reference.
-2. Step 0 on the board: Arm sender, recorded clip, receiver displays frames.
-3. HLS resize kernel in C simulation against OpenCV (no hardware needed),
-   then C synthesis reports.
-4. Step 1 on the board: block design DDR replay -> resize -> DDR -> Arm sender.
-5. Move the data plane into the PL (timestamp, packetizer, MAC) and run the
-   10-minute soak test.
-
-### First coding-agent task
-
-> Build an HLS resize kernel for the ZCU216 (XCZU49DR) using the AMD Vitis
-> Vision library: input 1280x720 RGB8 over AXI-Stream, output 512x512 RGB8 over
-> AXI-Stream, bilinear interpolation, target clock 300 MHz.
->
-> Write a C simulation testbench that runs 20 real frames (use RADIal camera
-> frames or DROID frames; find an accessible sample yourself) and compares each
-> output against OpenCV's cv2.resize with INTER_LINEAR. Report the max and mean
-> absolute pixel error. Then run C synthesis and report latency per frame,
-> initiation interval, and LUT/FF/DSP/BRAM/URAM use.
->
-> If the Vitis Vision version, include paths or a tool step fails, find a
-> workaround yourself (another library version, adjusting the build flow) and
-> note what you changed and why. Put everything in a clean folder with a
-> README, and write detailed commit messages for each step, including any
-> workaround.
+1. Record the wired link baseline and validate link-only delivery with the
+   packet generator on the board.
+2. Validate OpenCV agreement, display, and sustained delivery with resize and
+   the Arm sender in the path. Record the maximum sustained rate and its limit.
+3. Carry PL capture time in the packet header, measure host clock offset and
+   drift, and report capture-to-host latency.
+4. After the 1GbE path is validated, move the packetizer and MAC into the PL
+   for the 10GbE path.
 
 ## Phases 2 to 5 in brief
 
