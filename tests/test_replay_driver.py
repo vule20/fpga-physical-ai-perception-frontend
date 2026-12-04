@@ -7,6 +7,7 @@ from unittest.mock import Mock, patch
 
 DRIVER_DIR = Path(__file__).resolve().parents[1] / "hw" / "bd" / "zcu216_dma_loopback"
 with patch.object(sys, "path", [str(DRIVER_DIR), *sys.path]):
+    import check_replay
     import replay_driver as replay
 
 
@@ -19,6 +20,23 @@ class Registers:
 
     def read(self, offset):
         return self.values.get(offset, 0)
+
+
+class DMAWaitTests(unittest.TestCase):
+    def test_busy_poll_yields_before_checking_completion(self):
+        send = Mock(error=False, idle=True)
+        receive = Mock(error=False, idle=False)
+        dma = SimpleNamespace(sendchannel=send, recvchannel=receive)
+
+        def complete_transfer(_interval):
+            receive.idle = True
+
+        with patch.object(check_replay.time, "sleep", side_effect=complete_transfer) as sleep:
+            check_replay.wait_for_transfer(dma)
+
+        sleep.assert_called_once_with(check_replay.DMA_POLL_SECONDS)
+        send.wait.assert_called_once_with()
+        receive.wait.assert_called_once_with()
 
 
 class ReplayDriverTests(unittest.TestCase):

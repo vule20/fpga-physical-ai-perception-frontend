@@ -246,6 +246,22 @@ over each run the PL counter was 5.6 and 6.0 ppm slow.
 If a Vivado synthesis run stops with `Abnormal program termination`, rebuild in
 a new directory with `VIVADO_JOBS=2`.
 
+## Streaming frames to the host
+
+With `--stream-to HOST` the server sends each completed frame in the
+[data-plane format](../../../docs/design.md#61-wire-format-data-plane-udp).
+Also copy `frame_sender.py` and `host/fe_packet.py` to the board work directory;
+the server needs both even without streaming. Receive with
+[`host/fe_receive.py`](../../../host/README.md) bound to the desktop address.
+
+A separate thread paces each frame over at least half its period, extending
+the send window up to 80% for larger frames to target a payload rate of
+500 Mb/s within the window. The DMA wait yields between polls so the
+sender can run. If the four-frame queue fills, dropped frames still consume
+a sequence number and are counted in the shutdown log. `t_capture` uses the
+board's software clock when the frame is handed to the sender. Streaming
+copies every output out of the DMA buffer.
+
 ## Desktop control over UDP
 
 `replay_server.py` runs on the board and is the only process that touches DMA
@@ -255,8 +271,9 @@ polls `ReplayDriver.step()` on one thread. Run one instance per board. The
 protocol has no authentication, so bind it only to a trusted lab network.
 
 Copy `replay_controlled.bit`, `replay_controlled.hwh`, the OpenCV `reference`
-directory, and `check_replay.py`, `replay_driver.py`, `replay_protocol.py` and
-`replay_server.py` to a board work directory. From that directory:
+directory, and `check_replay.py`, `replay_driver.py`, `replay_protocol.py`,
+`replay_server.py`, `frame_sender.py` and `host/fe_packet.py` to a board work
+directory. From that directory:
 
 ```sh
 sudo -n env XILINX_XRT=/usr /usr/local/share/pynq-venv/bin/python3 \
@@ -275,7 +292,7 @@ python3 tools/replay_ctl.py --host "$BOARD_IP" stop
 
 A second `start` is rejected until the active run ends or is stopped. Without
 `--loop` a run also ends at the last source frame. Stop the server with Ctrl-C
-or SIGTERM. Frames stay on the board; nothing streams them to the host.
+or SIGTERM. To send replay frames to the desktop, pass `--stream-to`.
 
 ### Verify from the desktop
 

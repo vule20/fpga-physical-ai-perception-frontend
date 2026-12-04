@@ -15,6 +15,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 import replay_protocol as protocol
+from frame_sender import FrameSender, fe_packet
 from replay_driver import (
     ACTIVE, ERRORS, FAULT, FRAME_COUNT, FRAMES_IN, FRAMES_OUT, INPUT_BYTES, MODE,
     MODE_BYPASS, MODE_LOOP, RATE_FPS, RESIZED_BYTES, RUN, STATUS, VERSION, ReplayDriver,
@@ -167,6 +168,17 @@ def frame_logger(stream, source, reference):
     return record
 
 
+def stream_frames(sender, driver, then=None):
+    """Return an on_frame hook that sends each frame, after calling then."""
+
+    def hook(index, output):
+        if then is not None:
+            then(index, output)
+        sender.submit(output, 1 / driver.read_registers()[RATE_FPS])
+
+    return hook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("overlay", type=Path, help="replay_controlled.bit with adjacent .hwh")
@@ -176,6 +188,9 @@ def main():
     parser.add_argument("--port", type=int, default=protocol.PORT)
     parser.add_argument("--frame-log", type=Path,
                         help="verification only: write one JSON line per completed frame")
+    parser.add_argument("--stream-to", metavar="HOST",
+                        help="send each completed frame to this host (data-plane UDP)")
+    parser.add_argument("--stream-port", type=int, default=fe_packet.PORT)
     parser.add_argument("--expected", type=Path,
                         help="resized RGB8 reference frames, required with --frame-log")
     args = parser.parse_args()
@@ -210,10 +225,18 @@ def main():
                                       shape=(count, RESIZED_BYTES))
                 stream = args.frame_log.open("w", encoding="utf-8")
                 on_frame = frame_logger(stream, source, reference)
+            sender = None
+            if args.stream_to is not None:
+                sender = FrameSender((args.stream_to, args.stream_port))
+                on_frame = stream_frames(sender, service.driver, on_frame)
             try:
                 log.info("serving %d source frames on %s:%d", count, args.bind, args.port)
                 serve(sock, service, lambda: bool(stop), on_frame)
             finally:
+                if sender is not None:
+                    sender.close()
+                    log.info("stream: %d frames sent, %d dropped, %d failed",
+                             sender.sent, sender.dropped, sender.failed)
                 if stream is not None:
                     stream.close()
     log.info("stopped")
