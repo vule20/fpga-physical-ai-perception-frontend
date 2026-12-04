@@ -32,3 +32,26 @@ The downloader uses the public `droid_raw/1.0.1` release and pins the object
 generation and SHA-256 for the AUTOLab clip from `2023-07-07 09:54:51`, camera
 `18026681`. Keep the attribution with any shared derivatives. The repository
 ignores the default output directory.
+
+## DROID clips for the patch-change study
+
+```sh
+python3 tools/fetch_droid_clips.py
+```
+
+This downloads the clips pinned in `droid_clips.json` (about 232 MB) to
+`data/droid-clips/` and checks each size and SHA-256. Files that already match
+are kept. The set holds 15 successful episodes from several labs, each with a
+fixed external camera (5,672 frames in total) and the wrist camera (5,673).
+The data is DROID, CC BY 4.0; keep the attribution above.
+
+Selection (2026-12-03): labs in bucket order, up to two successful episodes
+each, in date and name order, with at least 300 trajectory steps and both
+camera files. Labs where none was found within the first 60 episodes are not
+represented, so the set is not a random sample of DROID.
+
+Frame counts equal the trajectory steps minus one (one clip has one frame
+fewer), although the files are tagged 56 or 60 fps. Treat each stored frame as one control step
+and do not resample by the tagged rate. DROID reports 15 Hz collection; the
+real time between these frames has not been checked here. All clips are
+1280x720 except one wrist clip at 672x376.

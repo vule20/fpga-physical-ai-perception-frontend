@@ -1,6 +1,7 @@
 # Sensor-to-Tensor Front-End: Architecture and Design Spec
 
-Status: design, before synthesis. Last updated 2026-12-02.
+This spec describes the target architecture and the interfaces in use. The
+[build plan](build-plan.md#current-progress) tracks implementation and validation.
 
 All estimates come from datasheet resources plus the assumptions stated in
 [`models/frontend_estimates.py`](../models/frontend_estimates.py). Vivado
@@ -12,7 +13,8 @@ The FPGA owns everything before sensor data becomes a tensor. The whole model
 runs on the host's NPU or GPU. A radar chain, a camera chain with
 patch-change detection, a PTP time base and early fusion run in the ZCU216's
 programmable logic (PL). Fused, time-stamped tokens go out over Ethernet to any
-host: the Ryzen AI Max+ 395 first, then GPUs or other NPUs.
+host. Early bring-up uses a desktop, and the Ryzen AI Max+ 395 is the target
+for the model and offload study.
 
 Headline estimates (Section 7):
 
@@ -75,7 +77,8 @@ learned model on an NPU host closing the loop over Ethernet.
 ## 3. Hardware platforms
 
 The ZCU216 is the development board. The KR260 is the low-cost port target.
-The Ryzen AI Max+ 395 is the first host.
+Development and early phases use a plain desktop as the host. The Ryzen AI
+Max+ 395 (GMKtec EVO-X2) is the target host in the final phase.
 
 | Spec | ZCU216 (XCZU49DR) | KR260 (XCK26) | Ryzen AI Max+ 395 host |
 | --- | --- | --- | --- |
@@ -91,8 +94,10 @@ Notes:
 
 - PL DDR4 size differs between sources (4 GB at 2,666 MT/s vs 8 GB). Check the
   board in hand; bandwidth, not size, matters here.
-- The host NIC is unknown. 25GbE needs a PCIe slot; 10GbE may be reachable over
-  USB4. Confirm before planning above 10G.
+- The EVO-X2 has one 2.5GbE port and USB4 (2x 40 Gbps) but no PCIe slot, so
+  10GbE would come from a USB4 adapter (compatibility unchecked) and 25GbE is
+  out of reach on that machine. The ZCU216's RJ45 is 1GbE on the Arm side; its
+  10G and 25G ports are the PL SFP28 cages.
 
 ## 4. System architecture
 
@@ -169,7 +174,7 @@ Dataset parameters follow RADIal: 512 samples per chirp, 256 chirps per frame,
 1. **Demosaic** if the input is Bayer (Vitis Vision).
 2. **Resize** to the model input, 512x512 (Vitis Vision, bilinear).
 3. **Patchify** into 16x16 tiles (1,024 patches), in the layout the host kernel
-   expects. Confirm the patch size from the encoder config.
+   expects. 16 matches SmolVLA's encoder config.
 4. **Patch-change filter:** per patch p with P x P pixels and C channels,
 
    D_p = (1 / (P^2 C)) * sum over pixels in p of |I_t - I_ref|,
@@ -236,7 +241,11 @@ All fragments of a message share `seq`, `msg_type`, `t_capture` and
 `frag_count`; the message is their payloads in `frag_idx` order. The default
 payload is 1440 bytes, which fits a 1500-byte MTU. A receiver detects lost
 packets from missing `frag_idx` values and lost messages from gaps in `seq`.
-Until phase 1 adds the PL counter, the timestamps come from a software clock.
+
+The host packet generator uses software timestamps. The controlled replay
+overlay exposes PL capture times through AXI-Lite. Sender integration and
+clock alignment are tracked in the
+[timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32).
 
 Payload types:
 
@@ -247,9 +256,6 @@ Payload types:
   and 768 B of RGB (16x16x3, uint8).
 - **rd_map:** a 512x256 uint16 magnitude map (debug).
 - **event:** a short typed record, such as a large scene change or a stream fault.
-
-The exact bit layout of `frag_idx`, `frag_count` and `payload_len` is fixed in
-phase 1 and recorded here.
 
 ### 6.2 Control plane (UDP to the Arm cores)
 
@@ -290,6 +296,25 @@ path returns 1280×720 RGB8 directly from DMA. The resize path returns 512×512
 RGB8. A transfer fault stops the run and requires reloading the overlay before
 restart. The access column describes the driver interface. Raw MMIO writes
 that bypass the driver do not enforce the command or access semantics.
+
+#### Frame timestamp registers
+
+The [frame timestamp block](../hw/rtl/timestamp/README.md) is a read-only
+AXI-Lite page, `frame_time` in the controlled replay overlay's handoff (4 KB).
+It sits between the DMA read channel and the route switch, so resized and
+bypassed frames are both stamped. Writes are accepted and ignored. Time is in
+nanoseconds at the nominal 100 MHz PL clock.
+
+| Offset | Register | Meaning |
+| --- | --- | --- |
+| `0x00` | `version` | `1` |
+| `0x08` | `time_lo` | Counter now, low word; reading it stores `time_hi` |
+| `0x0c` | `time_hi` | High word stored by the last `time_lo` read |
+| `0x10` | `capture_lo` | Time of the latest frame's first beat; reading it stores `capture_hi` |
+| `0x14` | `capture_hi` | High word stored by the last `capture_lo` read |
+| `0x18` | `frame_count` | Frames whose first beat was accepted since reset, wraps |
+
+Other offsets read 0.
 
 #### Control protocol, version 1
 
@@ -406,6 +431,17 @@ Transfer time per frame at 90% UDP payload efficiency:
 | Changed patches, 10% | 78,872 | 0.70 | 0.07 | 0.03 |
 | Radar detections | 16,384 | 0.15 | 0.015 | 0.006 |
 
+The two "changed patches" rows are estimates with assumed fractions and a 4-byte
+header per patch; section 6.1 specifies 2 bytes. A host model run on DROID video
+([results](../models/results/patch_change.md), 16x16 patches, no refresh, about
+15 Hz frames, not hardware) measured these mean sizes per frame:
+
+| Threshold | External camera | Wrist camera |
+| ---: | --- | --- |
+| 2 | 169,856 B (21.3% of patches) | 417,536 B (52.8%) |
+| 4 | 90,029 B (11.2% of patches) | 292,004 B (36.9%) |
+| 8 | 51,311 B (6.2% of patches) | 171,130 B (21.5%) |
+
 With one radar plus two cameras per suite, raw data allows ~0.5 suites per 1GbE
 link and ~5 per 10GbE; reduced data allows ~8 and ~79.
 
@@ -484,7 +520,9 @@ See [build-plan.md](build-plan.md).
 Open questions:
 
 - Are RADIal's ADC samples real or complex? Decides whether half the cube fits on chip.
-- What is the SmolVLA vision encoder's patch size? Sets the patch tile size.
+- SmolVLA's encoder uses 16x16 patches at 512x512 and pads to keep the aspect
+  ratio ([source](../models/results/patch_change.md#encoder-patch-size)). Should
+  the resize pad instead of stretch?
 - Which NIC can the Ryzen machine take: a PCIe slot, or USB4 only?
 - Does the AMD 10G/25G Ethernet subsystem IP provide 1588 hardware timestamps
   in the configuration used here?

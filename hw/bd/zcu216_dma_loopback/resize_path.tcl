@@ -3,7 +3,7 @@ proc add_resize_path {ps control use_replay_controls} {
     set_property -dict [list CONFIG.PSU__FPGA_PL1_ENABLE 1 \
         CONFIG.PSU__CRL_APB__PL1_REF_CTRL__SRCSEL IOPLL \
         CONFIG.PSU__CRL_APB__PL1_REF_CTRL__FREQMHZ 300] $ps
-    set control_ports [expr {$use_replay_controls ? 4 : 2}]
+    set control_ports [expr {$use_replay_controls ? 5 : 2}]
     set_property -dict [list CONFIG.NUM_MI $control_ports CONFIG.NUM_CLKS 2] $control
     create_bd_cell -type ip -vlnv vule20:hls:resize_top:1.0 resize
     create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 resize_reset
