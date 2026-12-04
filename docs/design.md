@@ -294,6 +294,23 @@ RGB8. A transfer fault stops the run and requires reloading the overlay before
 restart. The access column describes the driver interface. Raw MMIO writes
 that bypass the driver do not enforce the command or access semantics.
 
+#### Frame timestamp registers
+
+The [frame timestamp block](../hw/rtl/timestamp/README.md) is a 32-byte
+read-only AXI-Lite page. It is not yet part of an overlay. Writes are accepted
+and ignored. Time is in nanoseconds at the nominal PL clock.
+
+| Offset | Register | Meaning |
+| --- | --- | --- |
+| `0x00` | `version` | `1` |
+| `0x08` | `time_lo` | Counter now, low word; reading it stores `time_hi` |
+| `0x0c` | `time_hi` | High word stored by the last `time_lo` read |
+| `0x10` | `capture_lo` | Time of the latest frame's first beat; reading it stores `capture_hi` |
+| `0x14` | `capture_hi` | High word stored by the last `capture_lo` read |
+| `0x18` | `frame_count` | Frames whose first beat was accepted since reset, wraps |
+
+Other offsets read 0.
+
 #### Control protocol, version 1
 
 The board server listens on UDP port 50009. All fields are little-endian. A
