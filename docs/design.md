@@ -75,7 +75,8 @@ learned model on an NPU host closing the loop over Ethernet.
 ## 3. Hardware platforms
 
 The ZCU216 is the development board. The KR260 is the low-cost port target.
-The Ryzen AI Max+ 395 is the first host.
+Development and early phases use a plain desktop as the host. The Ryzen AI
+Max+ 395 (GMKtec EVO-X2) is the target host in the final phase.
 
 | Spec | ZCU216 (XCZU49DR) | KR260 (XCK26) | Ryzen AI Max+ 395 host |
 | --- | --- | --- | --- |
@@ -91,8 +92,10 @@ Notes:
 
 - PL DDR4 size differs between sources (4 GB at 2,666 MT/s vs 8 GB). Check the
   board in hand; bandwidth, not size, matters here.
-- The host NIC is unknown. 25GbE needs a PCIe slot; 10GbE may be reachable over
-  USB4. Confirm before planning above 10G.
+- The EVO-X2 has one 2.5GbE port and USB4 (2x 40 Gbps) but no PCIe slot, so
+  10GbE would come from a USB4 adapter (compatibility unchecked) and 25GbE is
+  out of reach on that machine. The ZCU216's RJ45 is 1GbE on the Arm side; its
+  10G and 25G ports are the PL SFP28 cages.
 
 ## 4. System architecture
 
