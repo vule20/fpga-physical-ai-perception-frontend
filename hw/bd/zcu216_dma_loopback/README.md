@@ -254,11 +254,13 @@ Also copy `frame_sender.py` and `host/fe_packet.py` to the board work directory;
 the server needs both even without streaming. Receive with
 [`host/fe_receive.py`](../../../host/README.md) bound to the desktop address.
 
-A separate thread paces each frame over 80% of its period. If it falls behind,
-frames are dropped, still use up a sequence number, and are counted in the
-server's log on shutdown. `t_capture` is the board's software clock when the
-frame was handed to the sender. Streaming copies every output out of the DMA
-buffer.
+A separate thread paces each frame over at least half its period, extending
+the send window up to 80% for larger frames to target a payload rate of
+500 Mb/s within the window. The DMA wait yields between polls so the
+sender can run. If the four-frame queue fills, dropped frames still consume
+a sequence number and are counted in the shutdown log. `t_capture` uses the
+board's software clock when the frame is handed to the sender. Streaming
+copies every output out of the DMA buffer.
 
 ## Desktop control over UDP
 

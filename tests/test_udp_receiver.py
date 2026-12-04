@@ -115,6 +115,21 @@ class FrameSenderTests(unittest.TestCase):
         self.assertEqual(messages, [(0, b"\x01" * 3000), (1, b"\x02" * 3000)])
         self.assertEqual((sender.sent, sender.dropped, sender.failed), (2, 0, 0))
 
+    def test_pacing_leaves_headroom_without_bursting_larger_frames(self):
+        period = 1 / 30
+        cases = (
+            (512 * 512 * 3, 0.5 * period),
+            (1920 * 720, 1920 * 720 * 8 / 500_000_000),
+            (1280 * 720 * 3, 0.8 * period),
+        )
+        for frame_bytes, expected_duration in cases:
+            with self.subTest(frame_bytes=frame_bytes):
+                with patch.object(frame_sender.fe_packet, "send_paced") as send:
+                    sender = frame_sender.FrameSender(("127.0.0.1", 9))
+                    sender.submit(bytes(frame_bytes), period)
+                    sender.close()
+                self.assertAlmostEqual(send.call_args.kwargs["duration"], expected_duration)
+
     def test_full_queue_drops_without_blocking_and_uses_up_the_number(self):
         release = threading.Event()
         seen = []
@@ -125,13 +140,14 @@ class FrameSenderTests(unittest.TestCase):
 
         with patch.object(frame_sender.fe_packet, "send_paced", slow_send):
             sender = frame_sender.FrameSender(("127.0.0.1", 9))
-            for _ in range(8):
+            submitted = frame_sender.QUEUED_FRAMES + 6
+            for _ in range(submitted):
                 sender.submit(b"x", 0.01)
             dropped = sender.dropped
             release.set()
             sender.close()
         self.assertGreaterEqual(dropped, 5)
-        self.assertEqual(len(seen) + dropped, 8)
+        self.assertEqual(len(seen) + dropped, submitted)
         self.assertEqual(seen, sorted(seen))
 
 

@@ -12,6 +12,7 @@ from pathlib import Path
 DMA_SEND_CONTROL = 0x00
 DMA_RESET = 1 << 2
 DMA_TIMEOUT_SECONDS = 1
+DMA_POLL_SECONDS = 0.00005
 
 
 def wait_for_transfer(dma):
@@ -21,6 +22,8 @@ def wait_for_transfer(dma):
             raise RuntimeError(f"AXI DMA error: {dma.register_map}")
         if time.monotonic() >= deadline:
             raise TimeoutError(f"AXI DMA timed out: {dma.register_map}")
+        # Let the packet sender thread run while the DMA is in flight.
+        time.sleep(DMA_POLL_SECONDS)
     dma.sendchannel.wait()
     dma.recvchannel.wait()
 

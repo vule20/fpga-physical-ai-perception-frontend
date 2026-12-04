@@ -15,8 +15,10 @@ except ImportError:
     import fe_packet
 
 
-QUEUED_FRAMES = 2
-SPREAD = 0.8  # fraction of the frame period used to pace one frame
+QUEUED_FRAMES = 4
+MIN_SPREAD = 0.5
+MAX_SPREAD = 0.8
+PACED_PAYLOAD_BPS = 500_000_000
 
 log = logging.getLogger("frame_sender")
 
@@ -49,9 +51,13 @@ class FrameSender:
     def _run(self):
         while (item := self._queue.get()) is not None:
             seq, t_capture, data, period = item
+            # Leave time for DMA and scheduler delays at the end of each period.
+            # Keep spreading larger frames over the original window as needed.
+            payload_duration = len(data) * 8 / PACED_PAYLOAD_BPS
+            duration = min(MAX_SPREAD * period, max(MIN_SPREAD * period, payload_duration))
             try:
                 fe_packet.send_paced(
-                    self._socket, self._address, data, duration=SPREAD * period,
+                    self._socket, self._address, data, duration=duration,
                     msg_type=fe_packet.FRAME, stream_id=self._stream_id, seq=seq,
                     t_capture=t_capture, clock=time.time_ns)
                 self.sent += 1
