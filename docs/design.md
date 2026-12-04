@@ -216,17 +216,27 @@ A host needs no vendor driver: plain UDP sockets work; AF_XDP comes later.
 
 ### 6.1 Wire format (data plane, UDP)
 
-Every packet starts with a 32-byte little-endian header:
+Packet format version 1. Every datagram is a 32-byte little-endian header
+followed by one fragment of a message. The default port is 50010.
 
-| Field | Bytes | Meaning |
-| --- | --- | --- |
-| magic, version | 4 | Protocol id and version |
-| stream_id | 2 | Sensor and output (e.g. radar0/detections, cam1/patches) |
-| msg_type | 2 | detections, patch_set, frame, rd_map, raw, event, heartbeat |
-| seq | 4 | Per-stream sequence number, to detect loss |
-| t_capture | 8 | Time of the first sample or pixel |
-| t_emit | 8 | Time the packet left the PL |
-| frag_idx, frag_count, payload_len | 4 | Fragmentation of one message over several packets |
+| Offset | Bytes | Field | Meaning |
+| --- | --- | --- | --- |
+| 0 | 2 | `magic` | ASCII `FD` |
+| 2 | 1 | `version` | `1` |
+| 3 | 1 | `msg_type` | 1 detections, 2 patch_set, 3 frame, 4 rd_map, 5 raw, 6 event, 7 heartbeat |
+| 4 | 2 | `stream_id` | Sensor and output; `1` is the first camera frame stream |
+| 6 | 4 | `seq` | Per-stream message number, wraps at 2^32 |
+| 10 | 8 | `t_capture` | Time of the first sample or pixel, ns on the sender's clock |
+| 18 | 8 | `t_emit` | Time this packet left the sender, ns on the same clock |
+| 26 | 2 | `frag_idx` | Fragment number, from 0 |
+| 28 | 2 | `frag_count` | Fragments in the message, 1 to 65535 |
+| 30 | 2 | `payload_len` | Bytes after the header, at least 1 |
+
+All fragments of a message share `seq`, `msg_type`, `t_capture` and
+`frag_count`; the message is their payloads in `frag_idx` order. The default
+payload is 1440 bytes, which fits a 1500-byte MTU. A receiver detects lost
+packets from missing `frag_idx` values and lost messages from gaps in `seq`.
+Until phase 1 adds the PL counter, the timestamps come from a software clock.
 
 Payload types:
 
