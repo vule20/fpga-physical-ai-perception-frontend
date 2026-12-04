@@ -17,18 +17,20 @@ using InputMat = xf::cv::Mat<XF_8UC3, kInputHeight, kInputWidth, XF_NPPC1, kMatD
 using OutputMat = xf::cv::Mat<XF_8UC3, kOutputHeight, kOutputWidth, XF_NPPC1, kMatDepth>;
 
 void unpack_frame(hls::stream<ResizeBeat>& input, InputMat& pixels) {
-    constexpr int kGroups = kInputWidth * kInputHeight / kGroupPixels;
-    for (int group = 0; group < kGroups; ++group) {
-        PixelGroup packed = 0;
-        for (int beat = 0; beat < kGroupBeats; ++beat) {
+    // One pixel per clock. A beat is read only when less than a whole pixel is
+    // left, so at most two bytes are buffered when the next beat arrives.
+    ap_uint<kBeatBits + kPixelBits> buffer = 0;
+    ap_uint<7> bits = 0;
+    for (int pixel = 0; pixel < kInputWidth * kInputHeight; ++pixel) {
 #pragma HLS PIPELINE II=1
-            packed.range((beat + 1) * kBeatBits - 1, beat * kBeatBits) = input.read().data;
+        if (bits < kPixelBits) {
+            ap_uint<kBeatBits + kPixelBits> beat = input.read().data;
+            buffer |= beat << bits;
+            bits += kBeatBits;
         }
-        for (int pixel = 0; pixel < kGroupPixels; ++pixel) {
-#pragma HLS PIPELINE II=1
-            pixels.write(group * kGroupPixels + pixel, packed.range(kPixelBits - 1, 0));
-            packed >>= kPixelBits;
-        }
+        pixels.write(pixel, buffer.range(kPixelBits - 1, 0));
+        buffer >>= kPixelBits;
+        bits -= kPixelBits;
     }
 }
 
