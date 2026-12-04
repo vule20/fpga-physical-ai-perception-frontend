@@ -14,4 +14,5 @@ serves as the HLS reference. It needs NumPy.
   `frontend_estimates.py` assumes 4 bytes, so its section 8 figures are
   slightly larger (237,132 B against 236,518 B for 307 changed patches).
 
-Tests: `tests/test_patch_filter.py`. No dataset results yet.
+Tests: `tests/test_patch_filter.py`. `patch_study.py` sweeps it over DROID;
+see [results/patch_change.md](results/patch_change.md).
