@@ -1,0 +1,402 @@
+{
+ "schema_version": 1,
+ "dataset": "DROID",
+ "release": "droid_raw/1.0.1",
+ "license": "CC-BY-4.0",
+ "cameras": {
+  "external": "ext1_cam_serial of the episode metadata, a fixed camera",
+  "wrist": "wrist_cam_serial, mounted on the arm"
+ },
+ "episodes": [
+  {
+   "episode": "AUTOLab+5d05c5aa+2023-07-07-09h-42m-23s",
+   "lab": "AUTOLab",
+   "task": "Use cup to pour something granular (ex: nuts, rice, dried pasta, coffee beans)",
+   "trajectory_length": 472,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/AUTOLab/success/2023-07-07/Fri_Jul__7_09%3A42%3A23_2023/recordings/MP4/22008760.mp4?generation=1710756448100202",
+     "bytes": 13295859,
+     "sha256": "4a7a4811fea122aa4f568fc3fc6f1243ab75dd7d6dc1a281642c5c25768d26d6",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 471
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/AUTOLab/success/2023-07-07/Fri_Jul__7_09%3A42%3A23_2023/recordings/MP4/18026681.mp4?generation=1710756448085562",
+     "bytes": 8171184,
+     "sha256": "7a5921285966c05af00298cce1341d1ca121a3098456053e1712611176f0ea36",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 471
+    }
+   }
+  },
+  {
+   "episode": "AUTOLab+5d05c5aa+2023-07-07-09h-43m-39s",
+   "lab": "AUTOLab",
+   "task": "Use cup to pour something granular (ex: nuts, rice, dried pasta, coffee beans)",
+   "trajectory_length": 458,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/AUTOLab/success/2023-07-07/Fri_Jul__7_09%3A43%3A39_2023/recordings/MP4/22008760.mp4?generation=1710756448144898",
+     "bytes": 13934894,
+     "sha256": "2984d25e8822fa245adb815c34ffda319d0a2358100915164acc0f87dad5ecf1",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 457
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/AUTOLab/success/2023-07-07/Fri_Jul__7_09%3A43%3A39_2023/recordings/MP4/18026681.mp4?generation=1710756448139577",
+     "bytes": 9885193,
+     "sha256": "5258d7783a80c8bc00f5e66ae9f5bc9cdf07afa2e249c409e134415dc7f0e2dc",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 457
+    }
+   }
+  },
+  {
+   "episode": "CLVR+236539bc+2023-05-09-02h-06m-48s",
+   "lab": "CLVR",
+   "task": "Move object to a new position and orientation (ex: grasping, relocating, flipping)",
+   "trajectory_length": 305,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/CLVR/success/2023-05-09/Tue_May__9_02%3A06%3A48_2023/recordings/MP4/20103212.mp4?generation=1710756924456155",
+     "bytes": 3320438,
+     "sha256": "0975919cfcb33e40606a0e76060d285ff9f2d1fcb98ef9733a2c758119095c98",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 304
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/CLVR/success/2023-05-09/Tue_May__9_02%3A06%3A48_2023/recordings/MP4/16787047.mp4?generation=1710756924445405",
+     "bytes": 2588572,
+     "sha256": "d3afe8f7c9315bde7e4e5d07542f3b0a10324ea154c05b307d33f9521a366199",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 304
+    }
+   }
+  },
+  {
+   "episode": "CLVR+236539bc+2023-05-09-02h-10m-03s",
+   "lab": "CLVR",
+   "task": "Do any two tasks consecutively.\n\nSuggested tasks:\n* Move object to a new position and orientation (ex: grasping, relocating, flipping)\n* Move object to a new position and orientation (ex: grasping, relocating, flipping)",
+   "trajectory_length": 318,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/CLVR/success/2023-05-09/Tue_May__9_02%3A10%3A03_2023/recordings/MP4/20103212.mp4?generation=1710756925039149",
+     "bytes": 3334153,
+     "sha256": "5c8f96ad6d5557a6adca8176fd26d9d0787e5ad8c245b775d004c05f227364a9",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 317
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/CLVR/success/2023-05-09/Tue_May__9_02%3A10%3A03_2023/recordings/MP4/16787047.mp4?generation=1710756925029793",
+     "bytes": 3001676,
+     "sha256": "f3a4cb4e1f8653a82e698ad5b5487a99128e1c803c0cbd1b7f5670d6cd698eca",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 317
+    }
+   }
+  },
+  {
+   "episode": "ILIAD+j807b3f8+2023-04-19-16h-20m-23s",
+   "lab": "ILIAD",
+   "task": "Move object into or out of container (ex: drawer, clothes hamper, plate, trashcan, washer)",
+   "trajectory_length": 376,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/ILIAD/success/2023-04-19/Wed_Apr_19_16%3A20%3A23_2023/recordings/MP4/23897859.mp4?generation=1710757492272286",
+     "bytes": 8436379,
+     "sha256": "8495cd5c7648b56a0c4a709f9c43e548b437bf4e2b1905d38022c7081d80f484",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 375
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/ILIAD/success/2023-04-19/Wed_Apr_19_16%3A20%3A23_2023/recordings/MP4/17368348.mp4?generation=1710757492248983",
+     "bytes": 5802230,
+     "sha256": "98e85638eeb8e93590e4a9e4dfdb5b554154926b3c046ac883cc0930f0ae60d8",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 375
+    }
+   }
+  },
+  {
+   "episode": "ILIAD+j807b3f8+2023-04-19-16h-31m-12s",
+   "lab": "ILIAD",
+   "task": "Move object into or out of container (ex: drawer, clothes hamper, plate, trashcan, washer)",
+   "trajectory_length": 304,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/ILIAD/success/2023-04-19/Wed_Apr_19_16%3A31%3A12_2023/recordings/MP4/23897859.mp4?generation=1710757492368698",
+     "bytes": 5669537,
+     "sha256": "f9e2b47e240bb7f8118780e48c456b88b826cb86ad788894b2ff28ddb3ebfbcf",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 303
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/ILIAD/success/2023-04-19/Wed_Apr_19_16%3A31%3A12_2023/recordings/MP4/17368348.mp4?generation=1710757492354387",
+     "bytes": 4149531,
+     "sha256": "9351124f1acd50b921b986594e2c7dd89f11ffa34175a0e42c7843a5be001a78",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 303
+    }
+   }
+  },
+  {
+   "episode": "IPRL+7790ec0a+2023-04-19-17h-53m-26s",
+   "lab": "IPRL",
+   "task": "Move object into or out of container (ex: drawer, clothes hamper, plate, trashcan, washer)",
+   "trajectory_length": 480,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/IPRL/success/2023-04-19/Wed_Apr_19_17%3A53%3A26_2023/recordings/MP4/21582473.mp4?generation=1710757733748241",
+     "bytes": 22188305,
+     "sha256": "a4ae16613ccfe4fb67d7d9304cfe3913adc203b2ee64e4f551c0d530fb253144",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 479
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/IPRL/success/2023-04-19/Wed_Apr_19_17%3A53%3A26_2023/recordings/MP4/12391924.mp4?generation=1710757733731943",
+     "bytes": 16139476,
+     "sha256": "443030ab28fe733464ef83aa5a6a4a96e0531823f746d58e5a48ffa6cd31a07c",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 479
+    }
+   }
+  },
+  {
+   "episode": "IPRL+7790ec0a+2023-04-19-18h-06m-18s",
+   "lab": "IPRL",
+   "task": "Do any task, and then reset the scene.\n\nSuggested task:\n* Move object into or out of container (ex: drawer, clothes hamper, plate, trashcan, washer)",
+   "trajectory_length": 324,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/IPRL/success/2023-04-19/Wed_Apr_19_18%3A06%3A18_2023/recordings/MP4/21582473.mp4?generation=1710757733767256",
+     "bytes": 12524648,
+     "sha256": "71614b3cbd3f934dfcb100a96dc6bb1a588b56abbee8cef1e2902e85bfc30e6e",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 323
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/IPRL/success/2023-04-19/Wed_Apr_19_18%3A06%3A18_2023/recordings/MP4/12391924.mp4?generation=1710757733767419",
+     "bytes": 7490637,
+     "sha256": "679497a6fe75e862f68f94f357611587b97f1b804b1c419e11da0e2cadea356b",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 323
+    }
+   }
+  },
+  {
+   "episode": "RAD+c6cf6b42+2023-08-31-14h-01m-25s",
+   "lab": "RAD",
+   "task": "Move object into or out of container (ex: drawer, clothes hamper, plate, trashcan, washer)",
+   "trajectory_length": 369,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RAD/success/2023-08-31/Thu_Aug_31_14%3A01%3A25_2023/recordings/MP4/32907025.mp4?generation=1710758702377068",
+     "bytes": 5027084,
+     "sha256": "d5e39c87ea16b34fb4499415430d31a0243671c075fcd8f990c62ae761ac8e8a",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 368
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RAD/success/2023-08-31/Thu_Aug_31_14%3A01%3A25_2023/recordings/MP4/15102076.mp4?generation=1710758702411023",
+     "bytes": 3591555,
+     "sha256": "8eb12f3078609034058b1e06768de4b039ca4a26f27dfc50b3115571640e1d7e",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "56/1",
+     "frames": 368
+    }
+   }
+  },
+  {
+   "episode": "RAD+c6cf6b42+2023-08-31-14h-03m-16s",
+   "lab": "RAD",
+   "task": "Move object to a new position and orientation (ex: grasping, relocating, flipping)",
+   "trajectory_length": 333,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RAD/success/2023-08-31/Thu_Aug_31_14%3A03%3A16_2023/recordings/MP4/32907025.mp4?generation=1710758702453652",
+     "bytes": 4464518,
+     "sha256": "49af9db25696a7fb735f0d14a02a8c47d7e4f1b1c2424b07ded01990ab98e001",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 332
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RAD/success/2023-08-31/Thu_Aug_31_14%3A03%3A16_2023/recordings/MP4/15102076.mp4?generation=1710758702450021",
+     "bytes": 2843900,
+     "sha256": "bc17697360fc79e7fbb90158a07f8131b2552f16836adb59448a2f85c4b466dc",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 332
+    }
+   }
+  },
+  {
+   "episode": "RAIL+80edfcb1+2023-04-12-14h-03m-02s",
+   "lab": "RAIL",
+   "task": "Move object into or out of container (ex: drawer, clothes hamper, plate, trashcan, washer)",
+   "trajectory_length": 313,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RAIL/success/2023-04-12/Wed_Apr_12_14%3A03%3A02_2023/recordings/MP4/20521388.mp4?generation=1710758934165249",
+     "bytes": 10560101,
+     "sha256": "6595288f31e0954a62550d597b8eac0ff95fb60bce0a55c633d29c0d0986f4fa",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 312
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RAIL/success/2023-04-12/Wed_Apr_12_14%3A03%3A02_2023/recordings/MP4/13062452.mp4?generation=1710758934156153",
+     "bytes": 1970504,
+     "sha256": "b7ec490c99685b6a16f989ebcee24805453be0b45e32d6b04046af7729506b8a",
+     "width": 672,
+     "height": 376,
+     "frame_rate": "60/1",
+     "frames": 312
+    }
+   }
+  },
+  {
+   "episode": "TRI+938130c4+2023-08-07-13h-07m-49s",
+   "lab": "TRI",
+   "task": "Use cloth to clean something (ex: table, window, mirror, plate)",
+   "trajectory_length": 355,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/TRI/success/2023-08-07/Mon_Aug__7_13%3A07%3A49_2023/recordings/MP4/23404442.mp4?generation=1710760005000507",
+     "bytes": 5484854,
+     "sha256": "6d2356e247d2e4ecb4cc5574e638349eff2ae13b9a8c6f6b24220d78f2377e98",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 354
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/TRI/success/2023-08-07/Mon_Aug__7_13%3A07%3A49_2023/recordings/MP4/19824535.mp4?generation=1710760004953044",
+     "bytes": 5942208,
+     "sha256": "969229df44f95ee195559cf23a9344c07b1245035bad286582adccc8580ea275",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 354
+    }
+   }
+  },
+  {
+   "episode": "TRI+938130c4+2023-08-07-14h-00m-56s",
+   "lab": "TRI",
+   "task": "Use cloth to clean something (ex: table, window, mirror, plate)",
+   "trajectory_length": 353,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/TRI/success/2023-08-07/Mon_Aug__7_14%3A00%3A56_2023/recordings/MP4/23404442.mp4?generation=1710760005349479",
+     "bytes": 6088933,
+     "sha256": "b86fc510ddafe9e500cae53133a1f7679798058c315eeec34516bd20f316d095",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 352
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/TRI/success/2023-08-07/Mon_Aug__7_14%3A00%3A56_2023/recordings/MP4/19824535.mp4?generation=1710760005334382",
+     "bytes": 7244186,
+     "sha256": "473efcb90abb146f56ddd84ef0dbc049ec1195c326d6347afc8d8b42da453b21",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 352
+    }
+   }
+  },
+  {
+   "episode": "WEIRD+30c3da59+2023-11-07-19h-29m-35s",
+   "lab": "WEIRD",
+   "task": "Move object to a new position and orientation (ex: grasping, relocating, flipping)",
+   "trajectory_length": 435,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/WEIRD/success/2023-11-07/Tue_Nov__7_19%3A29%3A35_2023/recordings/MP4/23804457.mp4?generation=1710761110855870",
+     "bytes": 11095152,
+     "sha256": "a60a66e677d8e6be380e51f88bfd7eb346bab757a761ce1448209fef929cdac4",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 434
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/WEIRD/success/2023-11-07/Tue_Nov__7_19%3A29%3A35_2023/recordings/MP4/13263313.mp4?generation=1710761110854762",
+     "bytes": 7806761,
+     "sha256": "556cca75a66cfe638a9498906a8b43b73e6603691ceb543651d6c6cab4fd7cba",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 434
+    }
+   }
+  },
+  {
+   "episode": "WEIRD+30c3da59+2023-11-07-19h-33m-23s",
+   "lab": "WEIRD",
+   "task": "Do any task, and then reset the scene.\n\nSuggested task:\n* Move object to a new position and orientation (ex: grasping, relocating, flipping)",
+   "trajectory_length": 493,
+   "cameras": {
+    "external": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/WEIRD/success/2023-11-07/Tue_Nov__7_19%3A33%3A23_2023/recordings/MP4/23804457.mp4?generation=1710761110904569",
+     "bytes": 11076722,
+     "sha256": "c6db65bd54dc91c31062a8fca371062305521e3da803e63b65971f1913cc5cc0",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 491
+    },
+    "wrist": {
+     "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/WEIRD/success/2023-11-07/Tue_Nov__7_19%3A33%3A23_2023/recordings/MP4/13263313.mp4?generation=1710761110904156",
+     "bytes": 8802699,
+     "sha256": "dd1ad927317a44ed8c13a5e0b4e68ec532aba5e8509c5f7fe09532340d56d802",
+     "width": 1280,
+     "height": 720,
+     "frame_rate": "60/1",
+     "frames": 492
+    }
+   }
+  }
+ ]
+}
