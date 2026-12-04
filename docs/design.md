@@ -296,9 +296,11 @@ that bypass the driver do not enforce the command or access semantics.
 
 #### Frame timestamp registers
 
-The [frame timestamp block](../hw/rtl/timestamp/README.md) is a 32-byte
-read-only AXI-Lite page. It is not yet part of an overlay. Writes are accepted
-and ignored. Time is in nanoseconds at the nominal PL clock.
+The [frame timestamp block](../hw/rtl/timestamp/README.md) is a read-only
+AXI-Lite page, `frame_time` in the controlled replay overlay's handoff (4 KB).
+It sits between the DMA read channel and the route switch, so resized and
+bypassed frames are both stamped. Writes are accepted and ignored. Time is in
+nanoseconds at the nominal 100 MHz PL clock.
 
 | Offset | Register | Meaning |
 | --- | --- | --- |

@@ -211,6 +211,41 @@ from `tools/measure_replay_rate.py --rate 60`. The server did not copy output
 frames. The run did not check pixel content or per-frame jitter, did not cover
 bypass, and replayed one stream, so it does not demonstrate two cameras.
 
+## Frame timestamps
+
+The controlled overlay includes
+[`frame_timestamp`](../../rtl/timestamp/README.md) after the DMA read channel;
+registers are in
+[design.md](../../../docs/design.md#frame-timestamp-registers). The server does
+not use it yet. Copy `check_timestamp.py` with the controlled replay files and run:
+
+```sh
+sudo -n env XILINX_XRT=/usr /usr/local/share/pynq-venv/bin/python3 \
+  check_timestamp.py replay_controlled.bit reference/input.rgb
+```
+
+It replays 900 frames at 30 fps in each mode and checks that every frame is
+counted once, that capture times increase, and that the median interval is
+within 2% of the period.
+
+Vivado 2025.2 post-implementation, `xczu49dr-ffvf1760-2-e`, 100 MHz DMA and
+300 MHz resize (2026-12-04): setup slack +6.116 / +0.646 ns, overall hold
++0.013 ns, 7,629 LUTs, 11,466 registers, 16 DSPs, 9.5 BRAM tiles, no URAM.
+
+On the ZCU216 Rev A with PYNQ 3.0.0, capture times from the PL counter:
+
+| Interval, 900 frames at 30 fps | Mean | Median | p99 | Min | Max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Resize (ms) | 33.332 | 32.956 | 34.434 | 32.329 | 34.467 |
+| Bypass (ms) | 33.334 | 33.554 | 33.941 | 32.347 | 33.973 |
+
+The spread is the Arm's software scheduling of DMA submissions, which the
+counter records; it is not counter jitter. Against the Arm's monotonic clock
+over each run the PL counter was 5.6 and 6.0 ppm slow.
+
+If a Vivado synthesis run stops with `Abnormal program termination`, rebuild in
+a new directory with `VIVADO_JOBS=2`.
+
 ## Desktop control over UDP
 
 `replay_server.py` runs on the board and is the only process that touches DMA

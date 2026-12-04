@@ -68,7 +68,8 @@ if {$argv eq {--validate-only}} {
     generate_target all $bd
     return
 }
-launch_runs impl_1 -to_step write_bitstream -jobs 6
+set jobs [expr {[info exists ::env(VIVADO_JOBS)] ? $::env(VIVADO_JOBS) : 6}]
+launch_runs impl_1 -to_step write_bitstream -jobs $jobs
 wait_on_run impl_1
 if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {
     error "Implementation failed: [get_property STATUS [get_runs impl_1]]"

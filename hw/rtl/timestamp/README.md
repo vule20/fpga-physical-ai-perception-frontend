@@ -33,10 +33,11 @@ carry, and checks reset, ignored writes and stream pass-through.
 
 | Metric | Value | Source |
 | --- | --- | --- |
-| Testbench | 1,830 checks, 243 beats, 0 errors | XSim 2025.2 |
+| Testbench | 1,844 checks, 243 beats, 0 errors | XSim 2025.2 |
 | CLB LUTs / registers | 76 / 257 | out-of-context synthesis, Vivado 2025.2 |
 | BRAM / DSP | 0 / 0 | same |
 | Setup / hold slack at 100 MHz | +9.175 / +0.069 ns | same, not placed or routed |
 
-Part `xczu49dr-ffvf1760-2-e`, 2026-12-03. The block is not yet in a block design
-or run on hardware.
+Part `xczu49dr-ffvf1760-2-e`, 2026-12-03. These figures are for the block alone; the
+[board README](../../bd/zcu216_dma_loopback/README.md#frame-timestamps) has the
+overlay and hardware results.
