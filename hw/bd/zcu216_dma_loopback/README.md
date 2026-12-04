@@ -184,6 +184,25 @@ interval was 202.437 ms at a requested 5 fps, measured by the Arm software
 clock at completion. After stopping a restarted resize run, `frames_in`
 and `frames_out` both read 1, with zero DMA errors.
 
+### Controlled replay with the faster resize
+
+Rebuilt with the one-pixel-per-clock resize kernel (2026-12-03). Vivado 2025.2
+post-implementation results for `xczu49dr-ffvf1760-2-e` at 100 MHz DMA and
+300 MHz resize:
+
+| Metric | Result |
+| --- | ---: |
+| DMA setup slack | +5.012 ns |
+| Resize setup slack | +0.537 ns |
+| Overall hold slack | +0.006 ns |
+| LUTs / registers / DSPs | 7,413 / 11,153 / 16 |
+| BRAM tiles / URAM | 9.5 / 0 |
+
+On the ZCU216 Rev A with PYNQ 3.0.0, DMA plus resize took 4.603 ms median and
+4.788 ms maximum over 60 frames (Arm software clock, resize start through DMA
+completion), down from 25.1 ms. Resized readback stayed within 1 LSB of OpenCV
+on all 20 reference frames.
+
 ## Desktop control over UDP
 
 `replay_server.py` runs on the board and is the only process that touches DMA
