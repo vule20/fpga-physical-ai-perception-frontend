@@ -23,7 +23,7 @@ module frame_timestamp #(
     output wire                    m_axis_tvalid,
     input  wire                    m_axis_tready,
 
-    input  wire [4:0]              s_axi_awaddr,
+    input  wire [11:0]             s_axi_awaddr,
     input  wire                    s_axi_awvalid,
     output wire                    s_axi_awready,
     input  wire [31:0]             s_axi_wdata,
@@ -33,7 +33,7 @@ module frame_timestamp #(
     output wire [1:0]              s_axi_bresp,
     output reg                     s_axi_bvalid,
     input  wire                    s_axi_bready,
-    input  wire [4:0]              s_axi_araddr,
+    input  wire [11:0]             s_axi_araddr,
     input  wire                    s_axi_arvalid,
     output wire                    s_axi_arready,
     output reg  [31:0]             s_axi_rdata,
@@ -101,13 +101,13 @@ module frame_timestamp #(
             capture_hi   <= 32'd0;
         end else if (read) begin
             s_axi_rvalid <= 1'b1;
-            case (s_axi_araddr[4:2])
-                3'd0: s_axi_rdata <= VERSION;
-                3'd2: begin s_axi_rdata <= now_ns[31:0];     time_hi    <= now_ns[63:32];     end
-                3'd3: s_axi_rdata <= time_hi;
-                3'd4: begin s_axi_rdata <= capture_ns[31:0]; capture_hi <= capture_ns[63:32]; end
-                3'd5: s_axi_rdata <= capture_hi;
-                3'd6: s_axi_rdata <= frame_count;
+            case (s_axi_araddr[11:2])
+                10'd0: s_axi_rdata <= VERSION;
+                10'd2: begin s_axi_rdata <= now_ns[31:0];     time_hi    <= now_ns[63:32];     end
+                10'd3: s_axi_rdata <= time_hi;
+                10'd4: begin s_axi_rdata <= capture_ns[31:0]; capture_hi <= capture_ns[63:32]; end
+                10'd5: s_axi_rdata <= capture_hi;
+                10'd6: s_axi_rdata <= frame_count;
                 default: s_axi_rdata <= 32'd0;
             endcase
         end else if (s_axi_rready) begin

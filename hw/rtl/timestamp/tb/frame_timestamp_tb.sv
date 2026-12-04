@@ -10,7 +10,7 @@ module frame_timestamp_tb;
     logic [63:0] s_tdata = 0, m_tdata;
     logic [7:0]  s_tkeep = '1, m_tkeep;
     logic        s_tlast = 0, s_tvalid = 0, s_tready, m_tlast, m_tvalid, m_tready = 0;
-    logic [4:0]  awaddr = 0, araddr = 0;
+    logic [11:0] awaddr = 0, araddr = 0;
     logic        awvalid = 0, wvalid = 0, bready = 0, arvalid = 0, rready = 0;
     logic        awready, wready, bvalid, arready, rvalid;
     logic [31:0] wdata = 0, rdata;
@@ -133,6 +133,8 @@ module frame_timestamp_tb;
         check(bvalid === 1'b1 && bresp === 2'b00, "write response");
         @(negedge aclk); bready = 0;
         check_capture("after a write");
+        read('h04, word); check(word === 0, "unused offset");
+        read('h20, word); check(word === 0, "offset above the registers does not alias");
 
         // The high word stays paired with the low word across a 32-bit carry.
         @(negedge aclk); force dut.now_ns = 64'h0000_0001_ffff_fff0;
