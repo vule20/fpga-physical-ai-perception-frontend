@@ -12,10 +12,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "host"))
 import fe_packet  # noqa: E402
 
 
-# Packets sent back to back between pacing sleeps.
-BATCH = 8
-
-
 def send(sock, address, frames, count, fps, *, stream_id=1,
          payload_size=fe_packet.DEFAULT_PAYLOAD, spread=0.8):
     """Send count frames on an absolute schedule, cycling through frames.
@@ -26,24 +22,12 @@ def send(sock, address, frames, count, fps, *, stream_id=1,
     start = time.monotonic()
     packets = 0
     for seq in range(count):
-        frame_start = start + seq / fps
-        _sleep_until(frame_start)
-        frame = frames[seq % len(frames)]
-        fragments = (len(frame) + payload_size - 1) // payload_size
-        for index, datagram in enumerate(fe_packet.fragment(
-                frame, msg_type=fe_packet.FRAME, stream_id=stream_id, seq=seq,
-                t_capture=time.time_ns(), clock=time.time_ns, payload_size=payload_size)):
-            if spread and index and not index % BATCH:
-                _sleep_until(frame_start + spread * index / fragments / fps)
-            sock.sendto(datagram, address)
-            packets += 1
+        fe_packet.sleep_until(start + seq / fps)
+        packets += fe_packet.send_paced(
+            sock, address, frames[seq % len(frames)], duration=spread / fps,
+            payload_size=payload_size, msg_type=fe_packet.FRAME, stream_id=stream_id,
+            seq=seq, t_capture=time.time_ns(), clock=time.time_ns)
     return packets, time.monotonic() - start
-
-
-def _sleep_until(deadline):
-    delay = deadline - time.monotonic()
-    if delay > 0:
-        time.sleep(delay)
 
 
 def main(argv=None):

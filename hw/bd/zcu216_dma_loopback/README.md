@@ -211,6 +211,20 @@ from `tools/measure_replay_rate.py --rate 60`. The server did not copy output
 frames. The run did not check pixel content or per-frame jitter, did not cover
 bypass, and replayed one stream, so it does not demonstrate two cameras.
 
+## Streaming frames to the host
+
+With `--stream-to HOST` the server sends each completed frame in the
+[data-plane format](../../../docs/design.md#61-wire-format-data-plane-udp).
+Also copy `frame_sender.py` and `host/fe_packet.py` to the board work directory;
+the server needs both even without streaming. Receive with
+[`host/fe_receive.py`](../../../host/README.md) bound to the desktop address.
+
+A separate thread paces each frame over 80% of its period. If it falls behind,
+frames are dropped, still use up a sequence number, and are counted in the
+server's log on shutdown. `t_capture` is the board's software clock when the
+frame was handed to the sender. Streaming copies every output out of the DMA
+buffer.
+
 ## Desktop control over UDP
 
 `replay_server.py` runs on the board and is the only process that touches DMA
@@ -220,8 +234,9 @@ polls `ReplayDriver.step()` on one thread. Run one instance per board. The
 protocol has no authentication, so bind it only to a trusted lab network.
 
 Copy `replay_controlled.bit`, `replay_controlled.hwh`, the OpenCV `reference`
-directory, and `check_replay.py`, `replay_driver.py`, `replay_protocol.py` and
-`replay_server.py` to a board work directory. From that directory:
+directory, and `check_replay.py`, `replay_driver.py`, `replay_protocol.py`,
+`replay_server.py`, `frame_sender.py` and `host/fe_packet.py` to a board work
+directory. From that directory:
 
 ```sh
 sudo -n env XILINX_XRT=/usr /usr/local/share/pynq-venv/bin/python3 \

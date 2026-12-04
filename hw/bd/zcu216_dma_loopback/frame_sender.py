@@ -1,0 +1,67 @@
+"""Send completed replay frames to the host without blocking DMA scheduling."""
+
+import logging
+import queue
+import socket
+import sys
+import threading
+import time
+from pathlib import Path
+
+try:
+    import fe_packet  # copied next to this file on the board
+except ImportError:
+    sys.path.append(str(Path(__file__).resolve().parents[3] / "host"))
+    import fe_packet
+
+
+QUEUED_FRAMES = 2
+SPREAD = 0.8  # fraction of the frame period used to pace one frame
+
+log = logging.getLogger("frame_sender")
+
+
+class FrameSender:
+    """Packetize and send frames on a thread. Frames that cannot keep up are dropped.
+
+    Every submitted frame takes a sequence number, so the receiver counts a
+    dropped one as missing.
+    """
+
+    def __init__(self, address, stream_id=1):
+        self._address = address
+        self._stream_id = stream_id
+        self._socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self._queue = queue.Queue(QUEUED_FRAMES)
+        self._seq = 0
+        self.sent = self.dropped = self.failed = 0
+        self._thread = threading.Thread(target=self._run, daemon=True)
+        self._thread.start()
+
+    def submit(self, data, period):
+        """Queue one frame, stamped now by the software clock."""
+        try:
+            self._queue.put_nowait((self._seq, time.time_ns(), data, period))
+        except queue.Full:
+            self.dropped += 1
+        self._seq += 1
+
+    def _run(self):
+        while (item := self._queue.get()) is not None:
+            seq, t_capture, data, period = item
+            try:
+                fe_packet.send_paced(
+                    self._socket, self._address, data, duration=SPREAD * period,
+                    msg_type=fe_packet.FRAME, stream_id=self._stream_id, seq=seq,
+                    t_capture=t_capture, clock=time.time_ns)
+                self.sent += 1
+            except OSError:
+                if not self.failed:
+                    log.exception("could not send to %s", self._address)
+                self.failed += 1
+
+    def close(self):
+        """Send what is queued, then stop."""
+        self._queue.put(None)
+        self._thread.join()
+        self._socket.close()

@@ -1,6 +1,7 @@
 """Data-plane packet format (docs/design.md section 6.1). Standard library only."""
 
 import struct
+import time
 from typing import NamedTuple
 
 
@@ -56,3 +57,29 @@ def parse(datagram):
         return None
     return Packet(msg_type, stream_id, seq, t_capture, t_emit, index, count,
                   bytes(datagram[HEADER.size:]))
+
+
+# Packets sent back to back between pacing sleeps.
+BATCH = 8
+
+
+def sleep_until(deadline):
+    delay = deadline - time.monotonic()
+    if delay > 0:
+        time.sleep(delay)
+
+
+def send_paced(sock, address, message, *, duration, payload_size=DEFAULT_PAYLOAD, **header):
+    """Send one message, spreading its packets over duration seconds (0: one burst).
+
+    header takes the fields of fragment(). Returns the number of packets sent.
+    """
+    start = time.monotonic()
+    count = (len(message) + payload_size - 1) // payload_size
+    sent = 0
+    for index, datagram in enumerate(fragment(message, payload_size=payload_size, **header)):
+        if duration and index and not index % BATCH:
+            sleep_until(start + duration * index / count)
+        sock.sendto(datagram, address)
+        sent += 1
+    return sent

@@ -12,10 +12,11 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PATHS = [str(ROOT / "host"), str(ROOT / "tools")]
+PATHS = [str(ROOT / "host"), str(ROOT / "tools"), str(ROOT / "hw" / "bd" / "zcu216_dma_loopback")]
 with patch.object(sys, "path", [*PATHS, *sys.path]):
     import fe_packet
     import fe_receive
+    import frame_sender
     from fe_reassembly import WINDOW, Reassembler
     import packet_generator
 
@@ -95,6 +96,43 @@ class ReassemblyTests(unittest.TestCase):
         self.assertEqual(len(done), 6)
         self.assertEqual((stats[1].messages_missing, stats[1].restarts), (0, 0))
         self.assertEqual((stats[2].messages_missing, stats[2].restarts), (0, 1))
+
+
+class FrameSenderTests(unittest.TestCase):
+    def test_frames_reach_a_receiver_in_order(self):
+        assembler, messages = Reassembler(), []
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.bind(("127.0.0.1", 0))
+            sock.settimeout(5)
+            sender = frame_sender.FrameSender(sock.getsockname())
+            for value in (1, 2):
+                sender.submit(bytes([value]) * 3000, 0.01)
+            sender.close()
+            while len(messages) < 2:
+                message = assembler.add(sock.recv(65536))
+                if message is not None:
+                    messages.append((message.seq, message.data))
+        self.assertEqual(messages, [(0, b"\x01" * 3000), (1, b"\x02" * 3000)])
+        self.assertEqual((sender.sent, sender.dropped, sender.failed), (2, 0, 0))
+
+    def test_full_queue_drops_without_blocking_and_uses_up_the_number(self):
+        release = threading.Event()
+        seen = []
+
+        def slow_send(*args, seq, **kwargs):
+            release.wait(5)
+            seen.append(seq)
+
+        with patch.object(frame_sender.fe_packet, "send_paced", slow_send):
+            sender = frame_sender.FrameSender(("127.0.0.1", 9))
+            for _ in range(8):
+                sender.submit(b"x", 0.01)
+            dropped = sender.dropped
+            release.set()
+            sender.close()
+        self.assertGreaterEqual(dropped, 5)
+        self.assertEqual(len(seen) + dropped, 8)
+        self.assertEqual(seen, sorted(seen))
 
 
 class LoopbackTests(unittest.TestCase):
