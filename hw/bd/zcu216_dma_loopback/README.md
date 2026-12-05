@@ -216,8 +216,8 @@ bypass, and replayed one stream, so it does not demonstrate two cameras.
 The controlled overlay includes
 [`frame_timestamp`](../../rtl/timestamp/README.md) after the DMA read channel;
 registers are in
-[design.md](../../../docs/design.md#frame-timestamp-registers). The server does
-not use it yet. Copy `check_timestamp.py` with the controlled replay files and run:
+[design.md](../../../docs/design.md#frame-timestamp-registers). The server reads each frame's capture
+time for [streaming](#streaming-frames-to-the-host). Copy `check_timestamp.py` with the controlled replay files and run:
 
 ```sh
 sudo -n env XILINX_XRT=/usr /usr/local/share/pynq-venv/bin/python3 \
@@ -258,9 +258,33 @@ A separate thread paces each frame over at least half its period, extending
 the send window up to 80% for larger frames to target a payload rate of
 500 Mb/s within the window. The DMA wait yields between polls so the
 sender can run. If the four-frame queue fills, dropped frames still consume
-a sequence number and are counted in the shutdown log. `t_capture` uses the
-board's software clock when the frame is handed to the sender. Streaming
-copies every output out of the DMA buffer.
+a sequence number and are counted in the shutdown log. Streaming copies every
+output out of the DMA buffer.
+
+`t_capture` is the PL counter at the frame's first beat into the PL, and
+`t_emit` is on the same time base
+([design.md](../../../docs/design.md#61-wire-format-data-plane-udp)). The
+server needs the overlay's `frame_time` block and stops at start without it.
+
+### Capture-to-host latency
+
+With the server streaming, start the receiver with `--log`, then the offset
+measurement, then the replay. The measurement must run longer than the replay.
+
+```sh
+python3 host/fe_receive.py --bind "$HOST_IP" --expect 18000 --idle-timeout 3 --log frames.csv
+python3 tools/clock_offset.py measure --host "$BOARD_IP" --seconds 640 --output offsets.csv
+python3 tools/replay_ctl.py --host "$BOARD_IP" start --frames 18000 --rate 30 --loop
+python3 tools/clock_offset.py latency offsets.csv frames.csv
+```
+
+Run each of the first two in its own terminal. `measure` reports the round-trip
+distribution and the drift of the PL counter against the host's `time.time_ns()`.
+`latency` reports capture to complete frame at the host. Each offset sample
+assumes equal delay in both directions and can be wrong by half its round trip
+(`offset_bound_ms` is the worst). The fit is a straight line, so check
+`max_fit_residual_ms` for host clock adjustments during the run. These
+measurements have not been made on the board yet.
 
 ## Desktop control over UDP
 

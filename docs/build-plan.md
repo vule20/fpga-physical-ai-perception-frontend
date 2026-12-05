@@ -21,9 +21,9 @@ from them and work backward.
   Maximum sustained rate and live display under load are not measured.
   [Wired results](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26) ·
   [Ethernet milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/10)
-- **Timestamp integration:** The overlay exposes capture times via AXI-Lite.
-  Feeding them to the sender and estimating the host clock offset are still
-  open. [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
+- **Timestamp integration:** The sender puts PL capture times in packet
+  headers and a host tool estimates the clock offset. Neither has been run on
+  the board. [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
 - **Phase 2 reference work:** The software patch filter and DROID reduction
   study have landed. Encoder sensitivity is a follow-up before hardware
   implementation. [DROID study](../models/results/patch_change.md) ·
@@ -46,8 +46,9 @@ from them and work backward.
       `ethtool eth0` link speed, `iperf3` in both directions to the dev host,
       and the connection used. Use a direct cable or private subnet for latency.
       Versions, link speed and `iperf3` are recorded in
-      [PR #26](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26);
-      the connection used is not.
+      [PR #26](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26).
+      The connection was wired through a switch, so it does not yet meet the
+      direct cable or private subnet condition for latency.
 - [ ] Confirm the PL DDR4 configuration before the radar work. Camera replay
       uses PS DDR4 through PYNQ.
 
@@ -87,9 +88,8 @@ overlay, then repeat the link checks with resize in the path.
 2. **Processing.** The HLS kernel resizes RGB8 to 512x512.
    [Resize kernel and OpenCV checks](../hw/hls/resize/README.md)
 3. **Time.** The 64-bit PL counter records each replayed frame's capture time.
-   The Arm sender uses software timestamps. The next integration step
-   is to carry the PL capture time in the packet header, relate it to the
-   software emit time, and estimate the offset to the host by ping exchange.
+   The Arm sender carries it in the packet header, with the emit time on the
+   same time base, and the host estimates the offset by ping exchange.
    Full PTP sync comes in Phase 4 with the same packet header.
 4. **Packets.** UDP with the 32-byte header from
    [design.md, Section 6.1](design.md#61-wire-format-data-plane-udp), message
@@ -113,11 +113,11 @@ easier to debug on a path already trusted.
 
 ### Remaining bring-up
 
-1. Record the connection used for the wired link baseline.
+1. Connect board and desktop by direct cable or private subnet for latency.
 2. Record the maximum sustained rate and its limit, and check the live display
    under load.
-3. Carry PL capture time in the packet header, measure host clock offset and
-   drift, and report capture-to-host latency.
+3. On the board, measure host clock offset and drift and report
+   capture-to-host latency.
 4. After the 1GbE path is validated, move the packetizer and MAC into the PL
    for the 10GbE path.
 
