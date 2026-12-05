@@ -30,6 +30,8 @@ Provisional: **patch 16, threshold 4, refresh every 150 frames.** Patch 16 is
 the encoder's. Threshold and refresh are a cautious middle choice, not a tested
 optimum: nothing here measures what the model loses. Settle them with a task
 accuracy study.
+The [encoder sensitivity study](encoder_sensitivity.md) supports threshold 4
+by a feature-distance proxy.
 
 ## Results
 

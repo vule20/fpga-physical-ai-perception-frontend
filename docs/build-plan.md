@@ -25,9 +25,9 @@ from them and work backward.
   headers and a host tool estimates the clock offset. Both passed a short
   board smoke test over Wi-Fi; the latency measurement is still open. [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
 - **Phase 2 reference work:** The software patch filter and DROID reduction
-  study have landed. Encoder sensitivity is a follow-up before hardware
-  implementation. [DROID study](../models/results/patch_change.md) ·
-  [Encoder study](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/31)
+  study have landed. The encoder sensitivity study keeps the mean rule at
+  threshold 4; it is a proxy and does not show task accuracy. [DROID study](../models/results/patch_change.md) ·
+  [Encoder study](../models/results/encoder_sensitivity.md)
 
 ## Phases
 

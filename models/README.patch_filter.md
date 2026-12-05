@@ -16,3 +16,6 @@ serves as the HLS reference. It needs NumPy.
 
 Tests: `tests/test_patch_filter.py`. `patch_study.py` sweeps it over DROID;
 see [results/patch_change.md](results/patch_change.md).
+`encoder_study.py` measures how far the filtered frames move the vision
+encoder's features (NumPy, OpenCV, PyTorch, transformers); see
+[results/encoder_sensitivity.md](results/encoder_sensitivity.md).
