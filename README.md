@@ -9,8 +9,8 @@ tokens over Ethernet to a host that runs the model.
 - **Development host:** a desktop running the receiver and reference code
 - **Target host for model execution:** AMD Ryzen AI Max+ 395
 
-**Status:** Phase 1 camera replay and resize work on the ZCU216. Wired
-board-to-desktop streaming validation is pending.
+**Status:** Phase 1 camera replay, resize and 30 fps streaming over wired
+1GbE work on the ZCU216. Capture-to-host latency is not yet measured.
 
 ## What works today
 
@@ -19,18 +19,16 @@ board-to-desktop streaming validation is pending.
 | DDR replay and resize | Board counters recorded 60 fps for about 10 minutes with zero replay errors on one resized stream. A separate DDR readback matched OpenCV within 1 LSB on all 20 DROID frames. | [ZCU216 board results](hw/bd/zcu216_dma_loopback/README.md#controlled-replay-with-the-faster-resize) |
 | Frame timestamps | The controlled overlay latches a 64-bit PL counter on each frame's first accepted beat. Board tests verified one capture per frame and strictly increasing timestamps in resize and bypass modes. | [Board timestamp results](hw/bd/zcu216_dma_loopback/README.md#frame-timestamps) |
 | Desktop UDP receiver | Paced loopback delivered 1,800 byte-identical frames at 30 fps with zero packet loss in each of three runs. | [Host loopback instructions and results](host/README.md) |
+| Wired streaming | Resized frames reached the desktop over 1GbE at 30 fps for 10 minutes: 18,000 of 18,000, zero packet loss. A separate 600-frame run matched OpenCV within 1 LSB. | [Wired results](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26) |
 | Patch-change reference | A software study on recorded DROID clips measured payload reduction separately for external and wrist cameras. | [DROID study](models/results/patch_change.md) |
 
 Board measurements used a ZCU216 Rev A with PYNQ 3.0.0 and Vivado 2025.2
 overlays for XCZU49DR at 100 MHz DMA and 300 MHz resize. The host loopback ran
 on a Core i7-14700 with Linux 6.8.0-151 and Python 3.11.10.
 
-The draft board sender streamed frames in a Wi-Fi smoke test that lost packets.
-The next Phase 1 gate is 30 fps for 10 minutes over wired 1GbE with zero packet
-loss and capture-to-host latency measured. Putting the PL capture time into
-packets and aligning the counter with the host clock are still open.
+The open Phase 1 gate is capture-to-host latency. Putting the PL capture time
+into packets and aligning the counter with the host clock are still to do.
 [Ethernet milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/10) ·
-[Sender draft](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26) ·
 [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
 
 ## Try it
