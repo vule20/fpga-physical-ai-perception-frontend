@@ -13,12 +13,13 @@ from them and work backward.
   capture counter have been verified on the ZCU216. The board README records
   the replay soak, OpenCV readback, timing reports and capture intervals.
   [Board results](../hw/bd/zcu216_dma_loopback/README.md)
-- **On the desktop:** The UDP receiver and packet generator have passed paced
-  loopback. The draft Arm sender has a lossy Wi-Fi smoke test. Wired 1GbE
-  validation, including the packet-loss soak and capture-to-host latency,
-  remains the Phase 1 gate.
-  [Host results](../host/README.md) ·
-  [Sender draft](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26) ·
+- **Over wired 1GbE:** The Arm sender delivered 600 link-only frames
+  byte-identical to the source, resized frames within 1 LSB of OpenCV, and
+  18,000 of 18,000 resized frames in a 10-minute run at 30 fps with no loss.
+  From the sender's software timestamp to the complete frame on the desktop
+  took 22.47 ms median and 34.85 ms p99. This does not start at PL capture.
+  Maximum sustained rate and live display under load are not measured.
+  [Wired results](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26) ·
   [Ethernet milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/10)
 - **Timestamp integration:** The overlay exposes capture times via AXI-Lite.
   Feeding them to the sender and estimating the host clock offset are still
@@ -44,6 +45,9 @@ from them and work backward.
 - [ ] Record the wired board and desktop link baseline: Linux and PYNQ versions,
       `ethtool eth0` link speed, `iperf3` in both directions to the dev host,
       and the connection used. Use a direct cable or private subnet for latency.
+      Versions, link speed and `iperf3` are recorded in
+      [PR #26](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26);
+      the connection used is not.
 - [ ] Confirm the PL DDR4 configuration before the radar work. Camera replay
       uses PS DDR4 through PYNQ.
 
@@ -83,7 +87,7 @@ overlay, then repeat the link checks with resize in the path.
 2. **Processing.** The HLS kernel resizes RGB8 to 512x512.
    [Resize kernel and OpenCV checks](../hw/hls/resize/README.md)
 3. **Time.** The 64-bit PL counter records each replayed frame's capture time.
-   The draft Arm sender uses software timestamps. The next integration step
+   The Arm sender uses software timestamps. The next integration step
    is to carry the PL capture time in the packet header, relate it to the
    software emit time, and estimate the offset to the host by ping exchange.
    Full PTP sync comes in Phase 4 with the same packet header.
@@ -100,19 +104,18 @@ easier to debug on a path already trusted.
 
 - [x] Board DDR readback matches OpenCV `cv2.resize` (`INTER_LINEAR`) within
       1 LSB per channel sample.
-- [ ] Resized frames received over wired 1GbE match the same OpenCV tolerance,
+- [x] Resized frames received over wired 1GbE match the same OpenCV tolerance,
       or the difference is explained.
-- [ ] 30 fps sustained over wired 1GbE for 10 minutes with zero packet loss.
+- [x] 30 fps sustained over wired 1GbE for 10 minutes with zero packet loss.
 - [ ] Latency from capture to host measured, median and p99.
 - [x] Vivado resource and timing reports for the controlled replay overlay at
       the target clocks.
 
 ### Remaining bring-up
 
-1. Record the wired link baseline and validate link-only delivery with the
-   packet generator on the board.
-2. Validate OpenCV agreement, display, and sustained delivery with resize and
-   the Arm sender in the path. Record the maximum sustained rate and its limit.
+1. Record the connection used for the wired link baseline.
+2. Record the maximum sustained rate and its limit, and check the live display
+   under load.
 3. Carry PL capture time in the packet header, measure host clock offset and
    drift, and report capture-to-host latency.
 4. After the 1GbE path is validated, move the packetizer and MAC into the PL
