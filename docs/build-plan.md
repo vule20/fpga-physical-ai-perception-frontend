@@ -26,7 +26,7 @@ from them and work backward.
   board smoke test over Wi-Fi; the latency measurement is still open. [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
 - **Phase 2 reference work:** The software patch filter and DROID reduction
   study have landed. The encoder sensitivity study keeps the mean rule at
-  threshold 4; it is a proxy and does not show task accuracy. [DROID study](../models/results/patch_change.md) ·
+  threshold 4 with a refresh every 30 frames; it is a proxy and does not show task accuracy. [DROID study](../models/results/patch_change.md) ·
   [Encoder study](../models/results/encoder_sensitivity.md)
 
 ## Phases
