@@ -13,7 +13,8 @@ actions or success.
 
 ## Recommendation
 
-**Keep the mean-difference rule, patch 16, default threshold 4.**
+**Keep the mean-difference rule, patch 16, default threshold 4, and refresh
+every 30 frames** (see [Periodic refresh](#periodic-refresh)).
 
 - At threshold 4 the median token-mean distance is 0.042 (external) and 0.054
   (wrist), below JPEG quality 50 (0.073 and 0.065) and above quality 90 (0.017
@@ -32,18 +33,53 @@ actions or success.
 
 - **The external camera is worse than a stale frame.** At threshold 4 its
   median token-mean distance (0.042) is about twice that of the previous true
-  frame (0.020), and even threshold 2 only matches it. The scene is mostly
-  static, and the reconstruction collects old patches from many frames.
+  frame (0.020), and even threshold 2 only matches it. This is without
+  refresh; a refresh every 30 frames brings it to 0.023.
 - Single tokens move a lot at every setting: the largest per-token distance in
   a frame has a median near 0.8 at threshold 4, and 0.4 to 0.5 even for JPEG
   90. The tables therefore give the mean and 95th percentile over tokens; the
   per-token maximum is in the JSON.
-- No periodic refresh and no packet loss.
+- No packet loss. The rule and threshold comparisons use no periodic refresh.
 - Frames are stretched to 512x512 as the front-end does. LeRobot pads to keep
   the aspect ratio.
 - `lerobot/smolvla_base` was not trained on DROID, and only the vision tower is
   run, not the connector or the policy.
 - The 64 pixel limit is the only second condition tried.
+
+## Periodic refresh
+
+A second run (same encoder, versions and frames) sent the whole frame every N
+frames at threshold 4. Per-frame values are in
+[`encoder_refresh.json`](encoder_refresh.json). Cells are median / p95 / worst
+over frames; bytes include the refresh frames.
+
+| Camera | Refresh every | Patches sent % | kB per frame | Token mean | Token p95 |
+| --- | --- | ---: | ---: | --- | --- |
+| external | none | 11.2 | 88.2 | 0.042 / 0.053 / 0.064 | 0.152 / 0.202 / 0.273 |
+| external | 15 | 16.4 | 129.2 | 0.019 / 0.029 / 0.050 | 0.070 / 0.106 / 0.224 |
+| external | 30 | 13.6 | 107.4 | 0.023 / 0.036 / 0.056 | 0.084 / 0.135 / 0.231 |
+| external | 150 | 11.6 | 91.5 | 0.032 / 0.050 / 0.057 | 0.117 / 0.188 / 0.231 |
+| external | previous true frame | - | - | 0.020 / 0.054 / 0.151 | 0.086 / 0.245 / 0.664 |
+| wrist | none | 36.9 | 290.7 | 0.054 / 0.085 / 0.123 | 0.202 / 0.302 / 0.399 |
+| wrist | 15 | 40.2 | 317.4 | 0.037 / 0.067 / 0.096 | 0.146 / 0.249 / 0.317 |
+| wrist | 30 | 38.5 | 303.8 | 0.042 / 0.075 / 0.115 | 0.165 / 0.275 / 0.379 |
+| wrist | 150 | 37.1 | 293.0 | 0.051 / 0.082 / 0.123 | 0.192 / 0.299 / 0.399 |
+| wrist | previous true frame | - | - | 0.082 / 0.189 / 0.268 | 0.307 / 0.619 / 0.726 |
+
+- Every 30 frames lowers the external camera's median from 0.042 to 0.023 for
+  22% more bytes, and the wrist camera's from 0.054 to 0.042 for 5% more.
+- It is the cheaper way there: mean threshold 2 without refresh reaches 0.020
+  on the external camera at 168 kB, against 107 kB here.
+- Every 15 frames goes further (0.019 and 0.037) but costs 46% more bytes than
+  no refresh on the external camera.
+- Every 150 frames helps less (0.032 and 0.051). The error returns within a
+  small part of the period: on the external camera the median is 0.028 in the
+  first third after a refresh and 0.034 to 0.036 later.
+- A refresh is a 786 kB burst. Its effect on pacing, loss and latency has not
+  been measured.
+- The period counts frames. These clips have unverified frame timing (see
+  [tools/README.md](../../tools/README.md)), so 30 frames is not a known time.
+- The sampled frames include some refresh frames, where the distance is 0.
 
 ## Worst cases
 
@@ -104,7 +140,8 @@ frames.
 ```sh
 python3 tools/fetch_droid_clips.py
 python3 models/encoder_study.py
+python3 models/encoder_study.py --refresh 0 15 30 150
 ```
 
-The second command downloads the encoder on first use and took about 1.5 hours
+The first study run downloads the encoder on first use and took about 1.5 hours
 on a Core i7-14700 CPU.
