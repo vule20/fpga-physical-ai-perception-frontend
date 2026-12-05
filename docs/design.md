@@ -242,10 +242,12 @@ All fragments of a message share `seq`, `msg_type`, `t_capture` and
 payload is 1440 bytes, which fits a 1500-byte MTU. A receiver detects lost
 packets from missing `frag_idx` values and lost messages from gaps in `seq`.
 
-The host packet generator uses software timestamps. The controlled replay
-overlay exposes PL capture times through AXI-Lite. Sender integration and
-clock alignment are tracked in the
-[timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32).
+The host packet generator stamps both times with its software clock. The ZCU216
+replay server stamps both on the PL counter's time base
+([frame timestamp registers](#frame-timestamp-registers)): `t_capture` is the
+PL latch of the frame's first beat, and `t_emit` is the Arm's monotonic clock
+shifted onto the counter by one register read per frame. The host relates the
+counter to its own clock through the [time block](#time-block).
 
 Payload types:
 
@@ -327,7 +329,7 @@ datagram is a 12-byte header followed by `count` 8-byte records.
 | 2 | 1 | `version` | Protocol version, `1` |
 | 3 | 1 | `opcode` | `1` read, `2` write. A reply sets bit 7 (`0x81`, `0x82`). |
 | 4 | 4 | `request_id` | Chosen by the host, echoed in the reply |
-| 8 | 1 | `block` | `1` camera replay |
+| 8 | 1 | `block` | `1` camera replay, `2` time |
 | 9 | 1 | `status` | `0` in a request; result code in a reply |
 | 10 | 2 | `count` | Number of records, 1 to 16 |
 
@@ -336,6 +338,15 @@ datagram is a 12-byte header followed by `count` 8-byte records.
 | 0 | 2 | `register` | Register offset from the table above |
 | 2 | 2 | reserved | `0` |
 | 4 | 4 | `value` | Value to write; `0` in a read request |
+
+##### Time block
+
+Block `2` is a read-only view of the frame timestamp page, with the same offsets
+for `version` (`0x00`), `time_lo` (`0x08`) and `time_hi` (`0x0c`). The server
+reads the requested registers as `version`, `time_lo`, `time_hi` in that order,
+so one request for `time_lo` and `time_hi` returns a consistent 64-bit time.
+Writes return the read-only error. A server without the timestamp page returns
+the unknown-block error.
 
 A successful reply has `status` 0 and one record per requested register, in
 request order, with the value read after the operation. An error reply has

@@ -55,3 +55,9 @@ fewer), although the files are tagged 56 or 60 fps. Treat each stored frame as o
 and do not resample by the tagged rate. DROID reports 15 Hz collection; the
 real time between these frames has not been checked here. All clips are
 1280x720 except one wrist clip at 672x376.
+
+## PL clock offset and latency
+
+`clock_offset.py` relates the board's PL counter to this host's clock and
+reports capture-to-host latency. See the
+[board instructions](../hw/bd/zcu216_dma_loopback/README.md#capture-to-host-latency).

@@ -25,10 +25,11 @@ class ControlError(RuntimeError):
     pass
 
 
-def transact(sock, opcode, records, timeout=1.0, attempts=3):
+def transact(sock, opcode, records, timeout=1.0, attempts=3,
+             block_id=protocol.BLOCK_CAMERA_REPLAY):
     """Send one request, resending the same datagram until its reply arrives."""
     request_id = secrets.randbits(32)
-    request = protocol.pack(opcode, request_id, protocol.BLOCK_CAMERA_REPLAY, records)
+    request = protocol.pack(opcode, request_id, block_id, records)
     for _ in range(attempts):
         deadline = time.monotonic() + timeout
         try:
@@ -46,7 +47,7 @@ def transact(sock, opcode, records, timeout=1.0, attempts=3):
                 if status != protocol.OK:
                     raise ControlError(protocol.STATUS_NAMES.get(status, f"error {status}"))
                 values = protocol.unpack_records(reply, count)
-                if (version != protocol.PROTOCOL_VERSION or block != protocol.BLOCK_CAMERA_REPLAY
+                if (version != protocol.PROTOCOL_VERSION or block != block_id
                         or values is None
                         or [offset for offset, _ in values] != [offset for offset, _ in records]):
                     raise ControlError("malformed reply")

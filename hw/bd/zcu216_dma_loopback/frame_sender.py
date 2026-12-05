@@ -40,17 +40,21 @@ class FrameSender:
         self._thread = threading.Thread(target=self._run, daemon=True)
         self._thread.start()
 
-    def submit(self, data, period):
-        """Queue one frame, stamped now by the software clock."""
+    def submit(self, data, period, t_capture, clock_offset):
+        """Queue one frame captured at t_capture on the PL counter.
+
+        clock_offset is the PL counter minus time.monotonic_ns(), so that each
+        packet's t_emit is on the same time base as t_capture.
+        """
         try:
-            self._queue.put_nowait((self._seq, time.time_ns(), data, period))
+            self._queue.put_nowait((self._seq, t_capture, clock_offset, data, period))
         except queue.Full:
             self.dropped += 1
         self._seq += 1
 
     def _run(self):
         while (item := self._queue.get()) is not None:
-            seq, t_capture, data, period = item
+            seq, t_capture, clock_offset, data, period = item
             # Leave time for DMA and scheduler delays at the end of each period.
             # Keep spreading larger frames over the original window as needed.
             payload_duration = len(data) * 8 / PACED_PAYLOAD_BPS
@@ -59,7 +63,8 @@ class FrameSender:
                 fe_packet.send_paced(
                     self._socket, self._address, data, duration=duration,
                     msg_type=fe_packet.FRAME, stream_id=self._stream_id, seq=seq,
-                    t_capture=t_capture, clock=time.time_ns)
+                    t_capture=t_capture,
+                    clock=lambda: time.monotonic_ns() + clock_offset)
                 self.sent += 1
             except OSError:
                 if not self.failed:

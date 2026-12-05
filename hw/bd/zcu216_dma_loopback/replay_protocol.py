@@ -22,6 +22,7 @@ WRITE = 2
 REPLY = 0x80
 
 BLOCK_CAMERA_REPLAY = 1
+BLOCK_TIME = 2  # read only
 
 OK = 0
 BAD_REQUEST = 1

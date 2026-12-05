@@ -106,7 +106,7 @@ class FrameSenderTests(unittest.TestCase):
             sock.settimeout(5)
             sender = frame_sender.FrameSender(sock.getsockname())
             for value in (1, 2):
-                sender.submit(bytes([value]) * 3000, 0.01)
+                sender.submit(bytes([value]) * 3000, 0.01, 1000 + value, 0)
             sender.close()
             while len(messages) < 2:
                 message = assembler.add(sock.recv(65536))
@@ -126,7 +126,7 @@ class FrameSenderTests(unittest.TestCase):
             with self.subTest(frame_bytes=frame_bytes):
                 with patch.object(frame_sender.fe_packet, "send_paced") as send:
                     sender = frame_sender.FrameSender(("127.0.0.1", 9))
-                    sender.submit(bytes(frame_bytes), period)
+                    sender.submit(bytes(frame_bytes), period, 0, 0)
                     sender.close()
                 self.assertAlmostEqual(send.call_args.kwargs["duration"], expected_duration)
 
@@ -142,7 +142,7 @@ class FrameSenderTests(unittest.TestCase):
             sender = frame_sender.FrameSender(("127.0.0.1", 9))
             submitted = frame_sender.QUEUED_FRAMES + 6
             for _ in range(submitted):
-                sender.submit(b"x", 0.01)
+                sender.submit(b"x", 0.01, 0, 0)
             dropped = sender.dropped
             release.set()
             sender.close()

@@ -18,12 +18,14 @@ import replay_protocol as protocol
 from frame_sender import FrameSender, fe_packet
 from replay_driver import (
     ACTIVE, ERRORS, FAULT, FRAME_COUNT, FRAMES_IN, FRAMES_OUT, INPUT_BYTES, MODE,
-    MODE_BYPASS, MODE_LOOP, RATE_FPS, RESIZED_BYTES, RUN, STATUS, VERSION, ReplayDriver,
+    MODE_BYPASS, MODE_LOOP, RATE_FPS, RESIZED_BYTES, RUN, STATUS, TIME_HI, TIME_LO, TIME_VERSION,
+    VERSION, ReplayDriver,
 )
 
 
 REGISTERS = (VERSION, RUN, MODE, FRAME_COUNT, RATE_FPS, STATUS, FRAMES_IN, FRAMES_OUT, ERRORS)
 WRITABLE = (RUN, MODE, FRAME_COUNT, RATE_FPS)
+TIME_REGISTERS = (TIME_VERSION, TIME_LO, TIME_HI)
 REPLY_CACHE_SIZE = 64
 REQUESTS_PER_STEP = 8
 POLL_SECONDS = 0.001
@@ -66,16 +68,19 @@ class ReplayService:
             records = protocol.unpack_records(datagram, count)
             if not records or status != protocol.OK or opcode not in (protocol.READ, protocol.WRITE):
                 raise RequestError(protocol.BAD_REQUEST)
-            if block != protocol.BLOCK_CAMERA_REPLAY:
+            timer = block == protocol.BLOCK_TIME and self.driver.has_timer
+            if block != protocol.BLOCK_CAMERA_REPLAY and not timer:
                 raise RequestError(protocol.UNKNOWN_BLOCK)
             offsets = [offset for offset, _ in records]
             if len(set(offsets)) != len(offsets):
                 raise RequestError(protocol.BAD_REQUEST)
-            if any(offset not in REGISTERS for offset in offsets):
+            if any(offset not in (TIME_REGISTERS if timer else REGISTERS) for offset in offsets):
                 raise RequestError(protocol.UNKNOWN_REGISTER)
             if opcode == protocol.WRITE:
+                if timer:
+                    raise RequestError(protocol.READ_ONLY)
                 self._write(dict(records))
-            values = self.driver.read_registers()
+            values = self.driver.read_time_registers() if timer else self.driver.read_registers()
             records = [(offset, values[offset]) for offset in offsets]
             result = protocol.OK
         except RequestError as error:
@@ -174,7 +179,8 @@ def stream_frames(sender, driver, then=None):
     def hook(index, output):
         if then is not None:
             then(index, output)
-        sender.submit(output, 1 / driver.read_registers()[RATE_FPS])
+        sender.submit(output, 1 / driver.read_registers()[RATE_FPS],
+                      driver.capture_ns, driver.pl_minus_monotonic_ns())
 
     return hook
 
@@ -205,7 +211,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
     import numpy as np
-    from pynq import Overlay, allocate
+    from pynq import MMIO, Overlay, allocate
 
     stop = []
     for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
@@ -216,9 +222,12 @@ def main():
         sock.bind((args.bind, args.port))
         source = np.memmap(args.frames, dtype=np.uint8, mode="r", shape=(count, INPUT_BYTES))
         overlay = Overlay(str(args.overlay.resolve()))
+        # PYNQ lists a module-reference block as a hierarchy, so map its page directly.
+        block = overlay.ip_dict["frame_time"]
+        timer = MMIO(block["phys_addr"], block["addr_range"])
         with allocate(shape=(INPUT_BYTES,), dtype=np.uint8) as send, \
                 allocate(shape=(INPUT_BYTES,), dtype=np.uint8) as receive:
-            service = ReplayService(ReplayDriver(overlay, source, send, receive))
+            service = ReplayService(ReplayDriver(overlay, source, send, receive, timer))
             stream = on_frame = None
             if args.frame_log is not None:
                 reference = np.memmap(args.expected, dtype=np.uint8, mode="r",

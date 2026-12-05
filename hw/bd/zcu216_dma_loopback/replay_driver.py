@@ -24,6 +24,14 @@ IDLE = 0
 ACTIVE = 1
 FAULT = 2
 
+# Frame timestamp page (docs/design.md, frame timestamp registers).
+TIME_VERSION = 0x00
+TIME_LO = 0x08
+TIME_HI = 0x0C
+CAPTURE_LO = 0x10
+CAPTURE_HI = 0x14
+CAPTURE_COUNT = 0x18
+
 SWITCH_CONTROL = 0x00
 SWITCH_UPDATE = 1 << 1
 SWITCH_TO_DMA = 0x40
@@ -45,7 +53,8 @@ class ReplayStatus:
 class ReplayDriver:
     """Schedule one DMA frame at a time. Call step periodically while active."""
 
-    def __init__(self, overlay, frames, send_buffer, receive_buffer):
+    def __init__(self, overlay, frames, send_buffer, receive_buffer, timer=None):
+        """timer is the frame timestamp page; without it no PL times are read."""
         if not len(frames) or len(send_buffer) != INPUT_BYTES or len(receive_buffer) < INPUT_BYTES:
             raise ValueError("replay needs a source and full 720p send and receive buffers")
         self.regs = overlay.replay_regs
@@ -56,6 +65,10 @@ class ReplayDriver:
         self._send = send_buffer
         self._receive = receive_buffer
         self._lock = Lock()
+        self._timer = timer
+        self.capture_ns = None  # PL capture time of the last completed frame
+        if timer is not None and timer.read(TIME_VERSION) != 1:
+            raise ValueError("unsupported timestamp block version")
         for offset in (RUN, MODE, FRAME_COUNT, STATUS, FRAMES_IN, FRAMES_OUT, ERRORS):
             self.regs.write(offset, 0)
         self.regs.write(RATE_FPS, 30)
@@ -130,6 +143,28 @@ class ReplayDriver:
         with self._lock:
             return {offset: self.regs.read(offset) for offset in range(VERSION, ERRORS + 4, 4)}
 
+    def _read64(self, low):
+        # Reading the low word stores the high word, so keep this order.
+        value = self._timer.read(low)
+        return value | self._timer.read(low + 4) << 32
+
+    @property
+    def has_timer(self):
+        return self._timer is not None
+
+    def read_time_registers(self):
+        """Return version and counter now as an offset to value mapping."""
+        with self._lock:
+            return {offset: self._timer.read(offset)
+                    for offset in (TIME_VERSION, TIME_LO, TIME_HI)}
+
+    def pl_minus_monotonic_ns(self):
+        """PL counter minus this machine's monotonic clock, in ns."""
+        with self._lock:
+            before = time.monotonic_ns()
+            now = self._read64(TIME_LO)
+            return now - (before + time.monotonic_ns()) // 2
+
     def snapshot(self):
         with self._lock:
             return ReplayStatus(*(self.regs.read(offset) for offset in (STATUS, FRAMES_IN, FRAMES_OUT, ERRORS)))
@@ -159,6 +194,7 @@ class ReplayDriver:
             index = frames_out % len(self._frames)
             output_bytes = INPUT_BYTES if self._bypass else RESIZED_BYTES
             try:
+                captures = None if self._timer is None else self._timer.read(CAPTURE_COUNT)
                 self._send[:] = self._frames[index]
                 self._dma.recvchannel.transfer(self._receive, nbytes=output_bytes)
                 if not self._bypass:
@@ -168,6 +204,11 @@ class ReplayDriver:
                 wait_for_transfer(self._dma)
                 if self._dma.recvchannel.transferred != output_bytes:
                     raise RuntimeError("DMA returned an incomplete replay frame")
+                if captures is not None:
+                    # The next frame is not submitted yet, so the latch holds this one.
+                    if self._timer.read(CAPTURE_COUNT) != (captures + 1) & 0xFFFFFFFF:
+                        raise RuntimeError("the PL did not stamp exactly one frame")
+                    self.capture_ns = self._read64(CAPTURE_LO)
             except (Exception, KeyboardInterrupt):
                 self._mark_fault()
                 reset_dma(self._dma)
