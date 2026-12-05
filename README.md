@@ -27,7 +27,7 @@ overlays for XCZU49DR at 100 MHz DMA and 300 MHz resize. The host loopback ran
 on a Core i7-14700 with Linux 6.8.0-151 and Python 3.11.10.
 
 The open Phase 1 gate is capture-to-host latency. The sender and a host tool
-for it exist but have not been run on the board.
+for it passed a short smoke test over Wi-Fi; the measurement run is still to do.
 [Ethernet milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/10) ·
 [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
 

@@ -22,8 +22,8 @@ from them and work backward.
   [Wired results](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26) ·
   [Ethernet milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/10)
 - **Timestamp integration:** The sender puts PL capture times in packet
-  headers and a host tool estimates the clock offset. Neither has been run on
-  the board. [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
+  headers and a host tool estimates the clock offset. Both passed a short
+  board smoke test over Wi-Fi; the latency measurement is still open. [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
 - **Phase 2 reference work:** The software patch filter and DROID reduction
   study have landed. Encoder sensitivity is a follow-up before hardware
   implementation. [DROID study](../models/results/patch_change.md) ·
