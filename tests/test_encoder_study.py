@@ -22,6 +22,15 @@ class EncoderStudyTests(unittest.TestCase):
         np.testing.assert_array_equal(images["mean-4"][1], first)
         np.testing.assert_array_equal(images["meanmax-4"][1], second)
 
+    def test_refresh_clears_a_change_the_threshold_keeps_back(self):
+        first = np.zeros((study.SIDE, study.SIDE, 3), np.uint8)
+        later = first + 3  # below the threshold, so only a refresh sends it
+        images, sent = study.filter_clip([first, later, later], {2},
+                                         study.refresh_filters([0, 2]))
+        np.testing.assert_array_equal(images["mean-4-refresh-0"][2], first)
+        np.testing.assert_array_equal(images["mean-4-refresh-2"][2], later)
+        self.assertEqual(sent["mean-4-refresh-2"], [0, 1024])
+
     def test_join_inverts_split(self):
         frame = np.random.default_rng(0).integers(0, 256, (64, 64, 3), np.uint8)
         patches = study.PatchFilter(16).split(frame)

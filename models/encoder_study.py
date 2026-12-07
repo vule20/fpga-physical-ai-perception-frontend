@@ -27,6 +27,7 @@ REVISION = "4cde9d208e19519c36917aa170fffc7e381aa0ad"
 SIDE, PATCH = 512, 16
 THRESHOLDS = (2, 4, 8, 16)
 PIXEL_LIMIT = 64  # second condition of the "mean or max" rule
+REFRESH_THRESHOLD = 4
 JPEG_QUALITIES = (90, 50)
 ROLES = ("external", "wrist")
 
@@ -65,16 +66,27 @@ def sample_indices(frames, count):
     return sorted({int(v) for v in np.linspace(1, frames - 1, count).round()})
 
 
-def filter_clip(frames, wanted):
-    """Run every rule over a clip.
-
-    Return {rule: {index: reconstruction}} for the wanted frames and
-    {rule: [patches sent per frame after the first]}.
-    """
+def rule_filters():
+    """One new filter per rule of the main study."""
     filters = {}
     for t in THRESHOLDS:
         filters[f"mean-{t}"] = PatchFilter(PATCH, t)
         filters[f"meanmax-{t}"] = MeanOrMaxFilter(PATCH, t, PIXEL_LIMIT)
+    return filters
+
+
+def refresh_filters(periods, threshold=REFRESH_THRESHOLD):
+    """The mean rule at one threshold with each periodic refresh; 0 is none."""
+    return {f"mean-{threshold}-refresh-{n}": PatchFilter(PATCH, threshold, n) for n in periods}
+
+
+def filter_clip(frames, wanted, filters=None):
+    """Run every filter over a clip.
+
+    Return {rule: {index: reconstruction}} for the wanted frames and
+    {rule: [patches sent per frame after the first]}.
+    """
+    filters = filters or rule_filters()
     images = {name: {} for name in filters}
     sent = {name: [] for name in filters}
     for number, frame in enumerate(frames):
@@ -126,18 +138,18 @@ def read_clip(path):
         frames.append(cv2.resize(frame, (SIDE, SIDE), interpolation=cv2.INTER_LINEAR))
 
 
-def study_clip(frames, count, encode, batch=8):
+def study_clip(frames, count, encode, batch=8, filters=None, qualities=JPEG_QUALITIES):
     """Return per-sampled-frame records and per-rule patches-sent lists."""
     import cv2
 
     wanted = sample_indices(len(frames), count)
-    images, sent = filter_clip(frames, set(wanted))
+    images, sent = filter_clip(frames, set(wanted), filters)
     records = []
     for index in wanted:
         truth = frames[index]
         tests = {name: images[name][index] for name in images}
         tests["previous-frame"] = frames[index - 1]
-        for quality in JPEG_QUALITIES:
+        for quality in qualities:
             ok, data = cv2.imencode(".jpg", truth, [cv2.IMWRITE_JPEG_QUALITY, quality])
             if not ok:
                 raise RuntimeError("JPEG encoding failed")
@@ -181,9 +193,13 @@ def summarize(clips):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--clips", type=Path, default=CLIPS)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--refresh", type=int, nargs="+", metavar="PERIOD",
+                        help="compare refresh periods at threshold 4 instead of the rules")
     parser.add_argument("--frames-per-clip", type=int, default=34)
     args = parser.parse_args()
+    if args.output is None:
+        args.output = OUTPUT.with_name("encoder_refresh.json") if args.refresh else OUTPUT
 
     import cv2
     import torch
@@ -198,7 +214,8 @@ def main():
                         "opencv": cv2.__version__, "torch": torch.__version__,
                         "transformers": transformers.__version__},
         "settings": {"side": SIDE, "patch": PATCH, "pixel_limit": PIXEL_LIMIT,
-                     "frames_per_clip": args.frames_per_clip, "refresh_period": 0},
+                     "frames_per_clip": args.frames_per_clip,
+                     "refresh_periods": args.refresh or [0]},
         "cameras": {}, "frames": {},
     }
     for role in ROLES:
@@ -208,7 +225,11 @@ def main():
             expected = episode["cameras"][role]["frames"]
             if len(frames) != expected:
                 raise ValueError(f"{number:02d}_{role}: read {len(frames)} of {expected} frames")
-            clips.append(study_clip(frames, args.frames_per_clip, encode))
+            if args.refresh:
+                clips.append(study_clip(frames, args.frames_per_clip, encode,
+                                        filters=refresh_filters(args.refresh), qualities=()))
+            else:
+                clips.append(study_clip(frames, args.frames_per_clip, encode))
             print(f"{number:02d}_{role}: done", flush=True)
         output["cameras"][role] = summarize(clips)
         output["frames"][role] = [{"clip": number, **record}
