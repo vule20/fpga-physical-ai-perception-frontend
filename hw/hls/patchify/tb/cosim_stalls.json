@@ -1,0 +1,12 @@
+{
+  "port_stall_constraint": {
+    "input_r": "{delay dist {0:=7, 4:=1};}",
+    "output_r": "{delay dist {0:=7, 4:=1};}",
+    "control wctrl": "{delay == 0;}",
+    "control wdata": "{delay == 0;}",
+    "control wbrsp": "{delay == 0;}",
+    "control rctrl": "{delay == 0;}",
+    "control rdata": "{delay == 0;}",
+    "": {}
+  }
+}
