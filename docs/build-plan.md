@@ -21,9 +21,11 @@ from them and work backward.
   Maximum sustained rate and live display under load are not measured.
   [Wired results](https://github.com/vule20/fpga-physical-ai-perception-frontend/pull/26) ·
   [Ethernet milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/10)
-- **Timestamp integration:** The sender puts PL capture times in packet
-  headers and a host tool estimates the clock offset. Both passed a short
-  board smoke test over Wi-Fi; the latency measurement is still open. [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
+- **Timestamp integration:** On shared wired 1GbE, the 30 fps DROID replay
+  measured 32.79 ms median and 48.14 ms p99 from PL capture to complete
+  frame on the desktop. The isolated-link run is open.
+  [Board results](../hw/bd/zcu216_dma_loopback/README.md#wired-pl-capture-timestamps-on-the-campus-lan) ·
+  [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
 - **Phase 2 reference work:** The software patch filter and DROID reduction
   study have landed. The encoder sensitivity study keeps the mean rule at
   threshold 4 with a refresh every 30 frames; it is a proxy and does not show task accuracy. [DROID study](../models/results/patch_change.md) ·

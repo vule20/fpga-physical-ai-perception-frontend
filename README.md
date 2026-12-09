@@ -10,7 +10,7 @@ tokens over Ethernet to a host that runs the model.
 - **Target host for model execution:** AMD Ryzen AI Max+ 395
 
 **Status:** Phase 1 camera replay, resize and 30 fps streaming over wired
-1GbE work on the ZCU216. Capture-to-host latency is not yet measured.
+1GbE work on the ZCU216.
 
 ## What works today
 
@@ -26,8 +26,10 @@ Board measurements used a ZCU216 Rev A with PYNQ 3.0.0 and Vivado 2025.2
 overlays for XCZU49DR at 100 MHz DMA and 300 MHz resize. The host loopback ran
 on a Core i7-14700 with Linux 6.8.0-151 and Python 3.11.10.
 
-The open Phase 1 gate is capture-to-host latency. The sender and a host tool
-for it passed a short smoke test over Wi-Fi; the measurement run is still to do.
+The shared wired LAN run measured 32.79 ms median and 48.14 ms p99
+from PL capture to a complete frame on the desktop. The Phase 1 gate still
+calls for an isolated-link measurement.
+[Timestamp results](hw/bd/zcu216_dma_loopback/README.md#wired-pl-capture-timestamps-on-the-campus-lan) ·
 [Ethernet milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/10) ·
 [Timestamp milestone](https://github.com/vule20/fpga-physical-ai-perception-frontend/issues/32)
 
