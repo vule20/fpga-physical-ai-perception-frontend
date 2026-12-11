@@ -186,6 +186,12 @@ The reference is the last value *sent* for each patch, not the previous frame.
 Otherwise slow drift never crosses the threshold and the host's copy goes
 stale. A periodic full-frame refresh bounds the error.
 
+Between the patch-change filter and packer, the filter emits one AXI4-Stream
+decision byte per patch, with TLAST on the final decision in the frame. A
+separate 64-bit AXI4-Stream carries the RGB8 bytes for selected patches, with
+TLAST on the final beat of each patch. The two streams follow the same patch
+order and can be consumed one decision and any payload at a time.
+
 ### 5.3 Time base
 
 Every sample, chirp, frame and packet carries a 64-bit timestamp from one PL
@@ -271,6 +277,17 @@ version register in each block lets the host library check compatibility.
 | time | ptp_mode, time_hi, time_lo, offset_ns |
 | fusion | calib_matrix[12], pairing_window_us, enable |
 | shaper | per-stream priority, rate_limit_mbps, burst_bytes, dst_ip, dst_port |
+
+#### Standalone camera patch-change filter registers
+
+Offsets below are local to the filter's HLS AXI-Lite control bundle. Program
+the configuration between frame invocations.
+
+| Offset | Register | Description |
+| --- | --- | --- |
+| `0x00`–`0x0c` | HLS control and interrupts | Standard start, done, idle, ready, auto-restart, and interrupt registers |
+| `0x10` | `change_threshold` | Bits 7:0, integer mean absolute difference in RGB8 LSB. Selection requires a strictly greater difference. |
+| `0x18` | `full_refresh_period` | Bits 31:0, frame interval since the last full refresh. Zero disables periodic refresh. The first frame after reset is sent in full. |
 
 #### Camera replay registers on ZCU216
 
