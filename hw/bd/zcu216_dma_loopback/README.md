@@ -304,8 +304,42 @@ Capture times increased with a median step of 200.4 ms. The sender spreads a
 frame over at least half the period (100 ms at 5 fps), which dominates the
 capture-to-complete time. The desktop granted a 425,984-byte receive buffer;
 the loss was not split between the socket and the Wi-Fi path. Latency covers
-complete frames only. The 10-minute offset and latency run on a direct cable or
-private subnet is still to do.
+complete frames only.
+
+### Wired PL capture timestamps on the campus LAN
+
+On 2026-12-09 the ZCU216 Rev A and Core i7-14700 desktop shared a campus
+Ethernet subnet. Both ports negotiated 1 Gbps full duplex and exchanged
+packets directly. The ZCU216 used PYNQ 3.0.0, Linux 5.15.19-xilinx-v2022.1
+and Python 3.10.4. It ran the Vivado 2025.2 controlled overlay for
+`xczu49dr-ffvf1760-2-e` at 100 MHz DMA and 300 MHz resize. The receiver
+used Linux 6.8.0-151, Python 3.11.10 and a 64 MiB UDP receive buffer.
+Live display was off. A temporary source-address check on the board accepted
+control requests only from the test desktop.
+
+| Measurement | Result | Source |
+| --- | --- | --- |
+| Frames completed on board / desktop | 18,000 / 18,000 | Replay counters and desktop reassembly |
+| Packet loss / reorder | 0 / 0 | Desktop reassembly, 9,846,000 received datagrams |
+| DMA errors | 0 | Board replay counters |
+| Receive rate over 599.96 s | 30.000 fps | Desktop complete-frame timestamps |
+| PL capture interval, median / p99 | 33.289 / 34.326 ms | PL capture stamps in consecutive frames |
+| Offset measurement | 640.16 s, 5,096 replies, 0 lost | UDP time-block exchanges |
+| Ping RTT, median / p99 | 0.417 / 12.884 ms | Desktop monotonic clock |
+| PL drift relative to desktop | -8.75 ppm | Linear fit to the shortest ping of each burst |
+| Offset bound / maximum fit residual | 1.553 / 1.352 ms | Half the worst retained RTT and offset fit |
+| PL capture to first packet emit, median / p99 | 10.41 / 14.80 ms | PL capture and Arm software emit stamps on the PL time base |
+| PL capture to complete frame, median / p99 | **32.79 / 48.14 ms** | PL capture and desktop receive, adjusted by the offset fit |
+
+The main run replayed the 20 recorded DROID source frames at 30 fps for
+10 minutes using the commands above. Capture timestamps increased on every
+frame, and offset samples covered the full replay.
+A separate 60-frame run saved the received images and compared their
+channel bytes with the existing OpenCV `INTER_LINEAR` reference. The
+maximum absolute error was 1 LSB, with zero bytes over tolerance.
+
+These are measurements for the shared campus switch. The isolated-link
+latency run remains open.
 
 ## Desktop control over UDP
 
