@@ -339,6 +339,17 @@ nanoseconds at the nominal 100 MHz PL clock.
 
 Other offsets read 0.
 
+#### Standalone ZCU216 RF-DAC tone controls
+
+The [RF-DAC bench overlay](../hw/bd/zcu216_rfdc_tone/README.md) uses the
+`tone_gpio` AXI GPIO instance in the PYNQ hardware handoff. Both registers
+use bit 0. The DAC source starts muted and sends zeros when disabled.
+
+| Offset | Access | Meaning |
+| --- | --- | --- |
+| `0x00` | Write | Request tone generation with `1` or mute with `0` |
+| `0x08` | Read | Source has applied the request to its AXI4-Stream output |
+
 #### Control protocol, version 1
 
 The board server listens on UDP port 50009. All fields are little-endian. A
