@@ -28,7 +28,7 @@ void mask_packer_top(hls::stream<MaskDecision>& decisions,
 #pragma HLS INTERFACE s_axilite port=return bundle=control
 
     ap_uint<64> patches[kPatchCount * kPatchBeats];
-#pragma HLS BIND_STORAGE variable=patches type=ram_1p impl=uram
+#pragma HLS BIND_STORAGE variable=patches type=ram_1p impl=bram
     ap_uint<16> indices[kPatchCount];
     ap_uint<64> mask[kMaskWords];
 

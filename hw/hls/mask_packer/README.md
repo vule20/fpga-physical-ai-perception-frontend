@@ -64,26 +64,26 @@ NumPy 2.4.6 and OpenCV 4.11.0.
 | Latency from empty mask to full refresh | 2,102–212,024 cycles (0.007–0.707 ms) | C synthesis with no stream stalls |
 | Frame initiation interval | 2,103–212,025 cycles | C synthesis with no stream stalls |
 | Collect and emit payload loops | II=1 cycle per beat | C synthesis |
-| Resources | 1,893 LUTs, 905 FFs, 3 BRAM18Ks, 0 DSPs, 24 URAMs | C synthesis |
+| Resources | 1,893 LUTs, 905 FFs, 345 BRAM18Ks, 0 DSPs, 0 URAMs | C synthesis |
 
 The mask comes first on the wire, so this design buffers up to 768 KiB of
-selected RGB8 payload in UltraRAM. Vitis warned about UltraRAM read-first
-limitations. Both payload loops met II=1 with separate collection and
-emission phases.
+selected RGB8 payload in block RAM. Moving the payload buffer from UltraRAM
+to block RAM adds 342 BRAM18Ks and frees 24 URAMs in C synthesis. The
+collection and emission loops each achieve II=1.
 
 ## One-stream board check
 
-On 2026-12-14, a temporary overlay connected
+On 2026-12-14, the temporary test overlay connected
 `DDR → AXI DMA → patchify → patch_change → mask_packer → AXI DMA → DDR`.
 The ZCU216 Rev A ran PYNQ 3.0.0 and the Vivado 2025.2 design on
 `xczu49dr-ffvf1760-2-e`, with 100 MHz DMA and 300 MHz HLS clocks.
 
 | Metric | Result | Source |
 | --- | --- | --- |
-| HLS clock setup / hold slack | +0.062 / +0.010 ns | Vivado post-route timing |
-| Full test overlay resources | 7,930 LUTs, 11,565 FFs, 11 BRAM tiles, 48 URAMs, 0 DSPs | Vivado post-route utilization |
+| HLS clock setup / hold slack | +0.195 / +0.013 ns | Vivado post-route timing |
+| Full test overlay resources | 7,680 LUTs, 11,557 FFs, 203 BRAM tiles, 24 URAMs, 0 DSPs | Vivado post-route utilization |
 | DDR readback | 32 of 32 exact payloads, 0 DMA errors | ZCU216 readback against Python |
-| HLS start through DDR DMA completion | 1.794 ms median, 3.409 ms p99 | Arm monotonic clock, DDR-only run with no frame pacing |
+| HLS start through DDR DMA completion | 1.847 ms median, 3.402 ms p99 | Arm monotonic clock, DDR-only run with no frame pacing |
 | Wired reassembly and reconstruction | 32 of 32 byte-exact payloads and reconstructed frames, 0 lost or reordered packets | Desktop receiver, shared 1 GbE LAN |
 
 For this check, the Arm armed receive DMA for up to 788,608 bytes, started
