@@ -260,8 +260,12 @@ Payload types:
 - **frame:** a full resized frame (phase 1), 512x512x3 uint8, row-major.
 - **detections:** N x 16 B: range (u16), Doppler (i16), angle (i16), power
   (u16), patch index (u16), flags, reserved.
-- **patch_set:** a 1,024-bit mask, then for each changed patch its index (u16)
-  and 768 B of RGB (16x16x3, uint8).
+- **patch_set:** a 128-byte mask followed by a record for each selected patch
+  in ascending row-major patch index order. Patch index `i` maps to bit
+  `i % 8` of mask byte `i / 8`, with bit 0 least significant. Each record
+  contains the little-endian index (u16) followed by 768 B of row-major RGB8
+  (16x16x3). Records are packed without padding. A frame with no selected
+  patches carries the 128-byte zero mask.
 - **rd_map:** a 512x256 uint16 magnitude map (debug).
 - **event:** a short typed record, such as a large scene change or a stream fault.
 
