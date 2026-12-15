@@ -1,12 +1,17 @@
 # Run from an empty build directory using Vivado 2025.2.
-if {$argc != 0 && $argv ne {--validate-only}} {
-    error "Expected no Tcl arguments or --validate-only"
+foreach arg $argv {
+    if {$arg ni {--dma --validate-only}} {
+        error "Expected --dma and/or --validate-only"
+    }
 }
+set use_dma [expr {"--dma" in $argv}]
+set validate_only [expr {"--validate-only" in $argv}]
 set sources [file dirname [file normalize [info script]]]
-set design rfdc_tone
+set design [expr {$use_dma ? "rfdc_dma" : "rfdc_tone"}]
 create_project $design . -part xczu49dr-ffvf1760-2-e
 set_property board_part xilinx.com:zcu216:part0:2.0 [current_project]
-add_files -norecurse [file join $sources tone_source.v]
+set player [expr {$use_dma ? "waveform_player" : "tone_source"}]
+add_files -norecurse [file join $sources ${player}.v]
 add_files -fileset constrs_1 -norecurse [file join $sources tone.xdc]
 create_bd_design $design
 
@@ -30,7 +35,7 @@ set_property -dict [list \
     CONFIG.DAC_Mixer_Type20 1 CONFIG.Axiclk_Freq 100] $rfdc
 
 set control [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 control]
-set_property CONFIG.NUM_MI 2 $control
+set_property CONFIG.NUM_MI [expr {$use_dma ? 3 : 2}] $control
 create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 control_reset
 create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 stream_reset
 set dac_buf [create_bd_cell -type ip -vlnv xilinx.com:ip:util_ds_buf:2.2 dac_buf]
@@ -43,7 +48,10 @@ set_property -dict [list CONFIG.C_GPIO_WIDTH 1 CONFIG.C_ALL_OUTPUTS 1 \
 set readback [create_bd_cell -type ip -vlnv xilinx.com:ip:xpm_cdc_gen:1.0 readback]
 set_property -dict [list CONFIG.CDC_TYPE xpm_cdc_single CONFIG.DEST_SYNC_FF 2 \
     CONFIG.INIT_SYNC_FF true CONFIG.SRC_INPUT_REG false CONFIG.WIDTH 1] $readback
-create_bd_cell -type module -reference tone_source tone
+create_bd_cell -type module -reference $player tone
+if {$use_dma} {
+    source [file join $sources dma_path.tcl]
+}
 
 foreach {from to} {
     ps/M_AXI_HPM0_FPD control/S00_AXI
@@ -80,7 +88,8 @@ connect_bd_net [get_bd_pins stream_reset/peripheral_aresetn] [get_bd_pins {
 }]
 connect_bd_net [get_bd_pins tone_gpio/gpio_io_o] [get_bd_pins tone/enable]
 connect_bd_net [get_bd_pins tone/active] [get_bd_pins readback/src_in]
-connect_bd_net [get_bd_pins readback/dest_out] [get_bd_pins tone_gpio/gpio2_io_i]
+set status_output [expr {$use_dma ? "playback_status/dout" : "readback/dest_out"}]
+connect_bd_net [get_bd_pins $status_output] [get_bd_pins tone_gpio/gpio2_io_i]
 
 assign_bd_address
 validate_bd_design
@@ -88,7 +97,7 @@ save_bd_design
 set bd [get_files $design.bd]
 add_files -norecurse [make_wrapper -files $bd -top]
 set_property top ${design}_wrapper [current_fileset]
-if {$argv eq {--validate-only}} {
+if {$validate_only} {
     generate_target all $bd
     return
 }
