@@ -91,3 +91,49 @@ On ZCU216 Rev A with PYNQ 3.0.0, the RFDC driver reported DAC startup state
 was muted after load, active after start, and muted after stop. Separate
 `status` invocations confirmed each state. The 200 MHz spectrum measurement
 is pending a cabled instrument.
+
+## Python waveform playback over DMA
+
+Build the same design in a fresh directory with `-tclargs --dma` to
+produce `rfdc_dma.bit` and `rfdc_dma.hwh`. This variant uses AXI Central DMA
+to copy a waveform from PS DDR into a dual-port PL block RAM and verify it
+by copying it back to a second DDR buffer. The DAC-side port reads at
+250 MHz and repeats the waveform without another DDR transfer. The output
+still goes to DAC230 channel 0. The
+[AXI CDMA guide](https://docs.amd.com/r/en-US/pg034-axi-cdma/Programming-Sequence)
+documents the copy registers.
+
+Copy the new bitstream and handoff, `dma_play.py` and `tone_ctl.py` to the
+board. Generate a tone on the Arm CPU and play it for as long as needed for
+the bench measurement.
+
+```sh
+sudo -n env XILINX_XRT=/usr /usr/local/share/pynq-venv/bin/python3 \
+  dma_play.py rfdc_dma.bit --frequency-hz 200000000 --seconds 5
+```
+
+The waveform contains 2,000 signed little-endian 16-bit samples at 1 GS/s.
+For a continuous sine, pick a frequency on the resulting 500 kHz grid.
+For other waveforms, generate the same number of samples in Python and pass
+the raw file with `--samples` instead of `--frequency-hz`. The shape repeats
+at the buffer boundary. The script verifies all transferred bytes before
+enabling playback, then checks that the RFDC stream accepted a full period.
+Playback starts muted and mutes again when the command finishes.
+
+To test the player against a synchronous memory model:
+
+```sh
+iverilog -g2012 -s waveform_player_tb -o "$build/player_tb" \
+  "$block/waveform_player.v" "$block/waveform_player_tb.sv"
+vvp "$build/player_tb"
+```
+
+Vivado 2025.2 post-route timing on `xczu49dr-ffvf1760-2-e` reported
++0.490 ns worst setup slack and +0.010 ns worst hold slack at 100 MHz
+control and 250 MHz stream clocks. The full overlay used 10,194 LUTs,
+12,775 registers, two block RAM tiles and zero fabric DSPs.
+
+On ZCU216 Rev A with PYNQ 3.0.0, the 200 MHz NumPy sine and a raw signed
+sample ramp each matched all 4,000 bytes after the DDR → BRAM → DDR DMA
+round trip. For both waveforms, the DAC stream accepted a complete period
+and the player returned to mute. The analog spectrum check remains open.

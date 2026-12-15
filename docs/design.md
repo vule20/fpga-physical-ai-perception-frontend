@@ -350,6 +350,12 @@ use bit 0. The DAC source starts muted and sends zeros when disabled.
 | `0x00` | Write | Request tone generation with `1` or mute with `0` |
 | `0x08` | Read | Source has applied the request to its AXI4-Stream output |
 
+The DMA variant also uses bit 1 at `0x08`. It latches after a full waveform
+period is accepted by the DAC AXI4-Stream interface and clears on mute.
+The AXI CDMA master sees a 4 KiB waveform BRAM window at `0xA1000000`. The
+player repeats the first 4,000 bytes as 2,000 signed little-endian 16-bit
+samples. Upload and verify that region while playback is muted.
+
 #### Control protocol, version 1
 
 The board server listens on UDP port 50009. All fields are little-endian. A
