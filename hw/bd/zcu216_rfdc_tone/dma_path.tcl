@@ -4,7 +4,7 @@ set cdma [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_cdma:4.1 waveform_dma]
 set_property -dict [list CONFIG.C_INCLUDE_SG 0 CONFIG.C_ADDR_WIDTH 40 \
     CONFIG.C_M_AXI_DATA_WIDTH 64] $cdma
 set memory [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 memory]
-set_property CONFIG.NUM_MI 2 $memory
+set_property CONFIG.NUM_MI [expr {$rf_test ? 3 : 2}] $memory
 set ram_ctrl [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_bram_ctrl:4.1 ram_ctrl]
 set_property -dict [list CONFIG.SINGLE_PORT_BRAM 1 CONFIG.DATA_WIDTH 64 \
     CONFIG.SUPPORTS_NARROW_BURST 0] $ram_ctrl

@@ -356,6 +356,12 @@ The AXI CDMA master sees a 4 KiB waveform BRAM window at `0xA1000000`. The
 player repeats the first 4,000 bytes as 2,000 signed little-endian 16-bit
 samples. Upload and verify that region while playback is muted.
 
+The RF test variant uses `capture_gpio` for a single ADC226 capture. Write
+bit 0 at `0x00` to arm, then poll bit 0 at `0x08` for completion. Clear arm
+to rearm. The CDMA master sees the finished snapshot at `0xA1002000` as
+2,048 signed little-endian 16-bit samples. It may read the buffer after
+completion while arm remains asserted.
+
 #### Control protocol, version 1
 
 The board server listens on UDP port 50009. All fields are little-endian. A

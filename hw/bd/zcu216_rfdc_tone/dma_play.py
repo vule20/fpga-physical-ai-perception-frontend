@@ -42,6 +42,12 @@ def copy(cdma, source, destination, byte_count):
     wait_for(complete, "Waveform CDMA timed out")
 
 
+def reset_cdma(cdma):
+    cdma.write(CDMA_CR, CDMA_RESET)
+    wait_for(lambda: not cdma.read(CDMA_CR) & CDMA_RESET,
+             "Waveform CDMA did not acknowledge reset")
+
+
 def play(bitstream, frequency_hz, samples_file, seconds):
     import numpy as np
     from pynq import Overlay, allocate
@@ -56,7 +62,7 @@ def play(bitstream, frequency_hz, samples_file, seconds):
 
     # Validate the overlay type before replacing the active design.
     overlay = Overlay(str(bitstream.resolve()), download=False)
-    if "waveform_dma" not in overlay.ip_dict:
+    if "waveform_dma" not in overlay.ip_dict or "capture_gpio" in overlay.ip_dict:
         raise RuntimeError("Use an RFDC overlay built with --dma")
     run(bitstream, "load")
 
@@ -72,9 +78,7 @@ def play(bitstream, frequency_hz, samples_file, seconds):
             copy(cdma, source.device_address, WAVEFORM_RAM, source.nbytes)
             copy(cdma, WAVEFORM_RAM, result.device_address, result.nbytes)
         except (RuntimeError, KeyboardInterrupt):
-            cdma.write(CDMA_CR, CDMA_RESET)
-            wait_for(lambda: not cdma.read(CDMA_CR) & CDMA_RESET,
-                     "Waveform CDMA did not acknowledge reset")
+            reset_cdma(cdma)
             raise
 
         result.invalidate()

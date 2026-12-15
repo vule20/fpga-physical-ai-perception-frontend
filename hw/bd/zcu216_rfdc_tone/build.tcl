@@ -1,17 +1,19 @@
 # Run from an empty build directory using Vivado 2025.2.
 foreach arg $argv {
-    if {$arg ni {--dma --validate-only}} {
-        error "Expected --dma and/or --validate-only"
+    if {$arg ni {--dma --rf-test --validate-only}} {
+        error "Expected --dma or --rf-test, optionally with --validate-only"
     }
 }
-set use_dma [expr {"--dma" in $argv}]
+set rf_test [expr {"--rf-test" in $argv}]
+set use_dma [expr {$rf_test || "--dma" in $argv}]
 set validate_only [expr {"--validate-only" in $argv}]
 set sources [file dirname [file normalize [info script]]]
-set design [expr {$use_dma ? "rfdc_dma" : "rfdc_tone"}]
+set design [expr {$rf_test ? "rfdc_rf_test" : ($use_dma ? "rfdc_dma" : "rfdc_tone")}]
 create_project $design . -part xczu49dr-ffvf1760-2-e
 set_property board_part xilinx.com:zcu216:part0:2.0 [current_project]
 set player [expr {$use_dma ? "waveform_player" : "tone_source"}]
 add_files -norecurse [file join $sources ${player}.v]
+if {$rf_test} { add_files -norecurse [file join $sources adc_capture.v] }
 add_files -fileset constrs_1 -norecurse [file join $sources tone.xdc]
 create_bd_design $design
 
@@ -23,7 +25,7 @@ set_property -dict [list CONFIG.PSU__USE__M_AXI_GP0 1 CONFIG.PSU__USE__M_AXI_GP1
 
 set rfdc [create_bd_cell -type ip -vlnv xilinx.com:ip:usp_rf_data_converter:2.6 rfdc]
 set_property CONFIG.ADC_Slice00_Enable false $rfdc
-# CLK104 feeds DAC tile 230 (driver tile 2) directly at 4 GHz on this board.
+# The fixed-tone and DMA modes require 4 GHz directly at DAC230 (driver tile 2).
 set_property -dict [list \
     CONFIG.ADC0_Enable 0 CONFIG.ADC1_Enable 0 CONFIG.ADC2_Enable 0 CONFIG.ADC3_Enable 0 \
     CONFIG.DAC0_Enable 0 CONFIG.DAC1_Enable 0 CONFIG.DAC2_Enable 1 CONFIG.DAC3_Enable 0 \
@@ -34,8 +36,22 @@ set_property -dict [list \
     CONFIG.DAC_Interpolation_Mode20 4 CONFIG.DAC_Coarse_Mixer_Freq20 3 \
     CONFIG.DAC_Mixer_Type20 1 CONFIG.Axiclk_Freq 100] $rfdc
 
+if {$rf_test} {
+    # CLK104's LMK supplies 500 MHz to DAC230 and ADC226. Tile PLLs
+    # generate the 4 and 2 GS/s converter clocks from that reference.
+    set_property -dict [list CONFIG.DAC2_PLL_Enable true CONFIG.DAC2_Refclk_Freq 500.000 \
+        CONFIG.DAC_Interpolation_Mode20 8 CONFIG.DAC_Mixer_Type20 2 \
+        CONFIG.DAC_NCO_Freq20 0.5] $rfdc
+    set_property -dict [list CONFIG.ADC2_Enable 1 CONFIG.ADC_Slice20_Enable true \
+        CONFIG.ADC2_PLL_Enable true CONFIG.ADC2_Sampling_Rate 2 \
+        CONFIG.ADC2_Refclk_Freq 500.000 CONFIG.ADC2_Outclk_Freq 250.000 \
+        CONFIG.ADC2_Fabric_Freq 250.000 CONFIG.ADC_Data_Width20 8 \
+        CONFIG.ADC_Decimation_Mode20 1 CONFIG.ADC_Coarse_Mixer_Freq20 3 \
+        CONFIG.ADC_Mixer_Type20 1] $rfdc
+}
+
 set control [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 control]
-set_property CONFIG.NUM_MI [expr {$use_dma ? 3 : 2}] $control
+set_property CONFIG.NUM_MI [expr {$rf_test ? 4 : ($use_dma ? 3 : 2)}] $control
 create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 control_reset
 create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 stream_reset
 set dac_buf [create_bd_cell -type ip -vlnv xilinx.com:ip:util_ds_buf:2.2 dac_buf]
@@ -52,6 +68,7 @@ create_bd_cell -type module -reference $player tone
 if {$use_dma} {
     source [file join $sources dma_path.tcl]
 }
+if {$rf_test} { source [file join $sources rf_test.tcl] }
 
 foreach {from to} {
     ps/M_AXI_HPM0_FPD control/S00_AXI
